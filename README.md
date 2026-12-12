@@ -12,6 +12,15 @@ This is its companion editor. It lets you edit your CableBox 42 channels, settin
 
 A separate tool for CableBox 42: not part of the `script.cablebox42` add-on and not in the Kodi repository.
 
+## Install and open the add-on
+1. Download `script.cablebox42.editor-0.1.1.zip` from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases) (don't unzip it).
+2. In Kodi: **Add-ons** → the open-box icon (top left) → **Install from zip file** → pick the zip. Kodi may ask you to allow unknown sources the first time.
+3. To start it: **Add-ons → Program add-ons → CableBox 42 Editor**. (Look under *Program add-ons*, not *Video add-ons*.) A dialog shows an address like `http://192.168.1.20:8042` and a four-digit PIN.
+4. On a phone or computer on the same network, open that address in a browser and enter the PIN. You enter it once per visit.
+5. Press **Cancel** on the dialog (or Back) when you are done: that stops the server. It also stops by itself after 15 minutes without use, and when Kodi exits.
+
+To remove it: **Add-ons → My add-ons → Program add-ons → CableBox 42 Editor → Uninstall**.
+
 ## Use it (standalone page)
 1. **Close Kodi**, then **back up** `channels.json` (Kodi's `userdata/addon_data/script.cablebox42/`).
 2. Open the page, **Import channels.json…** (file or paste). It starts blank: it never ships anyone's lineup.
