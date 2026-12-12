@@ -36,6 +36,7 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.7)}
 #guide .gc.block{background:#127a8a}#guide .gc.slot{background:var(--acc);color:#000;font-weight:bold}#guide .gc.off{background:repeating-linear-gradient(45deg,#111,#111 6px,#222 6px,#222 12px);color:#999}
 #guide .gc.guide,#guide .gc.weather{background:#5a2a8a}#guide .gc small{display:block;opacity:.8;font-size:10px;overflow:hidden;text-overflow:ellipsis}
 #guide .ghead{position:sticky;top:0;z-index:4}#guide .gtick{position:absolute;top:0;font-size:10px;color:var(--cy);border-left:1px solid #0b1f78;padding-left:2px;height:100%}
+#ed .flash{outline:3px solid var(--acc);box-shadow:0 0 18px var(--acc);transition:outline .3s}
 #guide .gnow{position:absolute;top:0;bottom:0;width:2px;background:#ff5c5c;z-index:2}
 details.menu{position:relative}
 details.menu>summary{list-style:none;cursor:pointer;padding:4px 10px;font-weight:bold;background:linear-gradient(180deg,#5473e8,#2b48b8 50%,#203b9c);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);text-shadow:1px 1px 0 #000a;border-radius:2px}
@@ -194,16 +195,16 @@ function toMin(hm){var m=/^(\d{1,2}):(\d{2})/.exec(String(hm||''));return m?Numb
 function srcText(list){var out=[];arr(list).forEach(function(x){var v=arr(x&&x.value);out.push(v.length?v.join(', '):(x&&x.type)||'')});return out.filter(Boolean).join(' + ');}
 function ruleDay(ch,day){
   var items=[];
-  function put(a,b,kind,text,extra){if(a==null||b==null)return;if(b<=a)b=1440;items.push({s:a,e:Math.min(1440,b),kind:kind,text:text,extra:extra||''});}
+  var cur=null;function put(a,b,kind,text,extra){if(a==null||b==null)return;if(b<=a)b=1440;items.push({s:a,e:Math.min(1440,b),kind:kind,text:text,extra:extra||'',ref:cur});}
   function span(days,start,end,kind,text,extra){
     var a=toMin(start),b=toMin(end),prev=(day+6)%7,dl=dayList(days);
     if(a==null||b==null)return;
     if(dl.indexOf(day)>=0){if(a<b)put(a,b,kind,text,extra);else if(a>b)put(a,1440,kind,text,extra);else put(0,1440,kind,text,extra);}
     if(a>b&&dl.indexOf(prev)>=0&&b>0)put(0,b,kind,text,extra);
   }
-  (ch.dayparts||[]).forEach(function(d){span(d.days,d.start,d.end,'block',d.label||srcText(d.sources)||'time block',srcText(d.sources))});
-  (ch.offair||[]).forEach(function(o){span(o.days,o.start,o.end,'off','off air','')});
-  (ch.slots||[]).forEach(function(sl){var a=toMin(sl.start);if(a==null)return;var len=Number(sl.minutes)||30,e=a+len,dl=dayList(sl.days),prev=(day+6)%7,t=sl.label||srcText(sl.sources)||'pinned';
+  (ch.dayparts||[]).forEach(function(d,i){cur={list:'dayparts',i:i};span(d.days,d.start,d.end,'block',d.label||srcText(d.sources)||'time block',srcText(d.sources))});
+  (ch.offair||[]).forEach(function(o,i){cur={list:'offair',i:i};span(o.days,o.start,o.end,'off','off air','')});
+  (ch.slots||[]).forEach(function(sl,i){cur={list:'slots',i:i};var a=toMin(sl.start);if(a==null)return;var len=Number(sl.minutes)||30,e=a+len,dl=dayList(sl.days),prev=(day+6)%7,t=sl.label||srcText(sl.sources)||'pinned';
     if(dl.indexOf(day)>=0)put(a,Math.min(e,1440),'slot',t,srcText(sl.sources));
     if(e>1440&&dl.indexOf(prev)>=0)put(0,e-1440,'slot',t,srcText(sl.sources));});
   items.sort(function(x,y){return x.s-y.s||x.e-y.e});
@@ -766,7 +767,7 @@ if(/^https?:$/.test(location.protocol)&&!/(^|\.)github\.io$/i.test(location.host
 // ---- the Guide tab: the week plan from the rules, and (server mode) what the box has really planned
 var gview='rules', gday=(new Date().getDay()+6)%7, gpage=0, gsched=null;
 var DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-function gridView(rows,hours,pxMin,ticks,nowMin,onPick){
+function gridView(rows,hours,pxMin,ticks,nowMin,onPick,onItem,onEmpty){
   var hr=60*pxMin,width=hours*60*pxMin,wrap=h('div',{id:'guide',style:'overflow-x:auto;max-width:100%'});
   var head=h('div',{class:'grow ghead'},h('div',{class:'glab',style:'cursor:default'},'Channel'),h('div',{class:'gtrack',style:'width:'+width+'px;height:20px;background:var(--cell);--hr:'+(hr*(ticks.step||1))+'px'},
     ticks.list.map(function(t){return h('div',{class:'gtick',style:'left:'+(t.min*pxMin)+'px'},t.text)})));
@@ -775,13 +776,24 @@ function gridView(rows,hours,pxMin,ticks,nowMin,onPick){
     var tr=h('div',{class:'gtrack',style:'width:'+width+'px;--hr:'+hr+'px'},row.items.map(function(it){
       var left=it.s*pxMin,w=Math.max(2,(it.e-it.s)*pxMin-1);
       var tip=(it.text||'')+(it.sub?' - '+it.sub:'')+(it.lb?' ('+it.lb+')':'')+(it.extra?'\n'+it.extra:'');
-      return h('div',{class:'gc '+(it.kind||''),style:'left:'+left+'px;width:'+w+'px',title:tip},it.text,it.sub?h('small',null,it.sub+(it.lb?' '+it.lb:'')):(it.extra&&it.kind==='block'?h('small',null,it.extra):null));}));
+      return h('div',{class:'gc '+(it.kind||''),style:'left:'+left+'px;width:'+w+'px',title:tip+'\n(click to open)',onclick:function(ev){ev.stopPropagation();onItem(row,it)}},it.text,it.sub?h('small',null,it.sub+(it.lb?' '+it.lb:'')):(it.extra&&it.kind==='block'?h('small',null,it.extra):null));}));
     if(nowMin!=null&&nowMin>=0)tr.appendChild(h('div',{class:'gnow',style:'left:'+(nowMin*pxMin)+'px'}));
+    tr.title='Click an empty spot to pin a show here';tr.style.cursor='cell';
+    tr.addEventListener('click',function(ev){var rc=tr.getBoundingClientRect();onEmpty(row,(ev.clientX-rc.left)/pxMin);});
     if(row.planned===false)tr.appendChild(h('div',{class:'hint',style:'position:absolute;left:8px;top:10px'},'nothing planned yet'));
     wrap.appendChild(h('div',{class:'grow'},h('div',{class:'glab',title:'Edit this channel',onclick:function(){onPick(row.id)}},h('b',null,String(row.number)),row.name),tr));});
   return wrap;
 }
-function pickChannel(id){var i=cfg.channels.findIndex(function(c){return c.id===id});if(i>=0){sel=i;mode='channels';render();}}
+var focusRef=null;
+function pickChannel(id,ref){var i=cfg.channels.findIndex(function(c){return c.id===id});if(i>=0){sel=i;mode='channels';focusRef=ref||null;render();
+  if(focusRef){var el=document.querySelector('#ed [data-ref="'+focusRef.list+':'+focusRef.i+'"]');focusRef=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},2500);}}}}
+function pinHere(id,day,startMin,minutes,title,kind){
+  var c=cfg.channels.find(function(x){return x.id===id});if(!c)return;
+  var sl=CB.newSlot(cfg);sl.days=[day];sl.start=('0'+Math.floor(startMin/60)%24).slice(-2)+':'+('0'+startMin%60).slice(-2);sl.minutes=minutes;
+  if(title){sl.label=title;if(kind==='show')sl.sources=[{type:'tvshow',value:[title]}];}
+  c.slots=c.slots||[];c.slots.push(sl);dirty=true;pickChannel(id,{list:'slots',i:c.slots.length-1});refresh();
+}
+function roundUp(m,q){return Math.max(q,Math.ceil(m/q)*q);}
 function loadSchedule(){
   return withPin(function(){return boxReq('GET','schedule')}).then(function(res){if(res.status===200){gsched=res.body;}else report(res);}).catch(function(){});
 }
@@ -796,7 +808,10 @@ function renderGuide(ed){
     ed.appendChild(h('div',{class:'row'},DAYN.map(function(d,i){return h('button',{class:'tab'+(i===gday?' on':''),onclick:function(){gday=i;render()}},d.slice(0,3))})));
     ed.appendChild(h('p',{class:'hint'},'What each channel\u2019s own rules say for '+DAYN[gday]+': pinned shows (yellow), time blocks (teal) and off-air hours (hatched). The rest of the day is filled automatically by the box, so it is blank here. Click a channel to edit it.'));
     var ticks=[];for(var m=0;m<1440;m+=60){var hh=m/60,ap=hh>=12?'pm':'am';ticks.push({min:m,text:(hh%12||12)+ap})}
-    ed.appendChild(gridView(CB.ruleGrid(cfg,gday),24,1.1,{list:ticks,step:1},null,pickChannel));
+    ed.appendChild(gridView(CB.ruleGrid(cfg,gday),24,1.1,{list:ticks,step:1},null,function(id){pickChannel(id)},
+      function(row,it){pickChannel(row.id,it.ref)},
+      function(row,min){var st=Math.floor(min/15)*15;dlg('Pin a show on '+row.name+'?',h('p',null,DAYN[gday]+' at '+('0'+Math.floor(st/60)).slice(-2)+':'+('0'+st%60).slice(-2)+'. A pinned show airs at that time on that day; you then choose what plays.'),
+        [{label:'Pin a show here',go:function(){pinHere(row.id,gday,st,30)}}]);}));
     return;
   }
   // on the box
@@ -813,7 +828,13 @@ function renderGuide(ed){
       h('button',{onclick:function(){gsched=null;paint();loadSchedule().then(paint)}},'Refresh'),
       h('span',{class:'hint'},'Box time. Showing '+CB.clockText(from,gsched.utc_offset)+' to '+CB.clockText(from+hours*3600,gsched.utc_offset)+'. Hover a programme for its details.')));
     var rows=CB.boxGrid(gsched,cfg,from,hours),nowMin=(gsched.now-from)/60;
-    body.appendChild(gridView(rows,hours,3.2,{list:CB.hourLabels(from,hours,gsched.utc_offset),step:0.5},nowMin,pickChannel));
+    body.appendChild(gridView(rows,hours,3.2,{list:CB.hourLabels(from,hours,gsched.utc_offset),step:0.5},nowMin,function(id){pickChannel(id)},
+      function(row,it){var off=gsched.utc_offset,loc=it.startTs+off,day=(Math.floor(loc/86400)+3)%7,st=Math.floor(((loc%86400)+86400)%86400/60),len=roundUp((it.endTs-it.startTs)/60,15);
+        dlg(it.text||'Programme',h('div',null,h('p',null,row.name+' \u00b7 '+DAYN[day]+' '+CB.clockText(it.startTs,off)+' to '+CB.clockText(it.endTs,off)+(it.sub?' \u00b7 '+it.sub:'')+(it.lb?' ('+it.lb+')':'')),
+          h('p',{class:'hint'},'This is the box\u2019s own plan. To change it, edit the channel (or pin this show at this time every '+DAYN[day]+'); the box re-plans after you save.')),
+          [{label:'Edit this channel',go:function(){pickChannel(row.id)}},
+           {label:'Pin this at this time every '+DAYN[day],go:function(){pinHere(row.id,day,st,len,it.text,it.kind)}}]);},
+      function(row,min){pickChannel(row.id)}));
     body.appendChild(h('p',{class:'hint'},'This is CableBox 42\u2019s own plan, read from the box (read only). If you changed a channel and saved, the box re-plans on its own (with the TV off), then press Refresh. Channels with nothing planned have not been scheduled yet.'));
   }
   paint();if(!gsched)loadSchedule().then(paint);
@@ -863,7 +884,7 @@ function render(){
   var dpWrap=h('div');function drawDp(){dpWrap.innerHTML='';
     ch.dayparts.forEach(function(d,i){
       d.sources=d.sources||[];
-      dpWrap.appendChild(h('div',{class:'box'},h('div',{class:'row'},textIn(d,'label','180px','label'),timeIn(d,'start'),' to ',timeIn(d,'end'),daysEditor(d),check(d,'prime','prime time'),
+      dpWrap.appendChild(h('div',{class:'box','data-ref':'dayparts:'+i},h('div',{class:'row'},textIn(d,'label','180px','label'),timeIn(d,'start'),' to ',timeIn(d,'end'),daysEditor(d),check(d,'prime','prime time'),
         h('button',{class:'danger',onclick:function(){ch.dayparts.splice(i,1);touch();drawDp()}},'Remove block')),
         h('div',{class:'row'},h('label',null,'Not genres'),csv(d,'not_genres','')),
         h('div',{class:'hint'},'Sources'),sourcesEditor(d.sources),
@@ -874,7 +895,7 @@ function render(){
   ch.slots=ch.slots||[];
   var slWrap=h('div');function drawSl(){slWrap.innerHTML='';
     ch.slots.forEach(function(s,i){s.sources=s.sources||[];
-      slWrap.appendChild(h('div',{class:'box'},h('div',{class:'row'},textIn(s,'label','180px','label'),timeIn(s,'start'),h('label',null,'minutes'),h('input',{type:'number',style:'width:70px',value:s.minutes,oninput:function(e){s.minutes=Number(e.target.value);touch()}}),daysEditor(s),
+      slWrap.appendChild(h('div',{class:'box','data-ref':'slots:'+i},h('div',{class:'row'},textIn(s,'label','180px','label'),timeIn(s,'start'),h('label',null,'minutes'),h('input',{type:'number',style:'width:70px',value:s.minutes,oninput:function(e){s.minutes=Number(e.target.value);touch()}}),daysEditor(s),
         h('label',null,'order'),textIn(s,'order','110px'),check(s,'auto','auto'),h('span',{class:'hint'},'id '+s.id),
         h('button',{class:'danger',onclick:function(){ch.slots.splice(i,1);touch();drawSl()}},'Remove slot')),sourcesEditor(s.sources)));});
     slWrap.appendChild(h('button',{onclick:function(){ch.slots.push(CB.newSlot(cfg));touch();drawSl()}},'+ Pin a show'));}
@@ -882,7 +903,7 @@ function render(){
   // off air
   ch.offair=ch.offair||[];
   var ofWrap=h('div');function drawOf(){ofWrap.innerHTML='';
-    ch.offair.forEach(function(o,i){ofWrap.appendChild(h('div',{class:'row'},timeIn(o,'start'),' to ',timeIn(o,'end'),daysEditor(o),h('button',{class:'danger',onclick:function(){ch.offair.splice(i,1);touch();drawOf()}},'Remove')))});
+    ch.offair.forEach(function(o,i){ofWrap.appendChild(h('div',{class:'row','data-ref':'offair:'+i},timeIn(o,'start'),' to ',timeIn(o,'end'),daysEditor(o),h('button',{class:'danger',onclick:function(){ch.offair.splice(i,1);touch();drawOf()}},'Remove')))});
     ofWrap.appendChild(h('button',{onclick:function(){ch.offair.push(CB.newOffair());touch();drawOf()}},'+ Add off-air hours'));}
   drawOf();
   var styleSel=h('select',{onchange:function(e){ch.offair_style=e.target.value;touch()}},

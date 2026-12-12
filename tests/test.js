@@ -151,6 +151,7 @@ ok(/img-src data: blob:/.test(html) && /default-src 'none'; connect-src 'self'/.
   eq(CB.ruleDay(G.channels[0], 4).filter(x => x.kind === 'slot').map(x => [x.s, x.e]), [[1410, 1440]], 'and starts on Friday');
   eq(mon.filter(x => x.kind === 'off').map(x => [x.s, x.e]), [[120, 300]], 'off-air hours every day');
   eq(CB.ruleGrid(G, 0).map(r => r.number), [2, 3], 'rows sorted by channel number');
+  eq(CB.ruleDay(G.channels[0], 5).map(x => x.ref.list + ':' + x.ref.i), ['slots:0', 'offair:0', 'dayparts:0'], 'each guide cell remembers which rule it came from (so a click can open it)');
   const sched = { enabled: true, now: 1000, utc_offset: -21600, channels: { a1: { until: 99999, blocks: [
     { s: 900, e: 2700, t: 'Cheers', k: 'show', sub: 'Pilot', lb: 'S01E01' }, { s: 2700, e: 4500, t: 'Taxi', k: 'show' }, { s: 99000, e: 99900, t: 'Far', k: 'show' }] } } };
   const bg = CB.boxGrid(sched, G, 1800, 1);
