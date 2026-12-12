@@ -1,0 +1,136 @@
+// Run: deno run -A tests/test.js   (from the repository folder; no network, no install)
+const root = new URL('..', import.meta.url);
+const html = await Deno.readTextFile(new URL('index.html', root));
+const logic = html.match(/<script id="logic">([\s\S]*?)<\/script>/)[1];
+const CB = new Function('module', logic + '\nreturn CB;')(undefined);
+let fails = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m);
+
+// 1. round trip of every lineup on disk
+const lineups = [];
+for await (const e of Deno.readDir(new URL('tests/fixtures/', root))) if (/^lineup-.*\.json$/.test(e.name)) lineups.push('tests/fixtures/' + e.name);
+for (const f of lineups) {
+  let txt; try { txt = await Deno.readTextFile(new URL(f, root)); } catch { continue; }
+  const cfg = CB.parseConfig(txt);
+  eq(JSON.parse(CB.exportConfig(cfg)), JSON.parse(txt), 'round trip ' + f);
+  // 2. editing one channel changes only that channel
+  const before = JSON.parse(txt), c1 = CB.parseConfig(txt);
+  c1.channels[c1.channels.length - 1].name = 'Renamed';
+  c1.channels[c1.channels.length - 1].sources.push(CB.newSource('alltv'));
+  const after = JSON.parse(CB.exportConfig(c1));
+  eq(after.channels.slice(0, -1), before.channels.slice(0, -1), 'other channels untouched ' + f);
+  eq(Object.keys(after).sort(), Object.keys(before).sort(), 'top-level keys kept ' + f);
+  console.log('ok', f, cfg.channels.length, 'channels');
+}
+ok(lineups.length >= 2, 'found lineups');
+
+// 3. ids
+const cfg = CB.parseConfig(await Deno.readTextFile(new URL('tests/fixtures/lineup-26.json', root)));
+const orig = cfg.channels[1], idsBefore = JSON.stringify([orig.id, orig.slots.map(s => s.id)]);
+const nc = CB.newChannel(cfg, 'movies', 'X'); ok(/^[0-9a-f]{8}$/.test(nc.id), 'new channel id 8 hex');
+const sl = CB.newSlot(cfg); ok(/^[0-9a-f]{6}$/.test(sl.id), 'new slot id 6 hex');
+const withSlots = cfg.channels.find(c => c.slots.length);
+const dup = CB.duplicateChannel(cfg, withSlots);
+ok(dup.id !== withSlots.id && dup.slots.every((s, i) => s.id !== withSlots.slots[i].id && /^[0-9a-f]{6}$/.test(s.id)), 'duplicate gets new ids');
+ok(!cfg.channels.some(c => c.number === dup.number), 'duplicate number is free');
+eq(withSlots.slots.map(s => s.id), JSON.parse(JSON.stringify(withSlots.slots.map(s => s.id))), 'original slots untouched');
+ok(idsBefore === JSON.stringify([orig.id, orig.slots.map(s => s.id)]), 'existing ids unchanged');
+eq(Object.keys(nc).filter(k => k.startsWith('_') || ['home_guard', 'callsign', 'logo'].includes(k)), [], 'no internal/callsign/logo fields on new channel');
+for (const t of CB.TYPES) ok(CB.newChannel(cfg, t).type === t, 'new ' + t);
+
+// 4. library: XML and JSON give the same index
+const lib = CB.parseLibraryXml(await Deno.readTextFile(new URL('tests/sample-videodb.xml', root)));
+ok(lib.shows.length === 3 && lib.movies.length === 2, 'xml counts');
+ok(lib.shows.find(s => s.title === 'Tom & Jerry'), 'entities decoded');
+ok(lib.shows.find(s => s.title === 'Mr. Bean').year === 1990, 'year from premiered');
+ok(lib.movies[0].set === 'Giants', 'movie set');
+const lib2 = CB.parseLibrary(JSON.stringify(lib)); eq(lib2, lib, 'json library same shape');
+const ix = CB.buildIndex(lib);
+eq(ix.tvGenres, ['Animation', 'Comedy', 'Family'], 'tv genres');
+eq(ix.networks, ['ITV', 'MGM', 'NBC'], 'networks');
+const mc = s => CB.matchSource(s, ix);
+eq(mc({ type: 'tvgenre', value: 'comedy' }), { shows: 2, movies: 0 }, 'tvgenre count');
+eq(mc({ type: 'tvdecade', value: 1980 }), { shows: 1, movies: 0 }, 'decade');
+eq(mc({ type: 'movies', genre: 'Animation', years: [1990, 1999] }), { shows: 0, movies: 1 }, 'movies filter');
+eq(mc({ type: 'tag', value: ['classic'], what: 'both' }), { shows: 1, movies: 1 }, 'tag both');
+eq(mc({ type: 'network', value: ['NBC'] }), { shows: 1, movies: 0 }, 'network exact');
+eq(mc({ type: 'network', value: ['NB'] }), { shows: 0, movies: 0 }, 'network is not "contains"');
+eq(mc({ type: 'studio', value: 'Warner', what: 'movies' }), { shows: 0, movies: 1 }, 'studio contains');
+eq(mc({ type: 'movie', value: ['The Iron Giant (1999)'] }), { shows: 0, movies: 1 }, 'movie by title (year)');
+ok(mc({ type: 'folder', path: '/x' }) === null, 'folder not countable');
+
+// 4b. a real Kodi 21.3 export (the rig's 15 shows, 8 movies) equals what Kodi itself reports over JSON-RPC
+const real = CB.parseLibraryXml(await Deno.readTextFile(new URL('tests/rig-videodb.xml', root)));
+const truth = CB.parseLibraryJson(await Deno.readTextFile(new URL('tests/rig-library-truth.json', root)));
+const srt = a => JSON.stringify(a.slice().sort((x, y) => x.title.localeCompare(y.title)));
+ok(real.shows.length === 15 && real.movies.length === 8, 'rig export counts');
+ok(srt(real.shows) === srt(truth.shows) && srt(real.movies) === srt(truth.movies), 'real export equals Kodi JSON-RPC data');
+
+// 5. warnings
+const lv = (s) => CB.checkSource(s, ix).map(p => p.level).join();
+eq(lv({ type: 'tvshow', value: ['Seinfeld', 'Seinfled'] }), 'e', 'misspelt show flagged');
+eq(lv({ type: 'tvshow', value: 'seinfeld' }), '', 'string value, any case');
+eq(lv({ type: 'tvgenre', value: 'Westerns' }), 'e', 'unknown genre');
+eq(lv({ type: 'weirdnew', x: 1 }), 'i', 'unknown type is info only');
+ok(CB.checkSource({ type: 'tvshow', value: ['Nope'] }, null).length === 0, 'no library: no library warnings');
+const t = CB.parseConfig('{"channels":[]}'); const ch = CB.newChannel(t, 'network', 'T', 5);
+ch.slots.push(Object.assign(CB.newSlot(t), { sources: [{ type: 'tvshow', value: 'Nonexistent' }] })); t.channels.push(ch);
+ok(CB.checkChannel(t, ch, ix).some(p => p.level === 'e' && /pinned slot/.test(p.text)), 'pinned slot warned');
+ch.slot = 0; ok(CB.checkChannel(t, ch, ix).some(p => />>>/.test(p.text)), 'back-to-back note');
+const ov = CB.parseConfig('{"channels":[]}'), oc = CB.newChannel(ov, 'network', 'O', 5);
+const mk = (st, m, d) => Object.assign(CB.newSlot(ov), { start: st, minutes: m, days: d });
+oc.slots = [mk('20:00', 30, 'all'), mk('20:15', 30, [2]), mk('21:00', 30, 'all'), mk('23:45', 30, [6]), mk('00:00', 30, [0])];
+const pairs = CB.slotOverlaps(oc).map(p => oc.slots.indexOf(p[0]) + '-' + oc.slots.indexOf(p[1]));
+eq(pairs, ['0-1', '3-4'], 'slot overlaps (incl. Sunday night into Monday); back to back is not overlap');
+ok(CB.checkChannel(ov, oc, null).some(p => p.level === 'w' && /overlap/.test(p.text)), 'overlap warning');
+oc.slots = [mk('10:00', 30, 'weekends'), mk('10:15', 30, [6]), mk('10:15', 30, 'weekdays')];
+eq(CB.slotOverlaps(oc).map(p => oc.slots.indexOf(p[0]) + '-' + oc.slots.indexOf(p[1])), ['0-1'], '"weekends" means Sat+Sun');
+eq(CB.daysKind('weekends'), 'weekends', 'weekends is a known days value');
+eq(CB.OFFAIR_STYLES.map(o => o[0]), ['standby', 'bars', 'bars_tone'], 'off-air styles match the add-on');
+ok(CB.parseConfig('[{"id":"a","number":1}]').channels.length === 1, 'bare list accepted');
+try { CB.parseConfig('{"x":1}'); ok(false, 'rejects non-config'); } catch { ok(true, ''); }
+ok(!CB.exportConfig(cfg).includes('Seinfeld Library'), 'library never exported');
+
+// 5b. settings.xml: the rig's own file survives parse -> export unchanged, edits keep the rest
+const sx = await Deno.readTextFile(new URL('tests/rig-settings.xml', root));
+const sm = CB.parseSettings(sx);
+const norm = x => x.replace(/\r\n/g, '\n').trim();
+ok(norm(CB.exportSettings(sm)) === norm(sx), 'settings round trip is byte-for-byte (apart from line ends)');
+const nItems = sm.items.length;
+CB.setSetting(sm, 'guide_music_path', '/storage/music/guide/', '');
+CB.setSetting(sm, 'weather_music_path', '/storage/music/wx/', '');
+CB.setSetting(sm, 'logo_bug', 'true', 'true');
+const sm2 = CB.parseSettings(CB.exportSettings(sm));
+ok(CB.getSetting(sm2, 'guide_music_path', '') === '/storage/music/guide/' && CB.getSetting(sm2, 'weather_music_path', '') === '/storage/music/wx/', 'music folders set');
+ok(!sm2.items.find(i => i.id === 'guide_music_path').attrs.default, 'changed value loses the default mark');
+ok(sm2.items.find(i => i.id === 'logo_bug').attrs.default === 'true' && CB.getSetting(sm2, 'logo_bug') === 'true', 'value back at default is marked default');
+ok(sm2.items.length <= nItems + 2, 'no settings added or lost');
+const others = (a, b) => JSON.stringify(a.items.filter(i => !['guide_music_path', 'weather_music_path', 'logo_bug'].includes(i.id))) === JSON.stringify(b.items.filter(i => !['guide_music_path', 'weather_music_path', 'logo_bug'].includes(i.id)));
+ok(others(CB.parseSettings(sx), sm2), 'every other setting unchanged');
+ok(CB.exportSettings(CB.parseSettings('<settings version="2"><setting id="a">x &amp; &lt;y&gt;</setting></settings>')).includes('x &amp; &lt;y&gt;'), 'XML escapes survive');
+const spec = JSON.parse(html.match(/<script id="spec" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const specIds = spec.cats.flatMap(c => c.rows.filter(r => r.id).map(r => r.id));
+ok(specIds.includes('guide_music_path') && specIds.includes('weather_music_path') && specIds.includes('logo_folder'), 'spec has guide/weather music and logo folder');
+try { CB.parseSettings('{}'); ok(false, 'rejects non-settings'); } catch { ok(true, ''); }
+
+// 5c. server mode helpers
+const sv = CB.modelFromValues({ guide_title: 'Old', logo_bug: 'false', hidden: 'x' });
+const orig2 = { guide_title: 'Old', logo_bug: 'false', hidden: 'x' };
+eq(CB.settingsChanges(sv, orig2, null), null, 'no change, nothing to send');
+CB.setSetting(sv, 'guide_title', 'New', 'Old'); CB.setSetting(sv, 'hidden', 'y', 'x');
+eq(CB.settingsChanges(sv, orig2, ['guide_title', 'logo_bug']), { guide_title: 'New' }, 'changed values only, only ids the page lists');
+eq(CB.specIds(spec).includes('guide_music_path'), true, 'specIds');
+eq(CB.explainReply(200, {}).kind, 'ok', 'reply ok'); eq(CB.explainReply(409, { changed: true, error: 'x' }).kind, 'conflict', 'reply conflict');
+eq(CB.explainReply(401, { tries_left: 3 }).triesLeft, 3, 'reply pin'); eq(CB.explainReply(429, {}).kind, 'locked', 'reply locked');
+eq(CB.explainReply(422, { error: 'no', errors: ['a', 'b'] }).errors, ['a', 'b'], 'reply invalid lists errors');
+eq(CB.explainReply(500, {}).errors.length, 1, 'reply error has a message');
+
+// 6. page makes no network requests: no URLs to load, strict CSP
+ok(!/(src|href)=["']https?:/i.test(html) && !/@import|XMLHttpRequest|WebSocket|sendBeacon|localStorage/.test(html), 'no other network or storage code');
+const fetches = html.match(/fetch\([^)]{0,30}/g) || [];
+ok(fetches.length === 3 && fetches.every(f => /^fetch\('\.\/api\//.test(f)), 'the only fetches are relative ./api/ calls: ' + fetches.join(' | '));
+ok(/if\(\/\^https\?:\$\/\.test\(location\.protocol\)\)\{\s*fetch\('\.\/api\/ping'/.test(html), 'nothing is requested unless the page came over http(s)');
+ok(/img-src data: blob:/.test(html) && /default-src 'none'; connect-src 'self'/.test(html) && !/connect-src[^;"]*(https?:|\*)/.test(html), 'CSP: nothing but the server it came from');
+
+console.log(n + ' checks, ' + fails + ' failed'); Deno.exit(fails ? 1 : 0);

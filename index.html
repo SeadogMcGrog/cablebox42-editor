@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CableBox 42 channel editor</title>
+<style>
+/* A 90s cable-guide look: deep blue grid, bevelled cells, yellow channel numbers, a VCR-style status line.
+   No images, no web fonts: everything is CSS, so the page still works offline. */
+:root{--bg1:#0a1c7a;--bg2:#020a3a;--cell:#12309f;--cell2:#0e2784;--hi:#7f9cff;--lo:#01072e;--fg:#f4f6ff;--dim:#a9bbff;--acc:#ffe14a;--cy:#62efff;--err:#ff6b6b;--warn:#ffd24a;--ok:#6dff8a;--ink:#00104d;
+  --sans:"Arial Black","Franklin Gothic Heavy",Impact,Arial,sans-serif;--body:Tahoma,Verdana,Arial,sans-serif;--mono:"Lucida Console","Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font:14px/1.4 var(--body);background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%) fixed;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;position:sticky;top:0;z-index:5;
+  background:linear-gradient(180deg,#2547c9,#0f2a96 55%,#0a1c7a);border-bottom:3px solid var(--acc);box-shadow:0 3px 0 #000a, 0 6px 14px #0008}
+header h1{font:italic 900 17px/1 var(--sans);margin:0 14px 0 0;letter-spacing:.5px;color:#fff;text-shadow:2px 2px 0 #000b,0 0 10px #5ec8ff88;text-transform:uppercase}
+header h1 .hint{font:11px var(--body);text-transform:none;font-style:normal;text-shadow:none;color:var(--dim)}
+#status{margin-left:auto;font:12px var(--mono);color:var(--ok);text-shadow:0 0 6px #3f6;background:#000;padding:3px 8px;border:1px solid #234;border-radius:2px;letter-spacing:.5px}
+#status:empty{display:none}
+#status::before{content:"\25B6  "}
+button,select,input,textarea{font:inherit;color:var(--fg);border-radius:2px}
+select,input,textarea{background:var(--ink);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:3px 6px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0}
+input[type=checkbox]{accent-color:var(--acc);width:15px;height:15px;padding:0}
+button{cursor:pointer;padding:4px 10px;font-weight:bold;background:linear-gradient(180deg,#5473e8,#2b48b8 50%,#203b9c);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);text-shadow:1px 1px 0 #000a}
+button:hover{background:linear-gradient(180deg,#6b89ff,#3a58cc 50%,#2a49b0)}
+button:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:5px 9px 3px 11px}
+button.tab{background:#0a1c7a;border-radius:6px 6px 0 0;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.7)}
+details.menu{position:relative}
+details.menu>summary{list-style:none;cursor:pointer;padding:4px 10px;font-weight:bold;background:linear-gradient(180deg,#5473e8,#2b48b8 50%,#203b9c);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);text-shadow:1px 1px 0 #000a;border-radius:2px}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu>summary::after{content:" \25BE"}
+details.menu[open]>summary{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.menu-list{position:absolute;top:100%;left:0;z-index:20;margin-top:3px;min-width:260px;display:flex;flex-direction:column;gap:3px;padding:5px;background:#0a1c7a;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:3px 3px 0 #000a}
+.menu-list button{text-align:left}
+button.tab.on{background:var(--acc);color:#000;text-shadow:none;border-color:#fff8c0 #8a7400 #8a7400 #fff8c0}
+button.danger:hover{background:linear-gradient(180deg,#ff7a7a,#c22 60%)}
+textarea{width:100%;font-family:var(--mono);font-size:12px}
+main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 54px)}
+#side{overflow:auto;max-height:calc(100vh - 54px);position:sticky;top:54px;background:#030d52;border-right:3px solid var(--lo);box-shadow:inset -2px 0 0 var(--hi)}
+#side .ch{padding:6px 8px;display:flex;gap:8px;align-items:center;cursor:pointer;border-bottom:1px solid #0b1f78;background:linear-gradient(90deg,var(--cell),var(--cell2));font-weight:bold}
+#side .ch:nth-child(even){background:linear-gradient(90deg,#0f2a8e,#0b2072)}
+#side .ch:hover{filter:brightness(1.25)}
+#side .ch.sel{background:var(--acc);color:#000;box-shadow:inset 0 0 0 2px #fff}
+#side .ch.sel .num{background:#000;color:var(--acc)}
+#side .num{min-width:36px;text-align:center;font:900 14px var(--sans);color:var(--ink);background:var(--acc);padding:1px 4px;border:1px solid #000;box-shadow:inset 1px 1px 0 #fff8}
+#side .ty{color:var(--dim);font:11px var(--mono);margin-left:auto;text-transform:uppercase}
+#side .ch.sel .ty{color:#332b00}
+.badge{font:900 11px var(--sans);padding:0 6px;border-radius:2px;background:var(--err);color:#000}
+.badge.w{background:var(--warn)}
+#ed{padding:14px 18px;max-width:1000px}
+fieldset{border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);background:#0c2288d9;margin:0 0 14px;padding:10px 12px 8px}
+legend{font:900 12px var(--sans);letter-spacing:1px;text-transform:uppercase;color:#000;background:var(--cy);padding:2px 10px;border:1px solid #000;box-shadow:2px 2px 0 #000a}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:5px 0}
+.row label{color:var(--cy);font-weight:bold}
+.box{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:6px 8px;margin:7px 0;background:#061a68}
+.msg{font-size:12px;margin:2px 0;padding-left:16px;position:relative}
+.msg::before{position:absolute;left:0;font-weight:bold}
+.msg.e{color:var(--err)}.msg.e::before{content:"\2716"}
+.msg.w{color:var(--warn)}.msg.w::before{content:"\25B2"}
+.msg.i{color:var(--dim)}.msg.i::before{content:"i"}
+.msg.ok{color:var(--ok)}.msg.ok::before{content:"\2714"}
+.hint{color:var(--dim);font-size:12px}
+details summary{cursor:pointer;color:var(--cy);font-weight:bold}
+dialog{background:linear-gradient(180deg,#1b3bb8,#0a1c7a);color:var(--fg);border:3px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);width:min(720px,94vw);box-shadow:0 0 0 3px #000,0 12px 40px #000c}
+dialog h3{margin:0 0 8px;font:italic 900 15px var(--sans);text-transform:uppercase;color:var(--acc);text-shadow:2px 2px 0 #000}
+dialog::backdrop{background:#000b}
+#blank{padding:34px 28px;color:var(--fg);max-width:660px;background:#0c2288d9;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);margin:18px}
+#blank h2{margin:0 0 10px;font:italic 900 24px var(--sans);text-transform:uppercase;color:var(--acc);text-shadow:3px 3px 0 #000}
+@media(max-width:760px){main{grid-template-columns:1fr}#side{position:static;max-height:240px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CableBox 42 channel editor</h1>
+  <button id="t-ch" class="tab">Channels</button><button id="t-st" class="tab">Settings</button>
+  <details id="imp-menu" class="menu"><summary>Import files</summary>
+    <div class="menu-list">
+      <button id="b-imp">Channels (channels.json)…</button>
+      <button id="b-ims">Settings (settings.xml)…</button>
+      <button id="b-lib">Library (videodb.xml or JSON)…</button>
+    </div></details>
+  <button id="b-add">Add channel</button>
+  <button id="b-exp">Export / copy…</button>
+  <button id="b-load" disabled title="Open this page from the box to use this">Load from the box</button><button id="b-save" disabled title="Open this page from the box to use this">Save to the box</button><button id="b-rest" disabled title="Open this page from the box to use this">Restore…</button>
+  <span id="boxst" class="hint"></span>
+  <span id="status" class="hint"></span>
+</header>
+<main>
+  <div id="side"></div>
+  <div id="ed"></div>
+</main>
+<input type="file" id="f-imp" accept=".json,application/json" hidden>
+<input type="file" id="f-ims" accept=".xml,text/xml" hidden>
+<input type="file" id="f-logo" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+<input type="file" id="f-lib" accept=".xml,.json,text/xml,application/json" hidden>
+<dialog id="dlg"></dialog>
+
+<script id="spec" type="application/json">{"addon":"1.2.2","cats":[{"l":"Breaks","rows":[{"h":"Commercials and bumps"},{"id":"commercials_path","t":"folder","l":"Commercials folder","d":"","src":"video"},{"id":"bumps_path","t":"folder","l":"Bumps folder","d":"","src":"video"},{"id":"breaks_per_slot","t":"labelenum","l":"Commercial breaks per half hour","d":"2","o":["0","1","2","3","4"]},{"id":"chapter_breaks","t":"bool","l":"Commercial breaks at chapter marks","d":"true"},{"h":"House breaks and retro ads"},{"id":"house_breaks","t":"enum","l":"House breaks","d":"1","o":["When there are no commercials","Mix in with commercials","Off"]},{"id":"retro_ads","t":"bool","l":"Retro ads","d":"true","dep":"!eq(-1,2)"},{"id":"promo_style","t":"enum","l":"Look of promos and retro ads","d":"0","o":["Early-90s cable","Modern"]},{"id":"promo_music","t":"enum","l":"Music in promos and ads","d":"0","o":["The show's theme music","None (silent)"]},{"h":"Promos"},{"id":"promos_on","t":"bool","l":"Promos for what's coming up, in breaks","d":"true"},{"id":"promo_every","t":"enum","l":"How often","d":"1","o":["Every break","About half the breaks","Now and then"],"dep":"eq(-1,true)"},{"id":"promo_target","t":"enum","l":"Promote","d":"2","o":["What's on next","Something later today","Up next and later today"],"dep":"eq(-2,true)"},{"id":"promo_extras","t":"bool","l":"Also use short promo clips from a show's Extras folder","d":"true","dep":"eq(-3,true)"}]},{"l":"Channels","rows":[{"h":"What airs where"},{"id":"share_mode","t":"enum","l":"Shows on more than one channel","d":"0","o":["TV shows on one channel each (movies can repeat)","Everything on one channel each","Allow repeats on any channel"]},{"id":"shorts_mode","t":"enum","l":"Short programmes (under 12 min)","d":"0","o":["Pack several into one time slot","Only air them where I pinned them","One per time slot (rest is commercials)"]},{"id":"skip_short","t":"enum","l":"Skip episodes shorter than","d":"2","o":["Off","2 min","5 min","10 min"]},{"h":"Your own logos and clips (use either or both)"},{"id":"stations_folder","t":"folder","l":"Stations folder (holds a folder for each channel)","d":"","src":"files"},{"id":"logo_folder","t":"folder","l":"Logo folder (one folder of logos for all channels)","d":"","src":"pictures"}]},{"l":"On screen","rows":[{"h":"Banner, logo and rating"},{"id":"banner_secs","t":"labelenum","l":"Show channel banner for (seconds)","d":"6","o":["3","6","10"]},{"id":"logo_banner","t":"bool","l":"Show the logo in the channel banner","d":"true"},{"id":"logo_bug","t":"bool","l":"Station logo in the corner during programmes","d":"true"},{"id":"logo_corner","t":"enum","l":"Corner","d":"3","o":["Top left","Top right","Bottom left","Bottom right"],"dep":"eq(-1,true)"},{"id":"logo_opacity","t":"enum","l":"Logo opacity","d":"1","o":["30%","50%","70%","100%"],"dep":"eq(-2,true)"},{"id":"rating_box","t":"bool","l":"Show rating at start of programmes","d":"true"},{"id":"volume_bar","t":"bool","l":"Show a volume bar when the volume changes","d":"true"},{"h":"Changing channels"},{"id":"power_effect","t":"bool","l":"TV turn-on and turn-off effect (with sound)","d":"true"},{"id":"static_effect","t":"bool","l":"Static between channels","d":"true"},{"id":"static_sound","t":"bool","l":"Static sound","d":"true","dep":"eq(-1,true)"},{"id":"static_mode","t":"enum","l":"Static plays as","d":"0","o":["Automatic","Quick (interface sound)","Video clip (most reliable sound)"],"dep":"eq(-2,true)+eq(-1,true)"},{"h":"Picture"},{"id":"crt_mode","t":"enum","l":"CRT effect","d":"0","o":["Off","Subtle (scanlines, dark corners)","Full (curved glass, phosphor mask, rolling hum bar)"]},{"id":"number_style","t":"enum","l":"Channel number style","d":"4","o":["Amber pixel","Ice pixel","Mono box","Lime tube","Phosphor green","Neon magenta"]}]},{"l":"Guide & Weather","rows":[{"h":"TV Guide"},{"id":"guide_title","t":"text","l":"Guide title","d":"CableBox 42 Program Guide"},{"id":"guide_music_path","t":"folder","l":"Guide channel music folder (optional)","d":"","src":"music"},{"id":"guide_speed","t":"enum","l":"Guide scroll speed","d":"1","o":["Slow","Normal","Fast"]},{"h":"Weather"},{"id":"weather_source","t":"enum","l":"Weather data from","d":"0","o":["Automatic","Kodi weather service only","Open-Meteo only"]},{"id":"weather_location","t":"text","l":"Your city or lat,lon (used instead of Kodi's weather location)","d":""},{"id":"weather_units","t":"enum","l":"Units","d":"0","o":["Automatic","Fahrenheit","Celsius"]},{"id":"weather_title","t":"text","l":"Weather channel title","d":"Your Local Forecast"},{"id":"weather_music_path","t":"folder","l":"Weather channel music folder (smooth jazz!)","d":"","src":"music"}]},{"l":"Holidays & events","rows":[{"h":"Automatic holidays"},{"id":"seasons_on","t":"bool","l":"Holiday programming (automatic)","d":"true"},{"id":"season_intensity","t":"enum","l":"How much in the weeks before","d":"1","o":["A little","Some (grows toward the day)","Lots"],"dep":"eq(-1,true)"},{"id":"season_hold","t":"bool","l":"Save holiday episodes and movies for their season","d":"true","dep":"eq(-2,true)"},{"h":"Summer"},{"id":"summer_reruns","t":"enum","l":"Summer reruns (June to August)","d":"1","o":["Off","Broadcast networks","All channels"]}]},{"l":"Start-up & library","rows":[{"h":"Start-up"},{"id":"start_channel","t":"number","l":"Start on channel (0 = last watched)","d":"0"},{"id":"skip_menu","t":"bool","l":"Go straight to TV when opened","d":"false"},{"id":"autostart","t":"bool","l":"Turn the TV on when Kodi starts","d":"false"},{"h":"Sleep"},{"id":"sleep_cec","t":"bool","l":"Sleep timer also puts the TV in standby (CEC)","d":"false"},{"h":"Your Kodi library"},{"id":"keep_progress","t":"bool","l":"Keep my watch progress untouched","d":"true"}]},{"l":"Advanced","rows":[{"h":"Scheduling"},{"id":"horizon_hours","t":"labelenum","l":"Schedule ahead (hours)","d":"12","o":["6","12","24"]},{"id":"extras_unrecognised","t":"bool","l":"Also air extras with unrecognised names","d":"false"},{"h":"Playback and captions"},{"id":"av1_mode","t":"enum","l":"AV1 videos","d":"0","o":["Automatic (skip if this device can't decode AV1)","Always skip","Always play"]},{"id":"cc_fullscreen","t":"bool","l":"Captions: use Kodi's full-screen player","d":"true"},{"id":"cc_nudge","t":"enum","l":"Captions: rewind 1 second (embedded subtitles)","d":"0","o":["Automatic (CoreELEC only)","Always","Never"]},{"h":"Developer"},{"id":"dev_tools","t":"bool","l":"Developer tools","d":"false"}]}]}</script>
+<script id="logic">
+/* ===== CableBox 42 channel editor: logic (no DOM; the tests run this part alone) ===== */
+var CB = (function () {
+'use strict';
+var TYPES = ['network','movies','loop','guide','weather','extras','musicvideos','music'];
+var TYPE_LABEL = {network:'TV network (shows)',movies:'Movies',loop:'Loop (folder / clips)',guide:'TV Guide',weather:'Weather',extras:'Behind the scenes (movie extras)',musicvideos:'Music videos',music:'Music (songs)'};
+// the add-on's own defaults for a new channel (channels.py DEFAULTS)
+var DEFAULTS = {
+  network:{commercials:true,midroll:true,bumps:true,lineup:'strip',slot:30},
+  movies:{commercials:true,midroll:false,bumps:true,lineup:'shuffle',slot:30},
+  loop:{commercials:false,midroll:false,bumps:false,lineup:'shuffle',slot:0},
+  guide:{commercials:false,midroll:false,bumps:false,lineup:'shuffle',slot:30},
+  weather:{commercials:false,midroll:false,bumps:false,lineup:'shuffle',slot:30},
+  extras:{commercials:true,midroll:true,bumps:true,lineup:'shuffle',slot:30},
+  musicvideos:{commercials:true,midroll:true,bumps:true,lineup:'shuffle',slot:30,mv_captions:true},
+  music:{commercials:false,midroll:false,bumps:false,lineup:'shuffle',slot:60}
+};
+// source types: label, fields (k = key in the source, kind = how it is edited), picker = library list for suggestions
+var SOURCES = {
+  tvshow:{label:'TV show(s)',fields:[{k:'value',kind:'list',picker:'shows',ph:'one title per line'}]},
+  tvgenre:{label:'TV genre',fields:[{k:'value',kind:'text',picker:'tvGenres'}]},
+  tvdecade:{label:'TV decade',fields:[{k:'value',kind:'num',ph:'1980'}]},
+  network:{label:'Network (shows)',fields:[{k:'value',kind:'list',picker:'networks',ph:'one per line'}]},
+  studio:{label:'Studio (shows + movies)',fields:[{k:'value',kind:'text',picker:'studios'},{k:'what',kind:'what'}]},
+  tag:{label:'Tag',fields:[{k:'value',kind:'list',picker:'tags',ph:'one per line'},{k:'what',kind:'what'}]},
+  keyword:{label:'Title contains',fields:[{k:'value',kind:'text'},{k:'what',kind:'what'}]},
+  alltv:{label:'All TV shows',fields:[]},
+  origtitle:{label:'Original title script',fields:[{k:'value',kind:'list',ph:'hangul / han'}]},
+  movies:{label:'Movies (filtered)',fields:[{k:'genre',kind:'text',picker:'movieGenres',lab:'genre'},{k:'set',kind:'text',picker:'sets',lab:'set'},{k:'tag',kind:'text',picker:'tags',lab:'tag'},{k:'years',kind:'years',lab:'years'}]},
+  movie:{label:'Named movie(s)',fields:[{k:'value',kind:'list',picker:'movies',ph:'one title per line'}]},
+  folder:{label:'Folder',fields:[{k:'path',kind:'text'},{k:'mode',kind:'select',opts:['shows','sequential','shuffle']}]},
+  playlist:{label:'Playlist',fields:[{k:'path',kind:'text'}]},
+  holiday:{label:'Holiday episodes',fields:[{k:'season',kind:'text'}]},
+  musicvideos:{label:'Music videos',fields:[{k:'paths',kind:'list',ph:'folder per line (empty = library)'}]},
+  mgenre:{label:'Music genre',fields:[{k:'value',kind:'text'}]},
+  mdecade:{label:'Music decade',fields:[{k:'value',kind:'num',ph:'1980'}]},
+  martist:{label:'Music artist (Kodi id)',fields:[{k:'id',kind:'num'}]},
+  malbum:{label:'Music album (Kodi id)',fields:[{k:'id',kind:'num'}]},
+  mplaylist:{label:'Music playlist',fields:[{k:'path',kind:'text'}]},
+  mfolder:{label:'Music folder',fields:[{k:'path',kind:'text'}]}
+};
+var OFFAIR_STYLES=[['standby','1950s "Please stand by" test card'],['bars','Color bars'],['bars_tone','Color bars with tone']];
+var SIGNOFF_MODES=[['card','Built-in sign-off card'],['none','None'],['folder','A clip from a folder']];
+var WATCHED_TYPES = ['tvshow','tvgenre','tvdecade','movies','studio','tag','keyword','movie'];
+
+function hex(n){var s='';var a=new Uint8Array(n);
+  (typeof crypto!=='undefined'&&crypto.getRandomValues)?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)});
+  for(var i=0;i<n;i++)s+='0123456789abcdef'[a[i]&15];return s;}
+function newId(len,taken){var id;do{id=hex(len)}while(taken&&taken.has(id));if(taken)taken.add(id);return id;}
+function allIds(chans){var s=new Set();chans.forEach(function(c){s.add(c.id);(c.slots||[]).forEach(function(x){s.add(x.id)})});return s;}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+
+function parseConfig(text){
+  var d=JSON.parse(text);
+  if(Array.isArray(d))d={channels:d};
+  if(!d||typeof d!=='object'||!Array.isArray(d.channels))throw new Error('This is not a channels.json: no "channels" list.');
+  d.channels.forEach(function(c){if(!c||typeof c!=='object'||Array.isArray(c))throw new Error('A channel entry is not an object.')});
+  return d;   // edited in place: every key the page does not know stays where it is
+}
+function exportConfig(cfg){return JSON.stringify(cfg,null,2)+'\n';}
+
+function nextNumber(chans,start){var used=new Set(chans.map(function(c){return c.number}));var n=start==null?3:start;while(used.has(n))n++;return n;}
+function newChannel(cfg,type,name,number){
+  type=TYPES.indexOf(type)<0?'network':type;
+  var taken=allIds(cfg.channels);
+  var c={id:newId(8,taken),number:number==null?nextNumber(cfg.channels):number,name:name||'New channel',type:type,sources:[],dayparts:[],offair:[],slots:[]};
+  var d=DEFAULTS[type];for(var k in d)c[k]=d[k];
+  return c;
+}
+function duplicateChannel(cfg,ch){
+  var taken=allIds(cfg.channels);var c=clone(ch);
+  c.id=newId(8,taken);c.number=nextNumber(cfg.channels,ch.number+1);c.name=ch.name+' copy';
+  (c.slots||[]).forEach(function(s){s.id=newId(6,taken)});
+  return c;
+}
+function newSlot(cfg){return {id:newId(6,allIds(cfg.channels)),label:'',days:'all',start:'20:00',minutes:30,sources:[],order:'sequential',auto:false};}
+function newDaypart(){return {label:'',start:'06:00',end:'12:00',days:'all',sources:[]};}
+function newOffair(){return {start:'00:00',end:'05:00',days:'all'};}
+function newSource(type){var s={type:type};if(type==='studio'||type==='tag'||type==='keyword')s.what='both';if(type==='folder')s.mode='shows';return s;}
+
+// ---------------- the viewer's library (private; never exported) ----------------
+function lc(s){return String(s==null?'':s).toLowerCase();}
+function arr(v){return v==null||v===''?[]:Array.isArray(v)?v:[v];}
+function emptyLib(){return {shows:[],movies:[]};}
+function normItem(o){return {title:String(o.title||''),year:parseInt(o.year||0,10)||0,genre:arr(o.genre).map(String),studio:arr(o.studio).map(String),tag:arr(o.tag).map(String),set:o.set?String(o.set):''};}
+
+// Tiny tolerant XML reader (Kodi's export is plain nested elements). Returns {name,text,kids}.
+function xmlParse(src){
+  var root={name:'#',text:'',kids:[]},stack=[root],re=/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!\[CDATA\[([\s\S]*?)\]\]>|<\/([\w:.-]+)\s*>|<([\w:.-]+)((?:\s+[^<>]*?)?)(\/?)>|([^<]+)/g,m;
+  function dec(t){return t.replace(/&(lt|gt|amp|quot|apos|#\d+|#x[0-9a-fA-F]+);/g,function(_,e){return e==='lt'?'<':e==='gt'?'>':e==='amp'?'&':e==='quot'?'"':e==='apos'?"'":e[1]==='x'?String.fromCodePoint(parseInt(e.slice(2),16)):String.fromCodePoint(parseInt(e.slice(1),10))});}
+  while((m=re.exec(src))){
+    var top=stack[stack.length-1];
+    if(m[1]!==undefined)top.text+=m[1];
+    else if(m[2]){if(stack.length>1)stack.pop();}
+    else if(m[3]){var n={name:m[3],text:'',kids:[]};top.kids.push(n);if(!m[5])stack.push(n);}
+    else if(m[6])top.text+=dec(m[6]);
+  }
+  return root;
+}
+function xKids(n,name){return n.kids.filter(function(k){return k.name===name});}
+function xText(n,name){var k=xKids(n,name)[0];return k?k.text.trim():'';}
+function xTexts(n,name){return xKids(n,name).map(function(k){return k.text.trim()}).filter(Boolean);}
+
+// Kodi's "Export library" single file (videodb.xml). Format as documented; see README for what was checked.
+function parseLibraryXml(text){
+  var root=xmlParse(text),db=root.kids.filter(function(k){return k.name==='videodb'})[0]||root,lib=emptyLib();
+  xKids(db,'tvshow').forEach(function(n){
+    var year=parseInt(xText(n,'year'),10)||parseInt((xText(n,'premiered')||'').slice(0,4),10)||0;
+    lib.shows.push(normItem({title:xText(n,'title'),year:year,genre:xTexts(n,'genre'),studio:xTexts(n,'studio'),tag:xTexts(n,'tag')}));
+  });
+  xKids(db,'movie').forEach(function(n){
+    var set=xKids(n,'set')[0];
+    lib.movies.push(normItem({title:xText(n,'title'),year:parseInt(xText(n,'year'),10)||parseInt((xText(n,'premiered')||'').slice(0,4),10)||0,
+      genre:xTexts(n,'genre'),studio:xTexts(n,'studio'),tag:xTexts(n,'tag'),set:set?(xText(set,'name')||set.text.trim()):''}));
+  });
+  if(!lib.shows.length&&!lib.movies.length)throw new Error('No TV shows or movies found in this file. Use Kodi’s Settings > Media > Library > Export library (single file).');
+  return lib;
+}
+// same shape as JSON: {"shows":[{title,year,genre,studio,tag}],"movies":[{title,year,genre,studio,tag,set}]}
+function parseLibraryJson(text){
+  var d=JSON.parse(text),lib=emptyLib();
+  if(!d||(!Array.isArray(d.shows)&&!Array.isArray(d.movies)))throw new Error('Library JSON needs "shows" and/or "movies" lists.');
+  lib.shows=(d.shows||[]).map(normItem);lib.movies=(d.movies||[]).map(normItem);return lib;
+}
+function parseLibrary(text){return /^\s*[\[{]/.test(text)?parseLibraryJson(text):parseLibraryXml(text);}
+
+function distinct(items,f){var m={};items.forEach(function(it){f(it).forEach(function(v){if(v)m[v]=1})});return Object.keys(m).sort(function(a,b){return a.localeCompare(b)});}
+function buildIndex(lib){
+  var ix={lib:lib,showSet:new Set(lib.shows.map(function(s){return lc(s.title)})),
+    movieSet:new Set(),
+    shows:lib.shows.map(function(s){return s.title}).sort(function(a,b){return a.localeCompare(b)}),
+    tvGenres:distinct(lib.shows,function(s){return s.genre}),movieGenres:distinct(lib.movies,function(s){return s.genre}),
+    networks:distinct(lib.shows,function(s){return s.studio}),studios:distinct(lib.shows.concat(lib.movies),function(s){return s.studio}),
+    tags:distinct(lib.shows.concat(lib.movies),function(s){return s.tag}),sets:distinct(lib.movies,function(s){return s.set?[s.set]:[]}),
+    movies:lib.movies.map(movieName).sort(function(a,b){return a.localeCompare(b)})};
+  lib.movies.forEach(function(m){ix.movieSet.add(lc(m.title));ix.movieSet.add(lc(movieName(m)))});
+  ix.tvGenreSet=new Set(ix.tvGenres.map(lc));ix.movieGenreSet=new Set(ix.movieGenres.map(lc));
+  return ix;
+}
+function movieName(m){return m.year?m.title+' ('+m.year+')':m.title;}
+
+// How many shows / movies a source matches, as the add-on's resolvers read it. null = can't count (folders, music...).
+function matchSource(src,ix){
+  var L=ix.lib,t=src.type,v=arr(src.value).map(lc),what=src.what||'both',shows=[],movies=[];
+  var notg=new Set(arr(src.not_genres).map(lc));
+  function gOk(s){return !s.genre.some(function(g){return notg.has(lc(g))})}
+  switch(t){
+    case 'alltv':shows=L.shows;break;
+    case 'tvshow':shows=L.shows.filter(function(s){return v.indexOf(lc(s.title))>=0});break;
+    case 'tvgenre':shows=L.shows.filter(function(s){return s.genre.some(function(g){return lc(g)===v[0]})});break;
+    case 'tvdecade':var d=parseInt(src.value,10);shows=L.shows.filter(function(s){return s.year>=d&&s.year<d+10});break;
+    case 'network':shows=L.shows.filter(function(s){return s.studio.some(function(x){return v.indexOf(lc(x))>=0})&&gOk(s)});break;
+    case 'studio':case 'tag':case 'keyword':
+      var f=t==='tag'?function(it,w){return it.tag.some(function(x){return lc(x)===w})}:
+            t==='studio'?function(it,w){return it.studio.some(function(x){return lc(x).indexOf(w)>=0})}:
+            function(it,w){return lc(it.title).indexOf(w)>=0};
+      if(what==='both'||what==='tv')shows=L.shows.filter(function(s){return v.some(function(w){return f(s,w)})});
+      if(what==='both'||what==='movies')movies=L.movies.filter(function(m){return v.some(function(w){return f(m,w)})});
+      break;
+    case 'movies':
+      var y=src.years;
+      movies=L.movies.filter(function(m){
+        return (!src.genre||m.genre.some(function(g){return lc(g)===lc(src.genre)}))&&(!src.set||lc(m.set)===lc(src.set))&&
+          (!src.tag||m.tag.some(function(g){return lc(g)===lc(src.tag)}))&&(!y||(m.year>=parseInt(y[0],10)&&m.year<=parseInt(y[1],10)));});
+      break;
+    case 'movie':movies=L.movies.filter(function(m){return v.indexOf(lc(m.title))>=0||v.indexOf(lc(movieName(m)))>=0});break;
+    default:return null;
+  }
+  return {shows:shows.length,movies:movies.length};
+}
+
+// Problems with one source. level 'e' = the channel would plan empty (or this part would), 'w' = worth a look.
+function checkSource(src,ix){
+  var out=[];
+  if(!src||typeof src!=='object'||!src.type){return [{level:'e',text:'A source has no type.'}];}
+  if(!SOURCES[src.type])out.push({level:'i',text:'Source type "'+src.type+'" is not known to this page; it is kept as it is.'});
+  if(!ix)return out;
+  var t=src.type;
+  if(t==='tvshow'||t==='movie'){
+    var miss=arr(src.value).filter(function(n){var k=lc(n);return t==='tvshow'?!ix.showSet.has(k):!ix.movieSet.has(k)});
+    miss.forEach(function(n){out.push({level:'e',text:(t==='tvshow'?'Show':'Movie')+' "'+n+'" is not in your library (misspelt? the channel would plan without it).'})});
+  }
+  if(t==='tvgenre'&&src.value&&!ix.tvGenreSet.has(lc(src.value)))out.push({level:'e',text:'TV genre "'+src.value+'" is not in your library.'});
+  if(t==='movies'&&src.genre&&!ix.movieGenreSet.has(lc(src.genre)))out.push({level:'e',text:'Movie genre "'+src.genre+'" is not in your library.'});
+  if(t==='network'){var nets=new Set(ix.networks.map(lc));arr(src.value).filter(function(n){return !nets.has(lc(n))}).forEach(function(n){out.push({level:'w',text:'No show in your library has network "'+n+'".'})});}
+  var m=matchSource(src,ix);
+  if(m&&m.shows+m.movies===0&&!out.some(function(o){return o.level==='e'}))out.push({level:'e',text:'This source matches nothing in your library.'});
+  return out;
+}
+function allSourceLists(ch){
+  var l=[{where:'sources',list:ch.sources||[]}];
+  (ch.own?[{where:'own',list:ch.own}]:[]).forEach(function(x){l.push(x)});
+  (ch.dayparts||[]).forEach(function(d,i){var n=d.label||('block '+(i+1));
+    l.push({where:'time block "'+n+'"',list:d.sources||[]});
+    if(d.fallback)l.push({where:'time block "'+n+'" fallback',list:d.fallback});
+    if(d.own)l.push({where:'time block "'+n+'" own',list:d.own});});
+  (ch.slots||[]).forEach(function(s,i){l.push({where:'pinned slot "'+(s.label||('slot '+(i+1)))+'"',list:s.sources||[]})});
+  return l;
+}
+function checkChannel(cfg,ch,ix){
+  var out=[];
+  if(!ch.id)out.push({level:'e',text:'Channel has no id.'});
+  if(cfg.channels.some(function(o){return o!==ch&&o.id&&o.id===ch.id}))out.push({level:'e',text:'Another channel has the same id.'});
+  if(cfg.channels.some(function(o){return o!==ch&&o.number===ch.number}))out.push({level:'w',text:'Another channel has number '+ch.number+'.'});
+  if(typeof ch.number!=='number'||!isFinite(ch.number))out.push({level:'e',text:'Channel number must be a number.'});
+  if(!ch.name)out.push({level:'w',text:'Channel has no name.'});
+  var needs=['network','movies','loop','extras','musicvideos','music'].indexOf(ch.type)>=0;
+  if(needs&&!(ch.sources&&ch.sources.length)&&!(ch.dayparts&&ch.dayparts.length))out.push({level:'w',text:'No sources: this channel has nothing to play.'});
+  allSourceLists(ch).forEach(function(g){g.list.forEach(function(s){checkSource(s,ix).forEach(function(p){if(p.level!=='i'||g.where==='sources')out.push({level:p.level,text:g.where+': '+p.text})})})});
+  if(ch.type==='network'||ch.type==='movies'){
+    if(ch.slot===0)out.push({level:'i',text:'Programs start back to back: the guide shows a show starting at 8:22 in the 8:30 column marked >>> with no time.'});
+    else if(ch.slot&&[15,30,60].indexOf(ch.slot)<0)out.push({level:'w',text:'"Programs start on" should be 0, 15, 30 or 60.'});
+  }
+  (ch.dayparts||[]).forEach(function(d){if(d.start===d.end)out.push({level:'w',text:'Time block "'+(d.label||'')+'" starts and ends at the same time.'});});
+  slotOverlaps(ch).forEach(function(p){out.push({level:'w',text:'Pinned slots "'+(p[0].label||p[0].id)+'" ('+p[0].start+', '+(p[0].minutes||30)+' min) and "'+(p[1].label||p[1].id)+'" ('+p[1].start+', '+(p[1].minutes||30)+' min) overlap.'})});
+  var ids=new Set();(ch.slots||[]).forEach(function(s){if(!s.id)out.push({level:'e',text:'A pinned slot has no id.'});else if(ids.has(s.id))out.push({level:'e',text:'Two pinned slots share the id '+s.id+'.'});ids.add(s.id)});
+  return out;
+}
+// Pinned slots that overlap each other on the same channel (minutes of the week; a slot can run past midnight)
+function dayList(d){return d==='all'||d==null?[0,1,2,3,4,5,6]:d==='weekdays'?[0,1,2,3,4]:d==='weekends'?[5,6]:Array.isArray(d)?d.map(Number):[];}
+function slotSpans(s){
+  var m=/^(\d{1,2}):(\d{2})/.exec(s.start||'');if(!m)return [];
+  var st=parseInt(m[1],10)*60+parseInt(m[2],10),len=Number(s.minutes)>0?Number(s.minutes):30;
+  return dayList(s.days).map(function(d){return [d*1440+st,d*1440+st+len]});
+}
+function slotOverlaps(ch){
+  var sl=ch.slots||[],out=[],W=10080;
+  for(var i=0;i<sl.length;i++)for(var j=i+1;j<sl.length;j++){
+    var hit=slotSpans(sl[i]).some(function(a){return slotSpans(sl[j]).some(function(b){
+      return [-W,0,W].some(function(o){return a[0]<b[1]+o&&b[0]+o<a[1]})})});
+    if(hit)out.push([sl[i],sl[j]]);
+  }
+  return out;
+}
+// ---------------- the add-on's settings.xml (Kodi's addon_data copy): <settings version="2"><setting id=".." default="true">value</setting>
+function xesc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function xunesc(t){return t.replace(/&(lt|gt|amp|quot|apos);/g,function(_,e){return {lt:'<',gt:'>',amp:'&',quot:'"',apos:"'"}[e]});}
+function parseSettings(text){
+  if(!/<settings[\s>]/.test(text))throw new Error('This is not a CableBox 42 settings.xml (no <settings> element).');
+  var head=/<settings([^>]*)>/.exec(text)[1],m,items=[],re=/<setting\b([^>]*?)(\/>|>([\s\S]*?)<\/setting>)/g;
+  while((m=re.exec(text))){
+    var attrs={},a,ar=/([\w:-]+)="([^"]*)"/g,id=null;
+    while((a=ar.exec(m[1]))){if(a[1]==='id')id=xunesc(a[2]);else attrs[a[1]]=xunesc(a[2]);}
+    if(id===null)continue;
+    items.push({id:id,attrs:attrs,value:m[3]==null?'':xunesc(m[3])});
+  }
+  return {head:head,items:items};
+}
+function settingItem(model,id){for(var i=0;i<model.items.length;i++)if(model.items[i].id===id)return model.items[i];return null;}
+function getSetting(model,id,def){var it=settingItem(model,id);return it?it.value:def;}
+// a value equal to the default is marked default="true", as Kodi writes it
+function setSetting(model,id,value,def){
+  var it=settingItem(model,id);if(!it){it={id:id,attrs:{},value:''};model.items.push(it);}
+  it.value=String(value);
+  if(it.value===String(def))it.attrs.default='true';else delete it.attrs.default;
+}
+function exportSettings(model){
+  var out='<settings'+(model.head||' version="2"')+'>\n';
+  model.items.forEach(function(it){
+    var at=' id="'+xesc(it.id).replace(/"/g,'&quot;')+'"';
+    for(var k in it.attrs)at+=' '+k+'="'+xesc(it.attrs[k]).replace(/"/g,'&quot;')+'"';
+    out+='    <setting'+at+(it.value===''?' />':'>'+xesc(it.value)+'</setting>')+'\n';
+  });
+  return out+'</settings>\n';
+}
+// ---------------- server mode (the page served by the box): pure helpers; the fetches are in the ui script
+function modelFromValues(values){var items=[];Object.keys(values).forEach(function(k){items.push({id:k,attrs:{},value:String(values[k])})});return {head:' version="2"',items:items};}
+// changed values only: ids of the page's own list whose value differs from what the box last reported
+function settingsChanges(model,orig,ids){
+  var out={},n=0;
+  model.items.forEach(function(it){if((!ids||ids.indexOf(it.id)>=0)&&orig&&it.id in orig&&it.value!==orig[it.id]){out[it.id]=it.value;n++}});
+  return n?out:null;
+}
+function specIds(spec){var o=[];spec.cats.forEach(function(c){c.rows.forEach(function(r){if(r.id)o.push(r.id)})});return o;}
+// what a reply from the box means for the viewer
+function explainReply(status,body){
+  body=body||{};var errs=(body.errors&&body.errors.length)?body.errors.slice():(body.error?[body.error]:[]);
+  if(status>=200&&status<300)return {kind:'ok',errors:[]};
+  if(status===409&&body.changed)return {kind:'conflict',errors:errs};
+  if(status===401)return {kind:'pin',errors:errs,triesLeft:body.tries_left};
+  if(status===429)return {kind:'locked',errors:errs};
+  if(status===403)return {kind:'forbidden',errors:errs};
+  if(status===422)return {kind:'invalid',errors:errs};
+  return {kind:'error',errors:errs.length?errs:['The box said '+status+'.']};
+}
+function checkAll(cfg,ix){return cfg.channels.map(function(c){return checkChannel(cfg,c,ix)});}
+
+// days: "all", "weekdays" or a list of numbers, Monday = 0
+function daysKind(d){return d==='all'||d==='weekdays'||d==='weekends'?d:Array.isArray(d)?'custom':'other';}
+function toggleDay(days,n,on){var a=Array.isArray(days)?days.slice():[0,1,2,3,4,5,6];var i=a.indexOf(n);if(on&&i<0)a.push(n);if(!on&&i>=0)a.splice(i,1);return a.sort(function(x,y){return x-y});}
+
+return {TYPES:TYPES,TYPE_LABEL:TYPE_LABEL,DEFAULTS:DEFAULTS,SOURCES:SOURCES,WATCHED_TYPES:WATCHED_TYPES,newId:newId,allIds:allIds,clone:clone,
+  parseConfig:parseConfig,exportConfig:exportConfig,nextNumber:nextNumber,newChannel:newChannel,duplicateChannel:duplicateChannel,newSlot:newSlot,newDaypart:newDaypart,newOffair:newOffair,newSource:newSource,
+  xmlParse:xmlParse,parseLibraryXml:parseLibraryXml,parseLibraryJson:parseLibraryJson,parseLibrary:parseLibrary,buildIndex:buildIndex,matchSource:matchSource,checkSource:checkSource,checkChannel:checkChannel,checkAll:checkAll,
+  slotOverlaps:slotOverlaps,modelFromValues:modelFromValues,settingsChanges:settingsChanges,specIds:specIds,explainReply:explainReply,parseSettings:parseSettings,exportSettings:exportSettings,getSetting:getSetting,setSetting:setSetting,OFFAIR_STYLES:OFFAIR_STYLES,SIGNOFF_MODES:SIGNOFF_MODES,daysKind:daysKind,toggleDay:toggleDay,arr:arr,movieName:movieName};
+})();
+if(typeof module!=='undefined')module.exports=CB;
+</script>
+
+<script id="ui">
+/* ===== the page ===== */
+(function () {
+'use strict';
+if(typeof document==='undefined')return;
+var cfg=null, ix=null, sel=-1, dirty=false, updaters=[];
+var mode='channels', sm=null, sdirty=false, gsel=0, SPEC=JSON.parse(document.getElementById('spec').textContent);
+var $=function(id){return document.getElementById(id)};
+
+function h(tag,attrs){
+  var e=document.createElement(tag);
+  if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(k==='checked')e.checked=!!v;else e.setAttribute(k,v===true?'':v);}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c))c.forEach(function(x){if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x)});else e.appendChild(typeof c==='string'?document.createTextNode(c):c);}
+  return e;
+}
+function touch(){dirty=true;refresh();}
+function refresh(){paintSide();if(mode==='settings'){$('status').textContent=sm?sm.items.length+' settings in the file'+(sdirty?' · unsaved changes':''):'no settings.xml loaded';return;}
+ updaters.forEach(function(f){f()});$('status').textContent=cfg?cfg.channels.length+' channels'+(ix?' · library: '+ix.lib.shows.length+' shows, '+ix.lib.movies.length+' movies':' · no library loaded')+(dirty?' · unsaved changes':''):'';}
+var impMenu=document.getElementById('imp-menu');
+document.addEventListener('click',function(e){if(impMenu.open&&(!impMenu.contains(e.target)||e.target.tagName==='BUTTON'))impMenu.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')impMenu.open=false;});
+window.addEventListener('beforeunload',function(e){if(dirty||sdirty){e.preventDefault();e.returnValue='';}});
+
+// ---- dialogs
+function dlg(title,body,buttons){
+  var d=$('dlg');d.innerHTML='';d.appendChild(h('h3',null,title));d.appendChild(body);
+  var row=h('div',{class:'row'});(buttons||[]).forEach(function(b){row.appendChild(h('button',{onclick:function(){if(!b.keep)d.close();b.go&&b.go();}},b.label))});
+  row.appendChild(h('button',{onclick:function(){d.close()}},'Close'));d.appendChild(row);d.showModal();
+}
+function readFile(input,cb){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){cb(String(r.result),f.name)};r.readAsText(f);input.value='';}
+
+// ---- import / export
+function loadConfig(text){
+  try{var c=CB.parseConfig(text);}catch(e){alert('Could not read it: '+e.message);return;}
+  if(cfg&&dirty&&!confirm('Replace the lineup you are editing (unsaved changes)?'))return;
+  cfg=c;sel=cfg.channels.length?0:-1;dirty=false;render();refresh();
+}
+$('b-imp').onclick=function(){
+  var ta=h('textarea',{rows:8,placeholder:'…or paste the contents of channels.json here'});
+  dlg('Import channels.json',h('div',null,h('p',{class:'hint'},'The file is read in this browser and never sent anywhere. It lives in the add-on’s data folder (userdata/addon_data/script.cablebox42/channels.json).'),
+    h('div',{class:'row'},h('button',{onclick:function(){$('f-imp').click()}},'Choose file…')),ta),
+    [{label:'Import pasted text',go:function(){loadConfig(ta.value)}}]);
+};
+$('f-imp').onchange=function(){readFile($('f-imp'),function(t){$('dlg').close();loadConfig(t)});};
+$('b-lib').onclick=function(){
+  var ta=h('textarea',{rows:8,placeholder:'…or paste the file’s contents here'});
+  dlg('Import your library',h('div',null,
+    h('p',null,'In Kodi: Settings > Media > Library > Export library > Single file. Choose the XML (videodb.xml), or a JSON of the same shape (see README).'),
+    h('p',{class:'hint'},'Your library stays in this browser. It is not uploaded and is not saved into channels.json.'),
+    h('div',{class:'row'},h('button',{onclick:function(){$('f-lib').click()}},'Choose file…')),ta),
+    [{label:'Import pasted text',go:function(){loadLib(ta.value)}}]);
+};
+$('f-lib').onchange=function(){readFile($('f-lib'),function(t){$('dlg').close();loadLib(t)});};
+function loadLib(text){
+  try{var lib=CB.parseLibrary(text);}catch(e){alert('Could not read the library: '+e.message);return;}
+  ix=CB.buildIndex(lib);render();
+}
+$('b-add').onclick=function(){
+  mode='channels';
+  if(!cfg){cfg={version:2,channels:[]};}
+  var c=CB.newChannel(cfg,'network');cfg.channels.push(c);sel=cfg.channels.length-1;render();dirty=true;refresh();
+};
+$('b-exp').onclick=function(){
+  if(mode==='settings')return exportSettingsDlg();
+  if(!cfg){alert('Nothing to export yet: import a channels.json or add a channel.');return;}
+  var probs=CB.checkAll(cfg,ix),errs=0;probs.forEach(function(p){p.forEach(function(x){if(x.level==='e')errs++})});
+  var text=CB.exportConfig(cfg);
+  var ta=h('textarea',{rows:10,readonly:true},text);
+  dlg('Export',h('div',null,
+    errs?h('p',{class:'msg e'},errs+' error(s) in the lineup (red badges). You can still export.'):h('p',{class:'msg ok'},'No errors found.'),
+    h('p',null,'Close Kodi, back up the old channels.json, then copy the new file over it (add-on data folder) and start Kodi.'),
+    ta),
+    [{label:'Download channels.json',keep:true,go:function(){var a=h('a',{href:URL.createObjectURL(new Blob([text],{type:'application/json'})),download:'channels.json'});document.body.appendChild(a);a.click();a.remove();dirty=false;$('status').textContent='exported'}},
+     {label:'Copy to clipboard',keep:true,go:function(){ta.select();(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(function(){document.execCommand('copy')})}}]);
+};
+
+// ---- side list
+function worst(p){var l='';p.forEach(function(x){if(x.level==='e')l='e';else if(x.level==='w'&&l!=='e')l='w'});return l;}
+function paintSide(){
+  var s=$('side');s.innerHTML='';
+  if(mode==='settings'){SPEC.cats.forEach(function(c,i){s.appendChild(h('div',{class:'ch'+(i===gsel?' sel':''),onclick:function(){gsel=i;render()}},h('span',null,c.l)))});return;}
+  if(!cfg)return;
+  var probs=CB.checkAll(cfg,ix);
+  var order=cfg.channels.map(function(c,i){return i}).sort(function(a,b){return cfg.channels[a].number-cfg.channels[b].number});
+  order.forEach(function(i){var c=cfg.channels[i],w=worst(probs[i]);
+    s.appendChild(h('div',{class:'ch'+(i===sel?' sel':''),onclick:function(){sel=i;render()}},
+      h('span',{class:'num'},String(c.number)),h('span',null,c.name||'(no name)'),w?h('span',{class:'badge'+(w==='w'?' w':'')},w==='e'?'!':'?'):null,h('span',{class:'ty'},c.type)));});
+}
+
+// ---- editor widgets (all edit the loaded objects in place)
+function listOf(id,items){return h('datalist',{id:id},(items||[]).slice(0,3000).map(function(v){return h('option',{value:v})}));}
+var dlN=0;
+function field(obj,f,onChange){
+  var k=f.k,v=obj[k],inp;
+  function set(x,del){if(del)delete obj[k];else obj[k]=x;onChange&&onChange();touch();}
+  var listId=null;
+  if(f.picker&&ix&&ix[f.picker]){listId='dl'+(++dlN);}
+  if(f.kind==='text'){inp=h('input',{value:v==null?'':(Array.isArray(v)?v.join(', '):v),list:listId,oninput:function(e){var x=e.target.value;set(x,x==='')}});}
+  else if(f.kind==='num'){inp=h('input',{type:'number',value:v==null?'':v,placeholder:f.ph||'',oninput:function(e){var x=e.target.value;set(x===''?0:Number(x),false)}});}
+  else if(f.kind==='list'){
+    inp=h('textarea',{rows:Math.min(6,Math.max(2,CB.arr(v).length+1)),placeholder:f.ph||'',value:CB.arr(v).join('\n'),oninput:function(e){var a=e.target.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);set(a,false)}});
+    if(f.picker&&ix&&ix[f.picker]){
+      var pick=h('input',{list:listId,placeholder:'search your library and press Enter to add'});
+      pick.onkeydown=function(e){if(e.key==='Enter'&&pick.value.trim()){var a=CB.arr(obj[k]).slice();a.push(pick.value.trim());pick.value='';set(a,false);inp.value=a.join('\n');}};
+      return h('div',null,inp,pick,listOf(listId,ix[f.picker]));
+    }
+  }
+  else if(f.kind==='years'){
+    var y=v||[];var a=h('input',{type:'number',placeholder:'from',value:y[0]==null?'':y[0],style:'width:90px'}),b=h('input',{type:'number',placeholder:'to',value:y[1]==null?'':y[1],style:'width:90px'});
+    function upd(){if(a.value===''&&b.value==='')set(0,true);else set([a.value===''?1900:Number(a.value),b.value===''?2100:Number(b.value)],false);}
+    a.oninput=upd;b.oninput=upd;return h('span',null,a,' to ',b);
+  }
+  else if(f.kind==='what'){inp=h('select',{onchange:function(e){set(e.target.value)}},['both','tv','movies'].map(function(o){return h('option',{value:o,selected:(v||'both')===o},o==='both'?'shows and movies':o==='tv'?'shows only':'movies only')}));}
+  else if(f.kind==='select'){inp=h('select',{onchange:function(e){set(e.target.value)}},f.opts.map(function(o){return h('option',{value:o,selected:v===o},o)}));}
+  if(listId&&f.kind==='text')return h('span',null,inp,listOf(listId,ix[f.picker]));
+  return inp;
+}
+function sourceBox(list,i,rerender){
+  var s=list[i],spec=CB.SOURCES[s.type],box=h('div',{class:'box'}),info=h('div'),msg=h('span',{class:'hint'});
+  var typeSel=h('select',{onchange:function(e){var n=CB.newSource(e.target.value);list[i]=n;touch();rerender()}},
+    Object.keys(CB.SOURCES).map(function(t){return h('option',{value:t,selected:t===s.type},CB.SOURCES[t].label)}).concat(spec?[]:[h('option',{value:s.type,selected:true},s.type+' (unknown)')]));
+  var head=h('div',{class:'row'},typeSel);
+  if(spec)spec.fields.forEach(function(f){if(f.lab)head.appendChild(h('label',null,f.lab));head.appendChild(field(s,f));});
+  else{var ta=h('textarea',{rows:3,value:JSON.stringify(s)});ta.onchange=function(){try{list[i]=JSON.parse(ta.value);touch();rerender()}catch(e){alert('Not valid JSON')}};head.appendChild(ta);}
+  if(CB.WATCHED_TYPES.indexOf(s.type)>=0)head.appendChild(h('select',{title:'Watched filter',onchange:function(e){if(e.target.value==='any')delete s.watched;else s.watched=e.target.value;touch()}},
+    ['any','yes','no'].map(function(o){return h('option',{value:o,selected:(s.watched||'any')===o},o==='any'?'watched or not':o==='yes'?'watched only':'unwatched only')})));
+  head.appendChild(h('button',{class:'danger',onclick:function(){list.splice(i,1);touch();rerender()}},'Remove'));
+  head.appendChild(msg);box.appendChild(head);box.appendChild(info);
+  var up=function(){
+    info.innerHTML='';
+    var m=ix?CB.matchSource(s,ix):null;
+    msg.textContent=m?'matches '+m.shows+' show(s), '+m.movies+' movie(s)':'';
+    CB.checkSource(s,ix).forEach(function(p){info.appendChild(h('div',{class:'msg '+p.level},p.text))});
+  };
+  updaters.push(up);up();return box;
+}
+function sourcesEditor(list){
+  var wrap=h('div');
+  function draw(){wrap.innerHTML='';
+    list.forEach(function(_,i){wrap.appendChild(sourceBox(list,i,draw));});
+    var add=h('select',{onchange:function(e){if(!e.target.value)return;list.push(CB.newSource(e.target.value));touch();draw();}},
+      [h('option',{value:''},'+ Add a source…')].concat(Object.keys(CB.SOURCES).map(function(t){return h('option',{value:t},CB.SOURCES[t].label)})));
+    wrap.appendChild(add);}
+  draw();return wrap;
+}
+var DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function daysEditor(obj){
+  var wrap=h('span'),boxes=[];
+  var kind=h('select',{onchange:function(e){var v=e.target.value;obj.days=v==='custom'?[0,1,2,3,4,5,6]:v;touch();draw()}},
+    ['all','weekdays','weekends','custom'].map(function(o){return h('option',{value:o,selected:CB.daysKind(obj.days)===o||(o==='custom'&&CB.daysKind(obj.days)==='other')},o==='all'?'every day':o==='weekdays'?'weekdays':o==='weekends'?'weekends (Sat, Sun)':'chosen days')}));
+  function draw(){wrap.innerHTML='';wrap.appendChild(kind);
+    if(Array.isArray(obj.days))DAYN.forEach(function(n,d){wrap.appendChild(h('label',null,h('input',{type:'checkbox',checked:obj.days.indexOf(d)>=0,onchange:function(e){obj.days=CB.toggleDay(obj.days,d,e.target.checked);touch()}}),n))});}
+  draw();return wrap;
+}
+function timeIn(obj,k){return h('input',{type:'time',value:obj[k]||'',oninput:function(e){obj[k]=e.target.value;touch()}});}
+function textIn(obj,k,w,ph){return h('input',{value:obj[k]==null?'':obj[k],style:w?'width:'+w:'',placeholder:ph||'',oninput:function(e){obj[k]=e.target.value;touch()}});}
+function check(obj,k,label,def){return h('label',null,h('input',{type:'checkbox',checked:obj[k]==null?!!def:!!obj[k],onchange:function(e){obj[k]=e.target.checked;touch()}}),' '+label);}
+function csv(obj,k,ph){return h('input',{value:CB.arr(obj[k]).join(', '),placeholder:ph||'comma separated',oninput:function(e){var a=e.target.value.split(',').map(function(x){return x.trim()}).filter(Boolean);if(a.length)obj[k]=a;else delete obj[k];touch()}});}
+
+function section(title,body,add){return h('fieldset',null,h('legend',null,title),body,add||null);}
+
+// ---- settings editor
+$('t-ch').onclick=function(){mode='channels';render()};
+$('t-st').onclick=function(){mode='settings';render()};
+$('b-ims').onclick=function(){
+  var ta=h('textarea',{rows:8,placeholder:'…or paste the contents of settings.xml here'});
+  dlg('Import settings.xml',h('div',null,h('p',{class:'hint'},'It lives next to channels.json: userdata/addon_data/script.cablebox42/settings.xml. Settings this page has no row for are kept as they are.'),
+    h('div',{class:'row'},h('button',{onclick:function(){$('f-ims').click()}},'Choose file…')),ta),[{label:'Import pasted text',go:function(){loadSettings(ta.value)}}]);
+};
+$('f-ims').onchange=function(){readFile($('f-ims'),function(t){$('dlg').close();loadSettings(t)});};
+function loadSettings(text){
+  try{var m=CB.parseSettings(text);}catch(e){alert('Could not read it: '+e.message);return;}
+  if(sm&&sdirty&&!confirm('Replace the settings you are editing (unsaved changes)?'))return;
+  sm=m;sdirty=false;mode='settings';render();
+}
+function exportSettingsDlg(){
+  if(!sm){alert('Nothing to export yet: import a settings.xml first.');return;}
+  var text=CB.exportSettings(sm),ta=h('textarea',{rows:10,readonly:true},text);
+  dlg('Export settings.xml',h('div',null,h('p',null,'Close Kodi, back up the old settings.xml, copy this one over it, then start Kodi. A changed setting makes the add-on update schedules at its next start.'),ta),
+    [{label:'Download settings.xml',keep:true,go:function(){var a=h('a',{href:URL.createObjectURL(new Blob([text],{type:'application/xml'})),download:'settings.xml'});document.body.appendChild(a);a.click();a.remove();sdirty=false;refresh()}},
+     {label:'Copy to clipboard',keep:true,go:function(){ta.select();(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(function(){document.execCommand('copy')})}}]);
+}
+function renderSettings(ed){
+  if(!sm){ed.appendChild(h('div',{id:'blank'},h('h2',null,'Add-on settings'),
+    h('p',null,'Edit the add-on\u2019s Settings (guide and weather music, logo folder, breaks, on-screen options…) without the Kodi menus.'),
+    h('p',null,'Import settings.xml first, so the file keeps every setting this page doesn\u2019t show. Settings written for add-on version '+SPEC.addon+'.'),
+    h('button',{onclick:function(){sm={head:' version="2"',items:[]};render()}},'Or start an empty file (only the settings you change are written)')));return;}
+  var cat=SPEC.cats[gsel]||SPEC.cats[0];
+  ed.appendChild(h('p',{class:'hint'},'Folder and file settings are paths on the box. Kodi must be closed when you copy the file back.'));
+  var box=null;
+  cat.rows.forEach(function(row){
+    if(row.h!==undefined){box=h('fieldset',null,h('legend',null,row.h));ed.appendChild(box);return;}
+    if(!box){box=h('fieldset');ed.appendChild(box);}
+    var cur=CB.getSetting(sm,row.id,row.d),hint=h('span',{class:'hint'}),note=function(){hint.textContent=(CB.getSetting(sm,row.id,row.d)===row.d?'default':'changed from default '+(row.d===''?'(empty)':row.d))+(row.dep?' · only matters while the setting above it is on':'')},set=function(v){CB.setSetting(sm,row.id,v,row.d);sdirty=true;note();refresh();},inp;
+    if(row.t==='bool')inp=h('input',{type:'checkbox',checked:cur==='true',onchange:function(e){set(e.target.checked?'true':'false')}});
+    else if(row.t==='enum')inp=h('select',{onchange:function(e){set(e.target.value)}},row.o.map(function(o,i){return h('option',{value:String(i),selected:String(i)===cur},o)}));
+    else if(row.t==='labelenum')inp=h('select',{onchange:function(e){set(e.target.value)}},row.o.map(function(o){return h('option',{value:o,selected:o===cur},o)}));
+    else if(row.t==='number')inp=h('input',{type:'number',value:cur,style:'width:90px',oninput:function(e){set(e.target.value)}});
+    else inp=h('input',{value:cur,style:row.t==='folder'?'width:420px':'width:320px',placeholder:row.t==='folder'?'(none) path on the box':'',oninput:function(e){set(e.target.value)}});
+    var FOLDER_HELP={stations_folder:'One main folder with a subfolder per channel (its logo.png, station IDs, clips). Optional.',
+      logo_folder:'One folder of pictures named like your channels (Comedy Channel.png, 5.png). Optional: a logo picked for a channel in the Channels tab works without it.'};
+    note();box.appendChild(h('div',{class:'row'},h('label',null,row.l),inp,hint));
+    if(FOLDER_HELP[row.id])box.appendChild(h('div',{class:'hint',style:'margin:-2px 0 8px 12px'},FOLDER_HELP[row.id]));
+  });
+  ed.appendChild(h('div',{class:'hint'},'Settings are saved by Kodi only for values that differ from the default; this page marks them the same way.'));
+}
+
+// ---- server mode: only when this page was served by the box (http/https). From a file nothing is requested.
+var box={on:false,pin:'',gone:false,token:'',orig:null};
+function boxReq(method,path,body,opt){
+  opt=opt||{};var hd={'X-Editor-Pin':box.pin};if(!opt.raw)hd['Content-Type']='application/json';if(opt.label)hd['X-Logo-Label']=encodeURIComponent(opt.label);
+  return fetch('./api/'+path,{method:method,headers:hd,body:opt.raw||(body?JSON.stringify(body):undefined),cache:'no-store'})
+    .then(function(r){if(opt.blob&&r.ok)return r.blob().then(function(b){return {status:r.status,blob:b}});
+      return r.json().catch(function(){return {}}).then(function(j){return {status:r.status,body:j}})},
+          function(){boxGone();throw new Error('gone')});
+}
+function boxGone(){if(box.gone)return;box.gone=true;$('boxst').textContent='The box has gone (stopped or timed out). Your edits are kept here: use Export.';$('boxst').style.color='#ff6b6b';['b-load','b-save','b-rest','b-logo'].forEach(function(i){$(i).disabled=true})}
+function showErrors(title,errs){dlg(title,h('div',null,errs.map(function(e){return h('div',{class:'msg e'},e)})),[]);}
+// asks for the PIN when the box wants it, then runs again
+function withPin(fn){
+  return fn().then(function(res){
+    var x=CB.explainReply(res.status,res.body);
+    if(x.kind==='pin'){var p=prompt((box.pin?'Wrong PIN. ':'')+'PIN shown on the TV'+(x.triesLeft!=null?' ('+x.triesLeft+' tries left)':'')+':');if(p===null)return {status:0,body:{}};box.pin=p.trim();return withPin(fn);}
+    return res;});
+}
+function boxLoadAll(){
+  return withPin(function(){return boxReq('GET','file/channels.json')}).then(function(res){
+    if(res.status!==200)return report(res);
+    if(res.body.exists){loadConfig(res.body.text);box.token=res.body.hash;}
+    return boxReq('GET','library').then(function(l){if(l.status===200){ix=CB.buildIndex({shows:(l.body.shows||[]).map(normLib),movies:(l.body.movies||[]).map(normLib)});}
+      return boxReq('GET','settings')}).then(function(st){
+        if(st.status===200){box.orig=st.body.values;sm=CB.modelFromValues(st.body.values);sdirty=false;}
+        render();$('boxst').textContent='Connected to the box · if someone edits on the TV, reload';$('boxst').style.color='';});
+  }).catch(function(){});
+}
+function normLib(o){return {title:o.title||'',year:o.year||0,genre:o.genre||[],studio:o.studio||[],tag:o.tag||[],set:o.set||''};}
+function report(res){var x=CB.explainReply(res.status,res.body);if(res.status)showErrors(x.kind==='locked'?'Locked':'Not done',x.errors);}
+function boxSave(force){
+  var jobs=[];
+  if(dirty&&cfg){
+    jobs.push(withPin(function(){return boxReq('PUT','file/channels.json',{text:CB.exportConfig(cfg),base:box.token,force:!!force})}).then(function(res){
+      var x=CB.explainReply(res.status,res.body);
+      if(x.kind==='ok'){box.token=res.body.hash;dirty=false;return 'Lineup saved.';}
+      if(x.kind==='conflict'){conflictDlg();return null;}
+      report(res);return null;}));
+  }
+  var ch=sm&&sdirty?CB.settingsChanges(sm,box.orig,CB.specIds(SPEC)):null;
+  if(sdirty&&!ch){sdirty=false;}
+  if(ch){
+    jobs.push(withPin(function(){return boxReq('POST','settings',{changes:ch})}).then(function(res){
+      var x=CB.explainReply(res.status,res.body);
+      if(x.kind==='ok'){box.orig=res.body.values;sdirty=false;return 'Settings saved ('+Object.keys(ch).length+' changed).';}
+      report(res);return null;}));
+  }
+  if(!jobs.length){alert('Nothing to save.');return;}
+  Promise.all(jobs).then(function(msgs){var m=msgs.filter(Boolean);if(m.length){$('boxst').textContent=m.join(' ')+' Kodi picks it up on its own.';}refresh();}).catch(function(){});
+}
+function conflictDlg(){
+  dlg('Changed on the box',h('div',null,h('p',null,'channels.json was changed on the box (an edit on the TV, say) after you loaded it. Nothing was overwritten.'),
+    h('p',{class:'hint'},'Reload shows what is on the box now and replaces your edits here: download them first if you want to keep them.')),
+    [{label:'Download my edits',keep:true,go:function(){var t=CB.exportConfig(cfg);var a=h('a',{href:URL.createObjectURL(new Blob([t],{type:'application/json'})),download:'channels-my-edits.json'});document.body.appendChild(a);a.click();a.remove()}},
+     {label:'Reload from the box',go:function(){dirty=false;boxLoadAll()}},
+     {label:'Save anyway (overwrite the box)',go:function(){if(confirm('Overwrite what is on the box with your version? A backup of it is made first.'))boxSave(true)}}]);
+}
+// logos: the images in CableBox 42's logo folder on the box. Choosing sets the channel's own "logo" path.
+function thumb(name){
+  var img=h('img',{alt:name,style:'max-width:96px;max-height:54px;background:#000;display:block;margin:auto'});
+  boxReq('GET','logo/'+encodeURIComponent(name),null,{blob:true}).then(function(r){if(r.blob)img.src=URL.createObjectURL(r.blob)}).catch(function(){});
+  return img;
+}
+function logoDlg(ch,onDone){
+  withPin(function(){return boxReq('GET','logos')}).then(function(res){
+    if(res.status!==200)return report(res);
+    var L=res.body;
+    if(!L.enabled){dlg('Logos',h('p',null,L.why),[]);return;}
+    var grid=h('div',{style:'display:flex;flex-wrap:wrap;gap:8px;max-height:46vh;overflow:auto;margin:8px 0'});
+    L.files.forEach(function(f){grid.appendChild(h('div',{class:'box',style:'width:130px;text-align:center;cursor:pointer;margin:0',title:f.path,onclick:function(){ch.logo=f.path;dirty=true;$('dlg').close();onDone()}},thumb(f.name),h('div',{class:'hint',style:'word-break:break-all'},f.name)))});
+    if(!L.files.length)grid.appendChild(h('p',null,'The logo folder has no pictures yet.'));
+    var up=function(){$('f-logo').onchange=function(){
+      var f=$('f-logo').files[0];$('f-logo').value='';if(!f)return;
+      if(f.size>2*1024*1024){showErrors('Too big',['A logo must be up to 2 MB.']);return;}
+      f.arrayBuffer().then(function(buf){return withPin(function(){return boxReq('POST','logos',null,{raw:buf,label:ch.name||('Channel '+ch.number)})})}).then(function(r){
+        if(r.status===200){ch.logo=r.body.path;dirty=true;$('dlg').close();onDone();$('boxst').textContent='Uploaded '+r.body.name+' and set it as this channel\u2019s logo. CableBox 42 may take a couple of minutes to notice a new file in the folder.';}
+        else if(r.status===409&&r.body.exists){var ex=L.files.filter(function(x){return x.name.toLowerCase()===r.body.exists.toLowerCase()})[0];
+          dlg('Already there',h('p',null,'There is already a logo called '+r.body.exists+'. Nothing was overwritten. Rename your channel, or the file on your PC, to upload another.'),ex?[{label:'Use the one that is there',go:function(){ch.logo=ex.path;dirty=true;onDone()}}]:[]);}
+        else report(r);}).catch(function(){});};
+      $('f-logo').click();};
+    dlg('Logo for '+(ch.name||ch.number),h('div',null,h('p',{class:'hint'},(L.note?L.note+' ':'')+'Folder: '+L.folder+' \u00b7 click a picture to use it. Uploads are added as new files; existing files are never replaced.'),grid),
+      [{label:'Upload a new logo…',keep:true,go:up}]);
+  }).catch(function(){});
+}
+function restoreDlg(){
+  withPin(function(){return boxReq('GET','backups')}).then(function(res){
+    if(res.status!==200)return report(res);
+    var list=res.body.backups||[],body=h('div',null,list.length?null:h('p',null,'No backups yet: one is made before every save.'));
+    list.forEach(function(b){var d=b.name.replace('_',' ').replace(/(\d\d)(\d\d)(\d\d)(_\d+)?$/,'$1:$2:$3');
+      var row=h('div',{class:'row'},h('span',null,d));
+      [['channels','channels.json',b.channels],['settings','settings',b.settings]].forEach(function(k){if(k[2])row.appendChild(h('button',{onclick:function(){
+        if(!confirm('Put back '+k[1]+' from '+d+'? What is there now is backed up first.'))return;
+        withPin(function(){return boxReq('POST','restore',{name:b.name,what:k[0]})}).then(function(r){
+          if(r.status===200){$('dlg').close();boxLoadAll();$('boxst').textContent='Restored '+k[1]+' from '+d+'.';}else report(r);}).catch(function(){});}},'Restore '+k[1]))});
+      body.appendChild(row);});
+    dlg('Restore from a backup',body,[]);
+  }).catch(function(){});
+}
+$('b-load').onclick=function(){if((dirty||sdirty)&&!confirm('Replace your unsaved edits with what is on the box?'))return;dirty=sdirty=false;boxLoadAll()};
+$('b-save').onclick=function(){boxSave(false)};
+$('b-rest').onclick=restoreDlg;
+if(/^https?:$/.test(location.protocol)){
+  fetch('./api/ping',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.ok)return;box.on=true;['b-load','b-save','b-rest'].forEach(function(i){$(i).disabled=false;$(i).title=''});
+    $('boxst').textContent='Connected to '+(j.name||'the box');
+    boxLoadAll();
+    setInterval(function(){if(box.gone)return;fetch('./api/ping',{cache:'no-store'}).catch(boxGone)},20000);
+  }).catch(function(){});
+}
+
+// ---- the channel editor
+function render(){
+  var ed=$('ed');ed.innerHTML='';updaters=[];paintSide();
+  $('t-ch').className='tab'+(mode==='channels'?' on':'');$('t-st').className='tab'+(mode==='settings'?' on':'');
+  if(mode==='settings'){renderSettings(ed);refresh();return;}
+  if(!cfg){ed.appendChild(h('div',{id:'blank'},h('h2',null,'CableBox 42 channel editor'),
+    h('p',null,'Edit channels.json in your browser. Nothing is sent anywhere (when the box serves this page, only to that box), nothing is loaded from other sites, and nothing is saved until you download it or press Save to the box.'),
+    h('p',null,'1. Import channels.json.  2. Import your library (so the page knows which shows you really have).  3. Edit.  4. Export and copy the file into the add-on’s data folder with Kodi closed.'),
+    h('p',{class:'hint'},'A separate tool for CableBox 42, not part of the add-on. Fields this page does not know are kept when you export.')));return;}
+  var ch=cfg.channels[sel];if(!ch){ed.appendChild(h('div',{id:'blank'},'No channel selected.'));return;}
+  var probs=h('div');updaters.push(function(){probs.innerHTML='';var p=CB.checkChannel(cfg,ch,ix);if(!p.length)probs.appendChild(h('div',{class:'msg ok'},'No problems found.'));
+    p.forEach(function(x){probs.appendChild(h('div',{class:'msg '+x.level},x.text))});});
+  // identity
+  var typeSel=h('select',{onchange:function(e){if(confirm('Change type to '+e.target.value+'? Existing sources stay as they are.')){ch.type=e.target.value;touch();render()}else render()}},
+    CB.TYPES.map(function(t){return h('option',{value:t,selected:ch.type===t},CB.TYPE_LABEL[t])}).concat(CB.TYPES.indexOf(ch.type)<0?[h('option',{value:ch.type,selected:true},ch.type)]:[]));
+  ed.appendChild(h('div',{class:'row'},
+    h('button',{onclick:function(){var c=CB.duplicateChannel(cfg,ch);cfg.channels.push(c);sel=cfg.channels.length-1;dirty=true;render()}},'Duplicate'),
+    h('button',{class:'danger',onclick:function(){if(confirm('Delete channel '+ch.number+' '+ch.name+'?')){cfg.channels.splice(sel,1);sel=Math.min(sel,cfg.channels.length-1);dirty=true;render()}}},'Delete channel'),
+    h('span',{class:'hint'},'id '+ch.id+' (never changed)')));
+  ed.appendChild(probs);
+  ed.appendChild(section('Identity',h('div',null,h('div',{class:'row'},
+    h('label',null,'Number'),h('input',{type:'number',style:'width:80px',value:ch.number,oninput:function(e){ch.number=e.target.value===''?NaN:Number(e.target.value);touch()}}),
+    h('label',null,'Name'),textIn(ch,'name','220px'),h('label',null,'Type'),typeSel,
+    h('label',null,'Callsign'),h('input',{style:'width:80px',value:ch.callsign||'',placeholder:'(auto)',oninput:function(e){if(e.target.value)ch.callsign=e.target.value;else delete ch.callsign;touch()}})),
+    h('div',{class:'row'},h('label',null,'Logo'),h('input',{style:'width:340px',value:ch.logo==='none'?'':(ch.logo||''),placeholder:'(automatic: logo folder, station folder or built-in)',oninput:function(e){if(e.target.value)ch.logo=e.target.value;else delete ch.logo;touch()}}),
+      h('label',null,h('input',{type:'checkbox',checked:ch.logo==='none',onchange:function(e){if(e.target.checked)ch.logo='none';else delete ch.logo;touch();render()}}),' no logo'),
+      box.on&&!box.gone?h('button',{id:'b-logo',onclick:function(){logoDlg(ch,function(){render();refresh()})}},'Choose or upload…'):null,
+      h('span',{class:'hint'},box.on?'A file path on the box. A logo change never re-plans.':'A file path on the box (for example /storage/logos/Keystone.png). The page cannot see the box\u2019s files, so it is not checked. A logo change never re-plans.')))));
+  // settings (a missing field means the add-on's default for the type, so show that)
+  var dft=CB.DEFAULTS[ch.type]||CB.DEFAULTS.network;
+  var slotSel=h('select',{onchange:function(e){ch.slot=Number(e.target.value);touch()}},[[0,'back to back (no clock)'],[15,'quarter hours'],[30,'half hours'],[60,'hours']].map(function(o){return h('option',{value:o[0],selected:(ch.slot==null?dft.slot:ch.slot)===o[0]},o[1])}));
+  ed.appendChild(section('Playing',h('div',{class:'row'},check(ch,'commercials','Commercials',dft.commercials),check(ch,'midroll','Mid-show breaks',dft.midroll),check(ch,'bumps','Bumps',dft.bumps),
+    h('label',null,'Order'),h('select',{onchange:function(e){ch.lineup=e.target.value;touch()}},['strip','shuffle'].concat(['strip','shuffle'].indexOf(ch.lineup)<0&&ch.lineup?[ch.lineup]:[]).map(function(o){return h('option',{value:o,selected:(ch.lineup||dft.lineup)===o},o)})),
+    h('label',null,'Programs start on'),slotSel,
+    h('label',null,'Not these genres'),csv(ch,'not_genres','Animation, Kids'))));
+  // sources
+  if(ch.type!=='guide'&&ch.type!=='weather')ed.appendChild(section('What this channel plays (sources)',sourcesEditor(ch.sources=ch.sources||[])));
+  // dayparts
+  ch.dayparts=ch.dayparts||[];
+  var dpWrap=h('div');function drawDp(){dpWrap.innerHTML='';
+    ch.dayparts.forEach(function(d,i){
+      d.sources=d.sources||[];
+      dpWrap.appendChild(h('div',{class:'box'},h('div',{class:'row'},textIn(d,'label','180px','label'),timeIn(d,'start'),' to ',timeIn(d,'end'),daysEditor(d),check(d,'prime','prime time'),
+        h('button',{class:'danger',onclick:function(){ch.dayparts.splice(i,1);touch();drawDp()}},'Remove block')),
+        h('div',{class:'row'},h('label',null,'Not genres'),csv(d,'not_genres','')),
+        h('div',{class:'hint'},'Sources'),sourcesEditor(d.sources),
+        d.fallback?h('div',null,h('div',{class:'hint'},'Fallback sources'),sourcesEditor(d.fallback)):h('button',{onclick:function(){d.fallback=[];touch();drawDp()}},'+ Fallback sources')));});
+    dpWrap.appendChild(h('button',{onclick:function(){ch.dayparts.push(CB.newDaypart());touch();drawDp()}},'+ Add a time block'));}
+  drawDp();ed.appendChild(section('Time blocks',dpWrap));
+  // slots
+  ch.slots=ch.slots||[];
+  var slWrap=h('div');function drawSl(){slWrap.innerHTML='';
+    ch.slots.forEach(function(s,i){s.sources=s.sources||[];
+      slWrap.appendChild(h('div',{class:'box'},h('div',{class:'row'},textIn(s,'label','180px','label'),timeIn(s,'start'),h('label',null,'minutes'),h('input',{type:'number',style:'width:70px',value:s.minutes,oninput:function(e){s.minutes=Number(e.target.value);touch()}}),daysEditor(s),
+        h('label',null,'order'),textIn(s,'order','110px'),check(s,'auto','auto'),h('span',{class:'hint'},'id '+s.id),
+        h('button',{class:'danger',onclick:function(){ch.slots.splice(i,1);touch();drawSl()}},'Remove slot')),sourcesEditor(s.sources)));});
+    slWrap.appendChild(h('button',{onclick:function(){ch.slots.push(CB.newSlot(cfg));touch();drawSl()}},'+ Pin a show'));}
+  drawSl();ed.appendChild(section('Pinned shows',slWrap));
+  // off air
+  ch.offair=ch.offair||[];
+  var ofWrap=h('div');function drawOf(){ofWrap.innerHTML='';
+    ch.offair.forEach(function(o,i){ofWrap.appendChild(h('div',{class:'row'},timeIn(o,'start'),' to ',timeIn(o,'end'),daysEditor(o),h('button',{class:'danger',onclick:function(){ch.offair.splice(i,1);touch();drawOf()}},'Remove')))});
+    ofWrap.appendChild(h('button',{onclick:function(){ch.offair.push(CB.newOffair());touch();drawOf()}},'+ Add off-air hours'));}
+  drawOf();
+  var styleSel=h('select',{onchange:function(e){ch.offair_style=e.target.value;touch()}},
+    CB.OFFAIR_STYLES.map(function(o){return h('option',{value:o[0],selected:(ch.offair_style||'standby')===o[0]},o[1])}).concat(ch.offair_style&&!CB.OFFAIR_STYLES.some(function(o){return o[0]===ch.offair_style})?[h('option',{value:ch.offair_style,selected:true},ch.offair_style)]:[]));
+  var curMode=ch.signoff_mode||(ch.signoff_path?'folder':'card');
+  var modeSel=h('select',{onchange:function(e){ch.signoff_mode=e.target.value;touch();render()}},CB.SIGNOFF_MODES.map(function(o){return h('option',{value:o[0],selected:curMode===o[0]},o[1])}));
+  ed.appendChild(section('Off-air hours',h('div',null,ofWrap,h('div',{class:'row'},h('label',null,'Off-air screen'),styleSel,h('label',null,'Sign-off'),modeSel,
+    curMode==='folder'?textIn(ch,'signoff_path','260px','sign-off clip folder'):null,h('label',null,'Sign-on clip folder'),textIn(ch,'signon_path','260px','(none)')))));
+  // raw
+  var raw=h('textarea',{rows:12,value:JSON.stringify(ch,null,2)});
+  ed.appendChild(h('details',null,h('summary',null,'Advanced: this channel as raw JSON'),
+    h('p',{class:'hint'},'Every field is here, including ones this page has no control for. Apply replaces the channel with what you typed (the id must stay).'),raw,
+    h('button',{onclick:function(){try{var n=JSON.parse(raw.value);if(n.id!==ch.id&&!confirm('The id changed. The add-on treats this as a different channel (its schedule is dropped). Continue?'))return;cfg.channels[sel]=n;dirty=true;render()}catch(e){alert('Not valid JSON: '+e.message)}}},'Apply')));
+  refresh();
+}
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<settings version="2">
+    <setting id="bumps_path" default="true" />
+    <setting id="breaks_per_slot" default="true">2</setting>
+    <setting id="chapter_breaks">true</setting>
+    <setting id="chapters_status">42 of 42</setting>
+    <setting id="retro_ads">true</setting>
+    <setting id="promo_style" default="true">0</setting>
+    <setting id="promo_music">1</setting>
+    <setting id="promo_every">1</setting>
+    <setting id="promo_target">2</setting>
+    <setting id="tool_preview_promo" default="true" />
+    <setting id="share_mode" default="true">0</setting>
+    <setting id="shorts_mode" default="true">0</setting>
+    <setting id="skip_short">2</setting>
+    <setting id="stations_folder">/root/stations/</setting>
+    <setting id="logo_folder" default="true" />
+    <setting id="banner_secs" default="true">6</setting>
+    <setting id="logo_banner">true</setting>
+    <setting id="logo_bug">false</setting>
+    <setting id="logo_corner">3</setting>
+    <setting id="logo_opacity">1</setting>
+    <setting id="rating_box">true</setting>
+    <setting id="power_effect">true</setting>
+    <setting id="static_effect">true</setting>
+    <setting id="static_mode" default="true">0</setting>
+    <setting id="tool_cckeys" default="true" />
+    <setting id="guide_title" default="true">CableBox 42 Program Guide</setting>
+    <setting id="guide_music_path" default="true" />
+    <setting id="guide_speed">1</setting>
+    <setting id="weather_source" default="true">0</setting>
+    <setting id="weather_location">Leeds</setting>
+    <setting id="weather_units" default="true">0</setting>
+    <setting id="weather_title" default="true">Your Local Forecast</setting>
+    <setting id="weather_music_path" default="true" />
+    <setting id="seasons_on">true</setting>
+    <setting id="season_intensity">1</setting>
+    <setting id="season_hold">true</setting>
+    <setting id="halloween_on">true</setting>
+    <setting id="halloween_commercials" default="true" />
+    <setting id="halloween_bumps">/root/library/ads</setting>
+    <setting id="halloween_tags" default="true">halloween, spooky, horror</setting>
+    <setting id="halloween_genres">Western</setting>
+    <setting id="thanksgiving_on">true</setting>
+    <setting id="thanksgiving_commercials" default="true" />
+    <setting id="thanksgiving_bumps" default="true" />
+    <setting id="thanksgiving_tags" default="true">thanksgiving</setting>
+    <setting id="thanksgiving_genres">Western</setting>
+    <setting id="christmas_on">true</setting>
+    <setting id="christmas_commercials" default="true" />
+    <setting id="christmas_bumps" default="true" />
+    <setting id="christmas_tags" default="true">christmas, xmas, holiday</setting>
+    <setting id="christmas_genres">Western</setting>
+    <setting id="rerun_today" default="true" />
+    <setting id="specials_today" default="true" />
+    <setting id="seasons_today" default="true" />
+    <setting id="start_channel">7</setting>
+    <setting id="skip_menu" default="true">false</setting>
+    <setting id="autostart" default="true">false</setting>
+    <setting id="sleep_cec" default="true">false</setting>
+    <setting id="keep_progress">false</setting>
+    <setting id="tool_progress" default="true" />
+    <setting id="tool_refresh" default="true" />
+    <setting id="tool_restart_series" default="true" />
+    <setting id="tool_fillers" default="true" />
+    <setting id="tool_extras" default="true" />
+    <setting id="tool_chapters" default="true" />
+    <setting id="tool_skipped" default="true" />
+    <setting id="tool_reset" default="true" />
+    <setting id="horizon_hours">24</setting>
+    <setting id="extras_unrecognised" default="true">false</setting>
+    <setting id="av1_mode" default="true">0</setting>
+    <setting id="cc_fullscreen">true</setting>
+    <setting id="cc_nudge">1</setting>
+    <setting id="dev_tools">true</setting>
+    <setting id="guide_top" default="true">0</setting>
+    <setting id="tool_finder" default="true" />
+    <setting id="tool_folders" default="true" />
+    <setting id="tool_quick" default="true" />
+    <setting id="tool_seasons" default="true" />
+    <setting id="tool_shows" default="true" />
+    <setting id="tool_specials" default="true" />
+    <setting id="tool_wizard" default="true" />
+    <setting id="static_sound">false</setting>
+    <setting id="promos_on">false</setting>
+    <setting id="house_breaks">0</setting>
+    <setting id="promo_extras">false</setting>
+    <setting id="summer_reruns">0</setting>
+    <setting id="number_style">4</setting>
+    <setting id="crt_mode">0</setting>
+    <setting id="commercials_path">/root/library/ads/</setting>
+</settings>

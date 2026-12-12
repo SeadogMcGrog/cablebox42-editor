@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.cablebox42.editor" name="CableBox 42 Editor" version="0.1.1" provider-name="Seadog McGrog">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Edit CableBox 42 channels and settings from a browser</summary>
+        <description lang="en_GB">A companion to CableBox 42. While its dialog is open it runs a small web server on this box so you can edit channels.json and CableBox 42's settings from a phone or computer on your own network. It asks for a PIN, answers only private-network devices, and stops when you press Cancel or after 15 minutes without activity. Nothing runs the rest of the time. Not in the Kodi repository: install from the zip on GitHub.</description>
+        <license>MPL-2.0</license>
+        <platform>all</platform>
+    </extension>
+</addon>

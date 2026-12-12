@@ -1,0 +1,52 @@
+# CableBox 42 channel editor
+
+A one-page editor for the CableBox 42 add-on's `channels.json`. Open `index.html` in any browser (or the GitHub Pages copy). No server and no install needed. The page loads nothing from other sites, keeps nothing in the browser between visits, and writes no file by itself. A strict Content-Security-Policy lets it talk only to the server it came from: opened from a file or GitHub Pages there is none, so it makes no request at all; served by the companion add-on on your box (below) it talks to that box only.
+
+A separate tool for CableBox 42: not part of the `script.cablebox42` add-on and not in the Kodi repository.
+
+## Use it
+1. **Close Kodi**, then **back up** `channels.json` (Kodi's `userdata/addon_data/script.cablebox42/`).
+2. Open the page, **Import channels.json…** (file or paste). It starts blank: it never ships anyone's lineup.
+3. **Import library…** so the page knows what you own: in Kodi, *Settings > Media > Library > Export library > Single file*, then choose the XML it writes (`videodb.xml`). With a library loaded the pickers list your shows, genres, networks, studios, tags and sets, a show or genre that isn't in it gets a red error (the channel would plan empty), and each source shows how many shows/movies it matches. The library stays in the browser: not uploaded, not saved into `channels.json`.
+4. Edit. **Export / copy…** downloads `channels.json`; copy it over the old one, start Kodi. The add-on says `Schedules: channels changed - refreshing` and re-plans only the channels you changed; a rename or renumber alone re-plans nothing.
+
+## What it keeps
+It edits the loaded file in place: fields and source types the page doesn't know survive Import then Export unchanged, and the *Advanced* box on each channel shows every field as raw JSON. Existing ids are never changed. New channels get an 8-hex id, new pinned slots a 6-hex id, a duplicate gets new ones. A missing field is shown as the add-on's default for the channel type.
+
+## Settings tab
+**Import settings.xml…** (the add-on's `settings.xml`, next to `channels.json`) opens the Settings tab: the add-on's visible settings in its own groups (guide and weather music folders, logo folder, breaks, on-screen options, holidays, start-up, advanced), labelled from the add-on's own strings. Everything else in the file (hidden settings, tool rows) is kept as it is, and a value equal to the default is marked `default="true"` the way Kodi writes it. Export and copy it with Kodi closed, like `channels.json`. The list is generated from the add-on: `python tools/gen_settings_spec.py PATH/TO/script.cablebox42` (made for 1.2.2). Dependent settings (for example the corner of the logo bug) are listed but not greyed out.
+
+## Server mode (the companion add-on)
+`addon/script.cablebox42.editor/` is a small Kodi add-on (id `script.cablebox42.editor`, not in the Kodi repository: install the zip from GitHub, made with `python tools/build_addon.py`). **It opens a port while it runs.** Open it from Add-ons: a dialog shows the address (`http://<box>:8042`) and a four-digit PIN, and the server runs only while that dialog is open. Cancel or Back stops it, so does 15 minutes without activity (with a warning), and so does Kodi exiting. Nothing runs the rest of the time.
+- It answers only devices on a private network, needs the PIN on every request (five wrong tries lock it until you restart it), and can touch only: read and replace `channels.json`, read and change the settings this page lists, read the library, list the logo folder and add new pictures to it, and its own backup folders. No path or file name from a request is used.
+- The page then loads the lineup, settings and library by itself and adds **Save to the box**, **Load from the box** and **Restore…**. Standalone Import / Export still work.
+- Every save first copies `channels.json` and `settings.xml` into `addon_data/script.cablebox42.editor/backups/<date_time>/` (the newest 20 are kept; if the backup can't be written, nothing is saved). If `channels.json` changed on the box since you loaded it, the save is refused; you can download your edits, reload, or save anyway.
+- Settings are sent as changed values only and applied with Kodi's own `setSetting`, never by replacing `settings.xml` under a running Kodi.
+- **Kodi picks changes up on its own, but CableBox 42 applies lineup and settings changes only while the TV is off** (about a minute or two after switching it off, seen in the rig). That is the add-on's own rule. With the TV off a saved change is picked up within seconds.
+- **Logos:** in server mode a channel's Logo row gets *Choose or upload…*. It lists the pictures in CableBox 42's logo folder (the *Logo folder* setting) with previews. Nothing needs setting up: if no Logo folder is set, or it is on a network share, the editor uses a `logos` folder inside CableBox 42's own data (`addon_data/script.cablebox42/logos/`, made on first use, the one exception to "nothing else in CableBox 42's folder"), and each channel points straight at its file, and picking one sets the channel's `logo` path. *Upload* adds a picture to that folder: the server checks the bytes really are a PNG, JPEG, GIF or WebP (2 MB at most; SVG is refused, Kodi can't show it), names the file itself from the channel's name (letters, digits, spaces, dashes only), and **never replaces or deletes an existing file** (if the name is taken you are told and can use the one there). CableBox 42 may take a couple of minutes to notice a new file in the folder.
+- Tests: `python tests/test_server.py` (the real server in a temp folder).
+
+## Library JSON (instead of the XML)
+```json
+{"shows":  [{"title":"Seinfeld","year":1989,"genre":["Comedy"],"studio":["NBC"],"tag":[]}],
+ "movies": [{"title":"Heat","year":1995,"genre":["Crime"],"studio":[],"tag":[],"set":""}]}
+```
+
+## Tests
+`deno run -A tests/test.js` (no install, no network): round trip of every lineup in `../kodi-test` and `../rig`, edits touch only their channel, ids, library import and match counts, warnings, and no network code in the page.
+
+## Status
+Checked in the rig (Kodi 21.3, add-on 1.2.2, 12 Dec 2026):
+- **Library import:** Kodi's own export (JSON-RPC `VideoLibrary.Export` with a path writes the single file `videodb.xml`; Settings > Media > Library > Export library > Single file is the same) parses to exactly what Kodi reports for its 15 shows and 8 movies (title, year, genres, networks, tags, sets). The rig's library has few studios, tags and sets, so those fields are lightly tested. Match counts were not yet compared with the add-on's own counts, and the 4,200-episode library was not tried.
+- **Edits load in the add-on:** a lineup edited only through the page's logic (new channel, duplicate, source added, pinned slot, time block, off-air hours, channel deleted) installed with Kodi stopped, then started: log shows `Schedules: channels changed - refreshing`, no errors, the new and duplicated channels planned, the three changed channels re-planned from after what's on air, untouched channels kept every entry, the deleted channel's schedule was dropped. Rename + renumber alone: every channel's hash stayed the same and no programme changed (only the clip-folder paths follow the new number).
+- Not checked: that a series keeps its place after a changed channel (bookmarks), a browser other than the built-in one, mobile layout.
+
+- **Settings:** the rig's `settings.xml` round-trips byte for byte; a copy edited in the page (guide and weather music folders, guide title) was installed with Kodi stopped, and the add-on read the new values after start (checked with `getSetting`). Kodi did not rewrite the file.
+- **Weekends:** `days: "weekends"` is accepted by the add-on (Sat, Sun), checked live and across a full week with its own scheduling code.
+
+- **Server mode (rig, Kodi 21.3):** page loaded from the box, wrong then right PIN, lineup, 15-show library and settings loaded by themselves; a lineup save replaced the file in one step, left a backup of the old one and the add-on refreshed; a settings save changed one value and nothing else; clash refused with nothing overwritten, *Save anyway* worked; bad JSON, duplicate number or id, missing id, unknown or wrong settings and paths outside the allowed names were all refused; restoring `channels.json` and a setting worked; Back, and Kodi exiting, closed the port; the page said "the box has gone" and kept its edits. With the TV on a saved lineup change waited until the TV was off, then planned, and the picture never changed.
+- **Not yet checked:** the N2 measurements (CPU, load, frame rate, memory) in `briefs\editor-companion-addon.md`; the 4,200-episode library through the server (the rig's 15 shows and 8 movies take about 2 s to read); the 15-minute idle stop live (only its clock is tested); several network adapters.
+
+- **Logos (rig):** the picker listed the folder's pictures with working previews and ignored a text file; an upload through the page landed as `Keystone Live.png` with the bytes sent; the same name again was refused and nothing changed; saving the lineup with the new `logo` path caused no replan. The server tests cover bad names (`../`), SVG and non-images, size, and no overwrite.
+
+Licence and repository name are for the maintainer to choose.

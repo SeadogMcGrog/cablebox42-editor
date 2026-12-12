@@ -1,0 +1,3787 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<videodb>
+    <version>1</version>
+    <movie>
+        <title>Harbor Lights</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>25</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-25</lastplayed>
+        <file></file>
+        <path>/root/library/movies/Harbor Lights (1987)/</path>
+        <filenameandpath>/root/library/movies/Harbor Lights (1987)/Harbor Lights (1987).mp4</filenameandpath>
+        <basepath>/root/library/movies/Harbor Lights (1987)/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1987</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer>Harbor Lights (1987)-trailer.mp4</trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>320</width>
+                    <height>240</height>
+                    <durationinseconds>1500</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>1322.000000</position>
+            <total>1495.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:16:54</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fHarbor%20Lights%20(1987)%2fHarbor%20Lights%20(1987).mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>Little Reel</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>1</playcount>
+        <lastplayed>2026-11-29</lastplayed>
+        <file></file>
+        <path>/root/library/movies/Little Reel (1952)/</path>
+        <filenameandpath>/root/library/movies/Little Reel (1952)/Little Reel (1952).mp4</filenameandpath>
+        <basepath>/root/library/movies/Little Reel (1952)/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1952</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer></trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>640</width>
+                    <height>480</height>
+                    <durationinseconds>45</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-16 17:21:56</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fLittle%20Reel%20(1952)%2fLittle%20Reel%20(1952).mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>Quiet Harbor</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>25</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed></lastplayed>
+        <file></file>
+        <path>/root/library/movies/Quiet Harbor (1995)/</path>
+        <filenameandpath>/root/library/movies/Quiet Harbor (1995)/Quiet Harbor (1995).mp4</filenameandpath>
+        <basepath>/root/library/movies/Quiet Harbor (1995)/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1995</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer>Quiet Harbor (1995)-trailer.mp4</trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>320</width>
+                    <height>240</height>
+                    <durationinseconds>1500</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:22:28</dateadded>
+        <art>
+            <poster>/root/library/movies/Quiet Harbor (1995)/poster.jpg</poster>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fQuiet%20Harbor%20(1995)%2fQuiet%20Harbor%20(1995).mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>Second Wind</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>25</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed></lastplayed>
+        <file></file>
+        <path>/root/library/movies/Second Wind (1991)/</path>
+        <filenameandpath>/root/library/movies/Second Wind (1991)/Second Wind (1991).mp4</filenameandpath>
+        <basepath>/root/library/movies/Second Wind (1991)/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1991</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer>Second Wind (1991)-trailer.mp4</trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>320</width>
+                    <height>240</height>
+                    <durationinseconds>1500</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:17:07</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fSecond%20Wind%20(1991)%2fSecond%20Wind%20(1991).mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>Test Film</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>25</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed></lastplayed>
+        <file></file>
+        <path>/root/library/movies/Test_Film_2001/</path>
+        <filenameandpath>/root/library/movies/Test_Film_2001/Test_Film_2001.mp4</filenameandpath>
+        <basepath>/root/library/movies/Test_Film_2001/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>true</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>2001</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer>Test_Film_2001-trailer.mp4</trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>320</width>
+                    <height>240</height>
+                    <durationinseconds>1500</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-12 08:20:14</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fTest_Film_2001%2fTest_Film_2001.mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>The Long Field</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>25</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-29</lastplayed>
+        <file></file>
+        <path>/root/library/movies/The Long Field (1979)/</path>
+        <filenameandpath>/root/library/movies/The Long Field (1979)/The Long Field (1979).mp4</filenameandpath>
+        <basepath>/root/library/movies/The Long Field (1979)/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1979</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer>The Long Field (1979)-trailer.mp4</trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>320</width>
+                    <height>240</height>
+                    <durationinseconds>1500</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>555.000000</position>
+            <total>1500.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:17:20</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fThe%20Long%20Field%20(1979)%2fThe%20Long%20Field%20(1979).mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>The Fugitive</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot>On the run.</plot>
+        <tagline></tagline>
+        <runtime>25</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed></lastplayed>
+        <file></file>
+        <path>/root/library/movies/The_Fugitive_1993_BluRay/</path>
+        <filenameandpath>/root/library/movies/The_Fugitive_1993_BluRay/The_Fugitive_1993_BluRay_1080p.mp4</filenameandpath>
+        <basepath>/root/library/movies/The_Fugitive_1993_BluRay/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>true</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1993</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer>The_Fugitive_1993_BluRay_1080p-trailer.mp4</trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>320</width>
+                    <height>240</height>
+                    <durationinseconds>1500</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-12 05:37:14</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fThe_Fugitive_1993_BluRay%2fThe_Fugitive_1993_BluRay_1080p.mp4/</thumb>
+        </art>
+    </movie>
+    <movie>
+        <title>Tiny Toon</title>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed></lastplayed>
+        <file></file>
+        <path>/root/library/movies/Tiny Toon (1950)/</path>
+        <filenameandpath>/root/library/movies/Tiny Toon (1950)/Tiny Toon (1950).mp4</filenameandpath>
+        <basepath>/root/library/movies/Tiny Toon (1950)/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle>Standard Edition</videoassettitle>
+        <videoassetid>40400</videoassetid>
+        <videoassettype>0</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>true</isdefaultvideoversion>
+        <year>1950</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer></trailer>
+        <fileinfo>
+            <streamdetails>
+                <video>
+                    <codec>h264</codec>
+                    <aspect>1.333333</aspect>
+                    <width>640</width>
+                    <height>480</height>
+                    <durationinseconds>45</durationinseconds>
+                    <stereomode></stereomode>
+                    <hdrtype></hdrtype>
+                </video>
+                <audio>
+                    <codec>aac_lc</codec>
+                    <language>und</language>
+                    <channels>1</channels>
+                </audio>
+            </streamdetails>
+        </fileinfo>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-16 17:21:55</dateadded>
+        <art>
+            <thumb>image://video@%2froot%2flibrary%2fmovies%2fTiny%20Toon%20(1950)%2fTiny%20Toon%20(1950).mp4/</thumb>
+        </art>
+    </movie>
+    <tvshow>
+        <title>Friends</title>
+        <showtitle>Friends</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>6</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa>TV-14</mpaa>
+        <playcount>1</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Friends/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Friends/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>NBC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:21:27</dateadded>
+        <art>
+            <clearlogo>/root/library/tv/Friends/clearlogo.png</clearlogo>
+            <fanart>/root/library/tv/Friends/fanart.jpg</fanart>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Friends episode 1</title>
+            <showtitle>Friends</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 1.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>TV-14</mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-11-20</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Friends/</path>
+            <filenameandpath>/root/library/tv/Friends/Friends S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Friends/Friends S01E01.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:15:56</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fFriends%2fFriends%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Friends episode 2</title>
+            <showtitle>Friends</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 2.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>TV-14</mpaa>
+            <playcount>4</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Friends/</path>
+            <filenameandpath>/root/library/tv/Friends/Friends S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Friends/Friends S01E02.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:16:09</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fFriends%2fFriends%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Friends episode 3</title>
+            <showtitle>Friends</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 3.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>TV-14</mpaa>
+            <playcount>2</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Friends/</path>
+            <filenameandpath>/root/library/tv/Friends/Friends S01E03.mp4</filenameandpath>
+            <basepath>/root/library/tv/Friends/Friends S01E03.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:16:24</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fFriends%2fFriends%20S01E03.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Friends episode 4</title>
+            <showtitle>Friends</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>4</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 4.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>TV-14</mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Friends/</path>
+            <filenameandpath>/root/library/tv/Friends/Friends S01E04.mp4</filenameandpath>
+            <basepath>/root/library/tv/Friends/Friends S01E04.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:16:38</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fFriends%2fFriends%20S01E04.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Friends 05</title>
+            <showtitle>Friends</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>5</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>TV-14</mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Friends/</path>
+            <filenameandpath>/root/library/tv/Friends/Friends S01E05.mp4</filenameandpath>
+            <basepath>/root/library/tv/Friends/Friends S01E05.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:21:11</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fFriends%2fFriends%20S01E05.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Friends 06</title>
+            <showtitle>Friends</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>6</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>TV-14</mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Friends/</path>
+            <filenameandpath>/root/library/tv/Friends/Friends S01E06.mp4</filenameandpath>
+            <basepath>/root/library/tv/Friends/Friends S01E06.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:21:27</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fFriends%2fFriends%20S01E06.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Mr. Bean</title>
+        <showtitle>Mr. Bean</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>3</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Mr. Bean/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Mr. Bean/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>ITV</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 19:14:26</dateadded>
+        <art>
+            <fanart>/root/library/tv/Mr. Bean/fanart.jpg</fanart>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Mr. Bean episode 1</title>
+            <showtitle>Mr. Bean</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 1.</plot>
+            <tagline></tagline>
+            <runtime>24</runtime>
+            <mpaa></mpaa>
+            <playcount>3</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Mr. Bean/</path>
+            <filenameandpath>/root/library/tv/Mr. Bean/Mr. Bean S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Mr. Bean/Mr. Bean S01E01.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ITV</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1440</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:13:55</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fMr.%20Bean%2fMr.%20Bean%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Mr. Bean episode 2</title>
+            <showtitle>Mr. Bean</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 2.</plot>
+            <tagline></tagline>
+            <runtime>24</runtime>
+            <mpaa></mpaa>
+            <playcount>2</playcount>
+            <lastplayed>2026-11-29</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Mr. Bean/</path>
+            <filenameandpath>/root/library/tv/Mr. Bean/Mr. Bean S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Mr. Bean/Mr. Bean S01E02.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ITV</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1440</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>468.000000</position>
+                <total>1440.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:14:10</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fMr.%20Bean%2fMr.%20Bean%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Mr. Bean episode 3</title>
+            <showtitle>Mr. Bean</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 3.</plot>
+            <tagline></tagline>
+            <runtime>24</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Mr. Bean/</path>
+            <filenameandpath>/root/library/tv/Mr. Bean/Mr. Bean S01E03.mp4</filenameandpath>
+            <basepath>/root/library/tv/Mr. Bean/Mr. Bean S01E03.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ITV</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1440</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:14:26</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fMr.%20Bean%2fMr.%20Bean%20S01E03.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Seinfeld</title>
+        <showtitle>Seinfeld</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>7</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa>Rated TV-PG</mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Seinfeld/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Seinfeld/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>NBC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-13 17:50:05</dateadded>
+        <art>
+            <clearlogo>/root/library/tv/Seinfeld/clearlogo.png</clearlogo>
+            <fanart>/root/library/tv/Seinfeld/fanart.jpg</fanart>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Seinfeld 00</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>0</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E00.mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E00.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:21:42</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E00.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Seinfeld episode 1</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 1.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E01 (copy).mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E01 (copy).mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:13:01</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E01%20(copy).mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Seinfeld episode 2</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 2.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E02.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:13:14</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Seinfeld episode 3</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 3.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E03.mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E03.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>264.000000</position>
+                <total>1320.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:13:29</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E03.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Seinfeld episode 4</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>4</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 4.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E04.mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E04.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:13:43</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E04.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Seinfeld episode 5</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>5</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Episode 5.</plot>
+            <tagline></tagline>
+            <runtime>4</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E05.mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E05.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>240</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-13 17:49:51</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E05.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Seinfeld episode 6</title>
+            <showtitle>Seinfeld</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>6</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Episode 6.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa>Rated TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Seinfeld/</path>
+            <filenameandpath>/root/library/tv/Seinfeld/Seinfeld S01E06.mp4</filenameandpath>
+            <basepath>/root/library/tv/Seinfeld/Seinfeld S01E06.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-13 17:50:05</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fSeinfeld%2fSeinfeld%20S01E06.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Star Trek: The Next Generation (1987)</title>
+        <showtitle>Star Trek: The Next Generation (1987)</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>3</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa>US:TV-PG</mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-12-09</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Star Trek TNG/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Star Trek TNG/</basepath>
+        <id></id>
+        <genre>Science Fiction</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>Syndication</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 19:15:45</dateadded>
+        <art>
+            <clearlogo>/root/library/tv/Star Trek TNG/clearlogo.png</clearlogo>
+            <fanart>/root/library/tv/Star Trek TNG/fanart.jpg</fanart>
+            <icon>DefaultFolder.png</icon>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Star Trek: The Next Generation episode 1</title>
+            <showtitle>Star Trek: The Next Generation (1987)</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 1.</plot>
+            <tagline></tagline>
+            <runtime>44</runtime>
+            <mpaa>US:TV-PG</mpaa>
+            <playcount>9</playcount>
+            <lastplayed>2026-12-09</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Star Trek TNG/</path>
+            <filenameandpath>/root/library/tv/Star Trek TNG/Star Trek TNG S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Star Trek TNG/Star Trek TNG S01E01.mp4</basepath>
+            <id></id>
+            <genre>Science Fiction</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Syndication</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>2640</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>983.000000</position>
+                <total>2640.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:14:49</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fStar%20Trek%20TNG%2fStar%20Trek%20TNG%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Star Trek: The Next Generation episode 2</title>
+            <showtitle>Star Trek: The Next Generation (1987)</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 2.</plot>
+            <tagline></tagline>
+            <runtime>44</runtime>
+            <mpaa>US:TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-20</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Star Trek TNG/</path>
+            <filenameandpath>/root/library/tv/Star Trek TNG/Star Trek TNG S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Star Trek TNG/Star Trek TNG S01E02.mp4</basepath>
+            <id></id>
+            <genre>Science Fiction</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Syndication</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>2640</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>1069.000000</position>
+                <total>2640.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:15:15</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fStar%20Trek%20TNG%2fStar%20Trek%20TNG%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Star Trek: The Next Generation episode 3</title>
+            <showtitle>Star Trek: The Next Generation (1987)</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The gang tries something new in episode 3.</plot>
+            <tagline></tagline>
+            <runtime>44</runtime>
+            <mpaa>US:TV-PG</mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Star Trek TNG/</path>
+            <filenameandpath>/root/library/tv/Star Trek TNG/Star Trek TNG S01E03.mp4</filenameandpath>
+            <basepath>/root/library/tv/Star Trek TNG/Star Trek TNG S01E03.mp4</basepath>
+            <id></id>
+            <genre>Science Fiction</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Syndication</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>2640</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 19:15:45</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fStar%20Trek%20TNG%2fStar%20Trek%20TNG%20S01E03.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Bonanza</title>
+        <showtitle>Bonanza</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>2</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-19</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Bonanza/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Bonanza/</basepath>
+        <id></id>
+        <genre>Western</genre>
+        <tag>Holiday Classics</tag>
+        <tag>Easter Specials</tag>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>NBC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:06:04</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Bonanza episode 1</title>
+            <showtitle>Bonanza</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Bonanza/</path>
+            <filenameandpath>/root/library/tv/Bonanza/Bonanza S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Bonanza/Bonanza S01E01.mp4</basepath>
+            <id></id>
+            <genre>Western</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:05:50</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fBonanza%2fBonanza%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Bonanza episode 2</title>
+            <showtitle>Bonanza</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Bonanza/</path>
+            <filenameandpath>/root/library/tv/Bonanza/Bonanza S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Bonanza/Bonanza S01E02.mp4</basepath>
+            <id></id>
+            <genre>Western</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>619.000000</position>
+                <total>1320.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:06:04</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fBonanza%2fBonanza%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Cheers</title>
+        <showtitle>Cheers</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>2</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>1</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Cheers/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Cheers/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <genre>Sports</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>NBC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:05:36</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Cheers episode 1</title>
+            <showtitle>Cheers</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Cheers/</path>
+            <filenameandpath>/root/library/tv/Cheers/Cheers S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Cheers/Cheers S01E01.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <genre>Sports</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:05:22</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fCheers%2fCheers%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Cheers episode 2</title>
+            <showtitle>Cheers</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>7</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Cheers/</path>
+            <filenameandpath>/root/library/tv/Cheers/Cheers S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Cheers/Cheers S01E02.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <genre>Sports</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:05:36</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fCheers%2fCheers%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Taxi</title>
+        <showtitle>Taxi</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>2</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>1</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Taxi/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Taxi/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>ABC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:22:11</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Taxi 01</title>
+            <showtitle>Taxi</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-09</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Taxi/</path>
+            <filenameandpath>/root/library/tv/Taxi/Taxi S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Taxi/Taxi S01E01.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ABC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>1078.000000</position>
+                <total>1320.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:21:57</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fTaxi%2fTaxi%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Taxi 02</title>
+            <showtitle>Taxi</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Taxi/</path>
+            <filenameandpath>/root/library/tv/Taxi/Taxi S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Taxi/Taxi S01E02.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ABC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:22:11</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fTaxi%2fTaxi%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Gunsmoke</title>
+        <showtitle>Gunsmoke</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>1</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A test show.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-19</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Gunsmoke/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Gunsmoke/</basepath>
+        <id></id>
+        <genre>Western</genre>
+        <tag>Thanksgiving Westerns</tag>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>CBS</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-11 21:25:52</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Gunsmoke 1</title>
+            <showtitle>Gunsmoke</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>25</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Gunsmoke/</path>
+            <filenameandpath>/root/library/tv/Gunsmoke/Gunsmoke S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Gunsmoke/Gunsmoke S01E01.mp4</basepath>
+            <id></id>
+            <genre>Western</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>CBS</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1500</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>727.000000</position>
+                <total>1500.000000</total>
+            </resume>
+            <dateadded>2026-11-11 21:25:52</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fGunsmoke%2fGunsmoke%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Doctor Who (2005)</title>
+        <showtitle>Doctor Who (2005)</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>2</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>A time traveller.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/</basepath>
+        <id></id>
+        <genre>Science Fiction</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-12 05:37:14</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Rose</title>
+            <showtitle>Doctor Who (2005)</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Rose meets the Doctor.</plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-09</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/</path>
+            <filenameandpath>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/Doctor.Who.2005.S01E01.720p.BluRay.x264-GRP.mp4</filenameandpath>
+            <basepath>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/Doctor.Who.2005.S01E01.720p.BluRay.x264-GRP.mp4</basepath>
+            <id></id>
+            <genre>Science Fiction</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>890.000000</position>
+                <total>1320.000000</total>
+            </resume>
+            <dateadded>2026-11-12 05:37:14</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fDoctor.Who.2005.COMPLETE.720p%2fDoctor.Who.2005.S01E01.720p.BluRay.x264-GRP.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title></title>
+            <showtitle>Doctor Who (2005)</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/</path>
+            <filenameandpath>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/Doctor.Who.2005.S01E02.720p.BluRay.x264-GRP.mp4</filenameandpath>
+            <basepath>/root/library/tv/Doctor.Who.2005.COMPLETE.720p/Doctor.Who.2005.S01E02.720p.BluRay.x264-GRP.mp4</basepath>
+            <id></id>
+            <genre>Science Fiction</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-12 05:37:14</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fDoctor.Who.2005.COMPLETE.720p%2fDoctor.Who.2005.S01E02.720p.BluRay.x264-GRP.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Doctor Who (1963)</title>
+        <showtitle>Doctor Who (1963)</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>1</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot></plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-19</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Doctor.Who.1963.DVDRip/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Doctor.Who.1963.DVDRip/</basepath>
+        <id></id>
+        <genre>Science Fiction</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-12 07:13:42</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>An Unearthly Child</title>
+            <showtitle>Doctor Who (1963)</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot></plot>
+            <tagline></tagline>
+            <runtime>22</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Doctor.Who.1963.DVDRip/</path>
+            <filenameandpath>/root/library/tv/Doctor.Who.1963.DVDRip/Doctor.Who.1963.S01E01.DVDRip.XviD.avi.mp4</filenameandpath>
+            <basepath>/root/library/tv/Doctor.Who.1963.DVDRip/Doctor.Who.1963.S01E01.DVDRip.XviD.avi.mp4</basepath>
+            <id></id>
+            <genre>Science Fiction</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1320</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>655.000000</position>
+                <total>1320.000000</total>
+            </resume>
+            <dateadded>2026-11-12 07:13:42</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fDoctor.Who.1963.DVDRip%2fDoctor.Who.1963.S01E01.DVDRip.XviD.avi.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Shorties</title>
+        <showtitle>Shorties</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>4</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>Short cartoons.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-20</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Shorties/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Shorties/</basepath>
+        <id></id>
+        <genre>Animation</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>Test</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-13 17:13:59</dateadded>
+        <art>
+            <fanart>/root/library/tv/Shorties/fanart.jpg</fanart>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Shorties episode 1</title>
+            <showtitle>Shorties</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>A short one, number 1.</plot>
+            <tagline></tagline>
+            <runtime>8</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-20</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Shorties/</path>
+            <filenameandpath>/root/library/tv/Shorties/Shorties S01E01.mp4</filenameandpath>
+            <basepath>/root/library/tv/Shorties/Shorties S01E01.mp4</basepath>
+            <id></id>
+            <genre>Animation</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>480</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>255.000000</position>
+                <total>480.000000</total>
+            </resume>
+            <dateadded>2026-11-13 17:13:43</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fShorties%2fShorties%20S01E01.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Shorties episode 2</title>
+            <showtitle>Shorties</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>A short one, number 2.</plot>
+            <tagline></tagline>
+            <runtime>8</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-20</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Shorties/</path>
+            <filenameandpath>/root/library/tv/Shorties/Shorties S01E02.mp4</filenameandpath>
+            <basepath>/root/library/tv/Shorties/Shorties S01E02.mp4</basepath>
+            <id></id>
+            <genre>Animation</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>480</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>191.000000</position>
+                <total>480.000000</total>
+            </resume>
+            <dateadded>2026-11-13 17:13:48</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fShorties%2fShorties%20S01E02.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Shorties episode 3</title>
+            <showtitle>Shorties</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>A short one, number 3.</plot>
+            <tagline></tagline>
+            <runtime>8</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Shorties/</path>
+            <filenameandpath>/root/library/tv/Shorties/Shorties S01E03.mp4</filenameandpath>
+            <basepath>/root/library/tv/Shorties/Shorties S01E03.mp4</basepath>
+            <id></id>
+            <genre>Animation</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>480</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-13 17:13:54</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fShorties%2fShorties%20S01E03.mp4/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Shorties episode 4</title>
+            <showtitle>Shorties</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>4</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>A short one, number 4.</plot>
+            <tagline></tagline>
+            <runtime>8</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Shorties/</path>
+            <filenameandpath>/root/library/tv/Shorties/Shorties S01E04.mp4</filenameandpath>
+            <basepath>/root/library/tv/Shorties/Shorties S01E04.mp4</basepath>
+            <id></id>
+            <genre>Animation</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>480</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>243.000000</position>
+                <total>480.000000</total>
+            </resume>
+            <dateadded>2026-11-13 17:13:59</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fShorties%2fShorties%20S01E04.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Chapter Show</title>
+        <showtitle>Chapter Show</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>4</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>Chapters.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-12-10</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Chapter Show/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Chapter Show/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>NBC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-13 18:55:04</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Chapter episode 1</title>
+            <showtitle>Chapter Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Episode 1.</plot>
+            <tagline></tagline>
+            <runtime>23</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-29</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Chapter Show/</path>
+            <filenameandpath>/root/library/tv/Chapter Show/Chapter Show S01E01.mkv</filenameandpath>
+            <basepath>/root/library/tv/Chapter Show/Chapter Show S01E01.mkv</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>160</width>
+                        <height>120</height>
+                        <durationinseconds>1404</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>987.000000</position>
+                <total>1404.000000</total>
+            </resume>
+            <dateadded>2026-11-13 18:55:04</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fChapter%20Show%2fChapter%20Show%20S01E01.mkv/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Chapter episode 2</title>
+            <showtitle>Chapter Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Episode 2.</plot>
+            <tagline></tagline>
+            <runtime>23</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Chapter Show/</path>
+            <filenameandpath>/root/library/tv/Chapter Show/Chapter Show S01E02.mkv</filenameandpath>
+            <basepath>/root/library/tv/Chapter Show/Chapter Show S01E02.mkv</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>160</width>
+                        <height>120</height>
+                        <durationinseconds>1404</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>572.000000</position>
+                <total>1404.000000</total>
+            </resume>
+            <dateadded>2026-11-13 18:55:04</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fChapter%20Show%2fChapter%20Show%20S01E02.mkv/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Chapter episode 3</title>
+            <showtitle>Chapter Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Episode 3.</plot>
+            <tagline></tagline>
+            <runtime>23</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-12-10</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Chapter Show/</path>
+            <filenameandpath>/root/library/tv/Chapter Show/Chapter Show S01E03.mkv</filenameandpath>
+            <basepath>/root/library/tv/Chapter Show/Chapter Show S01E03.mkv</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>160</width>
+                        <height>120</height>
+                        <durationinseconds>1404</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>555.000000</position>
+                <total>1404.000000</total>
+            </resume>
+            <dateadded>2026-11-13 18:55:04</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fChapter%20Show%2fChapter%20Show%20S01E03.mkv/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Chapter episode 4</title>
+            <showtitle>Chapter Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>4</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Episode 4.</plot>
+            <tagline></tagline>
+            <runtime>23</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-11-20</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Chapter Show/</path>
+            <filenameandpath>/root/library/tv/Chapter Show/Chapter Show S01E04.mp4</filenameandpath>
+            <basepath>/root/library/tv/Chapter Show/Chapter Show S01E04.mp4</basepath>
+            <id></id>
+            <genre>Comedy</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>NBC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>160</width>
+                        <height>120</height>
+                        <durationinseconds>1404</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language>und</language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-13 18:55:04</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fChapter%20Show%2fChapter%20Show%20S01E04.mp4/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Credits Show</title>
+        <showtitle>Credits Show</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>2</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>Credits.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-20</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Credits Show/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Credits Show/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>ABC</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-13 20:51:04</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Credits episode 1</title>
+            <showtitle>Credits Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The squeeze test, part 1: the credits roll in a window while the next show is announced.</plot>
+            <tagline></tagline>
+            <runtime>23</runtime>
+            <mpaa></mpaa>
+            <playcount>1</playcount>
+            <lastplayed>2026-11-20</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Credits Show/</path>
+            <filenameandpath>/root/library/tv/Credits Show/Credits Show S01E01.mkv</filenameandpath>
+            <basepath>/root/library/tv/Credits Show/Credits Show S01E01.mkv</basepath>
+            <id></id>
+            <genre>Drama</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ABC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1405</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                    <subtitle>
+                        <language>eng</language>
+                    </subtitle>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-13 20:50:50</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fCredits%20Show%2fCredits%20Show%20S01E01.mkv/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Credits episode 2</title>
+            <showtitle>Credits Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>The squeeze test, part 2: the credits roll in a window while the next show is announced.</plot>
+            <tagline></tagline>
+            <runtime>23</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Credits Show/</path>
+            <filenameandpath>/root/library/tv/Credits Show/Credits Show S01E02.mkv</filenameandpath>
+            <basepath>/root/library/tv/Credits Show/Credits Show S01E02.mkv</basepath>
+            <id></id>
+            <genre>Drama</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>ABC</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.333333</aspect>
+                        <width>320</width>
+                        <height>240</height>
+                        <durationinseconds>1405</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                    <subtitle>
+                        <language>eng</language>
+                    </subtitle>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-13 20:51:04</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fCredits%20Show%2fCredits%20Show%20S01E02.mkv/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <tvshow>
+        <title>Bulk Show 01</title>
+        <showtitle>Bulk Show 01</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>0</season>
+        <episode>0</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>Filler.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>1</playcount>
+        <lastplayed></lastplayed>
+        <file></file>
+        <path>/root/library/tv/Bulk Show 01/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Bulk Show 01/</basepath>
+        <id></id>
+        <genre>Comedy</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>Test</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded></dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+            <season num="2" />
+            <season num="3" />
+            <season num="4" />
+            <season num="5" />
+            <season num="6" />
+            <season num="7" />
+        </art>
+    </tvshow>
+    <tvshow>
+        <title>Act Show</title>
+        <showtitle>Act Show</showtitle>
+        <userrating>0</userrating>
+        <top250>0</top250>
+        <season>1</season>
+        <episode>3</episode>
+        <displayseason>-1</displayseason>
+        <displayepisode>-1</displayepisode>
+        <outline></outline>
+        <plot>Acts in colours.</plot>
+        <tagline></tagline>
+        <runtime>0</runtime>
+        <mpaa></mpaa>
+        <playcount>0</playcount>
+        <lastplayed>2026-11-19</lastplayed>
+        <file></file>
+        <path>/root/library/tv/Act Show/</path>
+        <filenameandpath></filenameandpath>
+        <basepath>/root/library/tv/Act Show/</basepath>
+        <id></id>
+        <genre>Drama</genre>
+        <videoassettitle></videoassettitle>
+        <videoassetid>-1</videoassetid>
+        <videoassettype>-1</videoassettype>
+        <hasvideoversions>false</hasvideoversions>
+        <hasvideoextras>false</hasvideoextras>
+        <isdefaultvideoversion>false</isdefaultvideoversion>
+        <premiered>1970-01-01</premiered>
+        <year>1970</year>
+        <status></status>
+        <code></code>
+        <aired></aired>
+        <studio>Test</studio>
+        <trailer></trailer>
+        <resume>
+            <position>0.000000</position>
+            <total>0.000000</total>
+        </resume>
+        <dateadded>2026-11-14 12:52:56</dateadded>
+        <art>
+            <thumb></thumb>
+            <season num="-1" />
+            <season num="0" />
+            <season num="1" />
+        </art>
+        <episodedetails>
+            <title>Acts 1</title>
+            <showtitle>Act Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>1</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Colours.</plot>
+            <tagline></tagline>
+            <runtime>20</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Act Show/</path>
+            <filenameandpath>/root/library/tv/Act Show/Act Show S01E01.mkv</filenameandpath>
+            <basepath>/root/library/tv/Act Show/Act Show S01E01.mkv</basepath>
+            <id></id>
+            <genre>Drama</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.777778</aspect>
+                        <width>320</width>
+                        <height>180</height>
+                        <durationinseconds>1250</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>555.000000</position>
+                <total>1230.000000</total>
+            </resume>
+            <dateadded>2026-11-14 12:52:13</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fAct%20Show%2fAct%20Show%20S01E01.mkv/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Acts 2</title>
+            <showtitle>Act Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>2</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Colours.</plot>
+            <tagline></tagline>
+            <runtime>20</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed></lastplayed>
+            <file></file>
+            <path>/root/library/tv/Act Show/</path>
+            <filenameandpath>/root/library/tv/Act Show/Act Show S01E02.mkv</filenameandpath>
+            <basepath>/root/library/tv/Act Show/Act Show S01E02.mkv</basepath>
+            <id></id>
+            <genre>Drama</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.777778</aspect>
+                        <width>320</width>
+                        <height>180</height>
+                        <durationinseconds>1250</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-14 12:52:34</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fAct%20Show%2fAct%20Show%20S01E02.mkv/</thumb>
+            </art>
+        </episodedetails>
+        <episodedetails>
+            <title>Acts 3</title>
+            <showtitle>Act Show</showtitle>
+            <userrating>0</userrating>
+            <top250>0</top250>
+            <season>1</season>
+            <episode>3</episode>
+            <displayseason>-1</displayseason>
+            <displayepisode>-1</displayepisode>
+            <outline></outline>
+            <plot>Colours.</plot>
+            <tagline></tagline>
+            <runtime>20</runtime>
+            <mpaa></mpaa>
+            <playcount>0</playcount>
+            <lastplayed>2026-11-19</lastplayed>
+            <file></file>
+            <path>/root/library/tv/Act Show/</path>
+            <filenameandpath>/root/library/tv/Act Show/Act Show S01E03.mkv</filenameandpath>
+            <basepath>/root/library/tv/Act Show/Act Show S01E03.mkv</basepath>
+            <id></id>
+            <genre>Drama</genre>
+            <videoassettitle></videoassettitle>
+            <videoassetid>-1</videoassetid>
+            <videoassettype>-1</videoassettype>
+            <hasvideoversions>false</hasvideoversions>
+            <hasvideoextras>false</hasvideoextras>
+            <isdefaultvideoversion>false</isdefaultvideoversion>
+            <premiered>1970-01-01</premiered>
+            <year>1970</year>
+            <status></status>
+            <code></code>
+            <aired>1970-01-01</aired>
+            <studio>Test</studio>
+            <trailer></trailer>
+            <fileinfo>
+                <streamdetails>
+                    <video>
+                        <codec>h264</codec>
+                        <aspect>1.777778</aspect>
+                        <width>320</width>
+                        <height>180</height>
+                        <durationinseconds>1250</durationinseconds>
+                        <stereomode></stereomode>
+                        <hdrtype></hdrtype>
+                    </video>
+                    <audio>
+                        <codec>aac_lc</codec>
+                        <language></language>
+                        <channels>1</channels>
+                    </audio>
+                </streamdetails>
+            </fileinfo>
+            <resume>
+                <position>0.000000</position>
+                <total>0.000000</total>
+            </resume>
+            <dateadded>2026-11-14 12:52:56</dateadded>
+            <art>
+                <thumb>image://video@%2froot%2flibrary%2ftv%2fAct%20Show%2fAct%20Show%20S01E03.mkv/</thumb>
+            </art>
+        </episodedetails>
+    </tvshow>
+    <paths>
+        <path>
+            <url>/root/library/movies/</url>
+            <scanrecursive>2147483647</scanrecursive>
+            <usefoldernames>true</usefoldernames>
+            <content>movies</content>
+            <scraperpath>metadata.local</scraperpath>
+        </path>
+        <path>
+            <url>/root/library/tv/</url>
+            <scanrecursive>0</scanrecursive>
+            <usefoldernames>false</usefoldernames>
+            <content>tvshows</content>
+            <scraperpath>metadata.local</scraperpath>
+        </path>
+    </paths>
+</videodb>
