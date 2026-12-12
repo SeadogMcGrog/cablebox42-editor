@@ -55,7 +55,7 @@ It edits the loaded file in place: fields and source types the page doesn't know
 
 ## Tests
 `deno run -A tests/test.js` (no install, no network): round trip of every lineup in `../kodi-test` and `../rig`, edits touch only their channel, ids, library import and match counts, warnings, and no network code in the page.
-
+ 
 ## Status
 Checked in the rig (Kodi 21.3, add-on 1.2.2, 12 Dec 2026):
 - **Library import:** Kodi's own export (JSON-RPC `VideoLibrary.Export` with a path writes the single file `videodb.xml`; Settings > Media > Library > Export library > Single file is the same) parses to exactly what Kodi reports for its 15 shows and 8 movies (title, year, genres, networks, tags, sets). The rig's library has few studios, tags and sets, so those fields are lightly tested. Match counts were not yet compared with the add-on's own counts, and the 4,200-episode library was not tried.
