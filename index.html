@@ -707,7 +707,7 @@ function restoreDlg(){
 $('b-load').onclick=function(){if((dirty||sdirty)&&!confirm('Replace your unsaved edits with what is on the box?'))return;dirty=sdirty=false;boxLoadAll()};
 $('b-save').onclick=function(){boxSave(false)};
 $('b-rest').onclick=restoreDlg;
-if(/^https?:$/.test(location.protocol)){
+if(/^https?:$/.test(location.protocol)&&!/(^|\.)github\.io$/i.test(location.hostname)){   // GitHub Pages is never a box: ask nothing there
   fetch('./api/ping',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(!j||!j.ok)return;box.on=true;['b-load','b-save','b-rest'].forEach(function(i){$(i).disabled=false;$(i).title=''});
     $('boxst').textContent='Connected to '+(j.name||'the box');

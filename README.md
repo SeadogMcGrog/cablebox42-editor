@@ -1,6 +1,6 @@
 # CableBox 42 channel editor
 
-A one-page editor for the CableBox 42 add-on's `channels.json`. Open `index.html` in any browser (or the GitHub Pages copy). No server and no install needed. The page loads nothing from other sites, keeps nothing in the browser between visits, and writes no file by itself. A strict Content-Security-Policy lets it talk only to the server it came from: opened from a file or GitHub Pages there is none, so it makes no request at all; served by the companion add-on on your box (below) it talks to that box only.
+A one-page editor for the CableBox 42 add-on's `channels.json`. Open `index.html` in any browser, or use it online at https://seadogmcgrog.github.io/cablebox42-editor/ (the standalone page: import, edit, export; it can't reach a box). No server and no install needed. The page loads nothing from other sites, keeps nothing in the browser between visits, and writes no file by itself. A strict Content-Security-Policy lets it talk only to the server it came from: opened from a file or GitHub Pages there is none, so it makes no request at all; served by the companion add-on on your box (below) it talks to that box only.
 
 A separate tool for CableBox 42: not part of the `script.cablebox42` add-on and not in the Kodi repository.
 

@@ -130,7 +130,7 @@ eq(CB.explainReply(500, {}).errors.length, 1, 'reply error has a message');
 ok(!/(src|href)=["']https?:/i.test(html) && !/@import|XMLHttpRequest|WebSocket|sendBeacon|localStorage/.test(html), 'no other network or storage code');
 const fetches = html.match(/fetch\([^)]{0,30}/g) || [];
 ok(fetches.length === 3 && fetches.every(f => /^fetch\('\.\/api\//.test(f)), 'the only fetches are relative ./api/ calls: ' + fetches.join(' | '));
-ok(/if\(\/\^https\?:\$\/\.test\(location\.protocol\)\)\{\s*fetch\('\.\/api\/ping'/.test(html), 'nothing is requested unless the page came over http(s)');
+ok(/if\(\/\^https\?:\$\/\.test\(location\.protocol\)&&!\/\(\^\|\\\.\)github\\\.io\$\/i\.test\(location\.hostname\)\)\{[^\n]*\n\s*fetch\('\.\/api\/ping'/.test(html), 'nothing is requested unless the page came over http(s), and never on GitHub Pages');
 ok(/img-src data: blob:/.test(html) && /default-src 'none'; connect-src 'self'/.test(html) && !/connect-src[^;"]*(https?:|\*)/.test(html), 'CSP: nothing but the server it came from');
 
 console.log(n + ' checks, ' + fails + ' failed'); Deno.exit(fails ? 1 : 0);
