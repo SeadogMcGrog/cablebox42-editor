@@ -1,10 +1,16 @@
 # CableBox 42 channel editor
 
-A one-page editor for the CableBox 42 add-on's `channels.json`. Open `index.html` in any browser, or use it online at https://seadogmcgrog.github.io/cablebox42-editor/ (the standalone page: import, edit, export; it can't reach a box). No server and no install needed. The page loads nothing from other sites, keeps nothing in the browser between visits, and writes no file by itself. A strict Content-Security-Policy lets it talk only to the server it came from: opened from a file or GitHub Pages there is none, so it makes no request at all; served by the companion add-on on your box (below) it talks to that box only.
+**CableBox 42 Editor** lets you edit your CableBox 42 channels, settings and logos from a phone or computer instead of the TV remote. Experimental.
+
+**On your box (recommended):** install the add-on from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases), open it in Kodi, and go to the address it shows. Enter the PIN and edit. Saving goes straight to the box, with a backup first. Details are under *Server mode* below.
+
+**Without installing anything:** open the [online editor](https://seadogmcgrog.github.io/cablebox42-editor/) (or `index.html` from this repository), import copies of your `channels.json` and `settings.xml`, edit, then export and copy the files back to the box yourself. This standalone page can't reach a box. The steps are under *Use it*.
+
+**Private:** your files stay between your browser and your box. The page loads nothing from other sites, keeps nothing in the browser between visits, and sends nothing anywhere else. (Technically: a strict Content-Security-Policy lets it talk only to the server it came from. Opened from a file or GitHub Pages there is none, so it makes no request at all; served by the add-on it talks to that box only.)
 
 A separate tool for CableBox 42: not part of the `script.cablebox42` add-on and not in the Kodi repository.
 
-## Use it
+## Use it (standalone page)
 1. **Close Kodi**, then **back up** `channels.json` (Kodi's `userdata/addon_data/script.cablebox42/`).
 2. Open the page, **Import channels.json…** (file or paste). It starts blank: it never ships anyone's lineup.
 3. **Import library…** so the page knows what you own: in Kodi, *Settings > Media > Library > Export library > Single file*, then choose the XML it writes (`videodb.xml`). With a library loaded the pickers list your shows, genres, networks, studios, tags and sets, a show or genre that isn't in it gets a red error (the channel would plan empty), and each source shows how many shows/movies it matches. The library stays in the browser: not uploaded, not saved into `channels.json`.
