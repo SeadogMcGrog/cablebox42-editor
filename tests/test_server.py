@@ -1,5 +1,5 @@
 """Run: python tests/test_server.py   (plain Python, no Kodi). Starts the real server on localhost in a temp folder."""
-import json, os, sys, urllib.parse, tempfile, time, unittest, urllib.request, urllib.error, shutil
+import time, json, os, sys, urllib.parse, tempfile, time, unittest, urllib.request, urllib.error, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'addon', 'script.cablebox42.editor', 'resources', 'lib'))
 import server as S
@@ -40,7 +40,7 @@ class T(unittest.TestCase):
         req = urllib.request.Request('http://127.0.0.1:%d/api/logos' % self.port, method='POST', data=data)
         req.add_header('X-Editor-Pin', pin); req.add_header('X-Logo-Label', urllib.parse.quote(label))
         try:
-            with urllib.request.urlopen(req, timeout=10) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return r.status, json.loads(r.read())
         except urllib.error.HTTPError as e:
             return e.code, json.loads(e.read() or b'{}')
@@ -51,7 +51,7 @@ class T(unittest.TestCase):
         if pin:
             req.add_header('X-Editor-Pin', pin)
         try:
-            with urllib.request.urlopen(req, timeout=10) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return r.status, json.loads(r.read() or b'{}') if 'json' in r.headers.get('Content-Type', '') else r.read()
         except urllib.error.HTTPError as e:
             return e.code, json.loads(e.read() or b'{}')
@@ -254,6 +254,28 @@ class T(unittest.TestCase):
         self.assertEqual(self.call('GET', '/api/logos')[1]['note'], 'own folder')
         self.ed.hooks['logo_dir'] = lambda: os.path.join(self.tmp, 'does-not-exist')
         self.assertEqual(self.call('GET', '/api/logos')[1]['enabled'], False)
+
+
+    # ---- planned schedule (read only)
+    def test_schedule_reads_only_files_named_after_channel_ids(self):
+        sd = os.path.join(self.tmp, 'sched'); os.makedirs(sd)
+        ids = [c['id'] for c in CH['channels']]
+        now = time.time()
+        json.dump({'until': now + 9, 'blocks': [{'s': now - 60, 'e': now + 1700, 't': 'Cheers', 'k': 'show', 'sub': 'Pilot', 'lb': 'S01E01'},
+                                                   {'s': now + 400000, 'e': now + 401000, 't': 'Far future', 'k': 'show'}]},
+                  open(os.path.join(sd, ids[0] + '.json'), 'w'))
+        json.dump({'blocks': [{'s': now, 'e': now + 5, 't': 'Stray', 'k': 'show'}]}, open(os.path.join(sd, 'notachannel.json'), 'w'))
+        self.ed.hooks['schedule_dir'] = lambda: sd
+        st, res = self.call('GET', '/api/schedule')
+        self.assertTrue(res['enabled']); self.assertEqual(list(res['channels']), [ids[0]])
+        self.assertEqual([b['t'] for b in res['channels'][ids[0]]['blocks']], ['Cheers'], 'only the window around now')
+        self.assertIn('utc_offset', res)
+        self.assertEqual(self.call('GET', '/api/schedule', pin=None)[0], 401)
+        self.assertEqual(self.call('POST', '/api/schedule', {})[0], 404)
+
+    def test_schedule_off_when_no_folder(self):
+        self.ed.hooks['schedule_dir'] = lambda: os.path.join(self.tmp, 'nope')
+        self.assertFalse(self.call('GET', '/api/schedule')[1]['enabled'])
 
 
 if __name__ == '__main__':

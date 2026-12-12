@@ -133,4 +133,33 @@ ok(fetches.length === 3 && fetches.every(f => /^fetch\('\.\/api\//.test(f)), 'th
 ok(/if\(\/\^https\?:\$\/\.test\(location\.protocol\)&&!\/\(\^\|\\\.\)github\\\.io\$\/i\.test\(location\.hostname\)\)\{[^\n]*\n\s*fetch\('\.\/api\/ping'/.test(html), 'nothing is requested unless the page came over http(s), and never on GitHub Pages');
 ok(/img-src data: blob:/.test(html) && /default-src 'none'; connect-src 'self'/.test(html) && !/connect-src[^;"]*(https?:|\*)/.test(html), 'CSP: nothing but the server it came from');
 
+// ---- guide views
+{
+  const G = { channels: [
+    { id: 'a1', number: 3, name: 'A', type: 'network',
+      dayparts: [{ label: 'Cartoons', start: '06:00', end: '12:00', days: 'weekends', sources: [{ type: 'tvgenre', value: ['Animation'] }] },
+                 { label: 'Late', start: '22:00', end: '02:00', days: [0], sources: [{ type: 'tvshow', value: ['Cheers'] }] }],
+      offair: [{ start: '02:00', end: '05:00', days: 'all' }],
+      slots: [{ id: 's', label: 'Movie night', start: '23:30', minutes: 120, days: [4], sources: [] }] },
+    { id: 'b2', number: 2, name: 'B', type: 'guide' }] };
+  const sat = CB.ruleDay(G.channels[0], 5), mon = CB.ruleDay(G.channels[0], 0), tue = CB.ruleDay(G.channels[0], 1), sat2 = CB.ruleDay(G.channels[0], 5);
+  eq(sat.filter(x => x.kind === 'block').map(x => [x.s, x.e, x.text]), [[360, 720, 'Cartoons']], 'weekend block shows on Saturday');
+  eq(CB.ruleDay(G.channels[0], 2).filter(x => x.kind === 'block'), [], 'and not on Wednesday');
+  eq(mon.filter(x => x.kind === 'block').map(x => [x.s, x.e]), [[1320, 1440]], 'a block that crosses midnight starts Monday at 22:00');
+  eq(tue.filter(x => x.kind === 'block').map(x => [x.s, x.e]), [[0, 120]], 'and carries into Tuesday until 02:00');
+  eq(CB.ruleDay(G.channels[0], 5).filter(x => x.kind === 'slot').map(x => [x.s, x.e, x.text]), [[0, 90, 'Movie night']], 'a late slot spills into the next day (Fri 23:30 + 120 min)');
+  eq(CB.ruleDay(G.channels[0], 4).filter(x => x.kind === 'slot').map(x => [x.s, x.e]), [[1410, 1440]], 'and starts on Friday');
+  eq(mon.filter(x => x.kind === 'off').map(x => [x.s, x.e]), [[120, 300]], 'off-air hours every day');
+  eq(CB.ruleGrid(G, 0).map(r => r.number), [2, 3], 'rows sorted by channel number');
+  const sched = { enabled: true, now: 1000, utc_offset: -21600, channels: { a1: { until: 99999, blocks: [
+    { s: 900, e: 2700, t: 'Cheers', k: 'show', sub: 'Pilot', lb: 'S01E01' }, { s: 2700, e: 4500, t: 'Taxi', k: 'show' }, { s: 99000, e: 99900, t: 'Far', k: 'show' }] } } };
+  const bg = CB.boxGrid(sched, G, 1800, 1);
+  eq(bg[1].items.map(i => [i.s, i.e, i.text]), [[0, 15, 'Cheers'], [15, 45, 'Taxi']], 'box grid clips blocks to the window, in minutes from its start');
+  eq([bg[0].planned, bg[1].planned], [false, true], 'a channel with no schedule file is marked unplanned');
+  eq(CB.clockText(0, -21600), '6:00pm', 'box clock = UTC + offset (UTC midnight is 6 pm at -6 h)');
+  eq(CB.clockText(12 * 3600, 0), '12:00pm', 'noon');
+  eq(CB.clockText(0, 0), '12:00am', 'midnight');
+  eq(CB.hourLabels(1800, 1, 0).map(x => x.min), [0, 30], 'half-hour ticks');
+}
+
 console.log(n + ' checks, ' + fails + ' failed'); Deno.exit(fails ? 1 : 0);

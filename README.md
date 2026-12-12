@@ -12,6 +12,10 @@ This is its companion editor. It lets you edit your CableBox 42 channels, settin
 
 A separate tool for CableBox 42: not part of the `script.cablebox42` add-on and not in the Kodi repository.
 
+## The Guide tab
+- **Week plan (from the rules):** pick a weekday and see, per channel, the pinned shows (yellow), time blocks (teal) and off-air hours (hatched) your rules set. It works anywhere, including the standalone page. The rest of the day is filled automatically by CableBox 42, so it shows blank here. Click a channel to edit it.
+- **On the box (what is really planned):** only when the page is served by the add-on. It reads the schedule CableBox 42 has planned (read only: the add-on only opens `<channel id>.json` files in CableBox 42's `schedules` folder, for the ids in your `channels.json`) and shows the next hours on a half-hour clock in the box's time, with a red "now" line. Hover a programme for its details; *Refresh* re-reads it. After you save a change the box re-plans on its own (with the TV off), then press Refresh.
+
 ## Install and open the add-on
 1. Download `script.cablebox42.editor-0.1.1.zip` from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases) (don't unzip it).
 2. In Kodi: **Add-ons** → the open-box icon (top left) → **Install from zip file** → pick the zip. Kodi may ask you to allow unknown sources the first time.
@@ -35,7 +39,7 @@ It edits the loaded file in place: fields and source types the page doesn't know
 
 ## Server mode (the companion add-on)
 `addon/script.cablebox42.editor/` is a small Kodi add-on (id `script.cablebox42.editor`, not in the Kodi repository: install the zip from the [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases) page, or make it with `python tools/build_addon.py`). **It opens a port while it runs.** Open it from Add-ons: a dialog shows the address (`http://<box>:8042`) and a four-digit PIN, and the server runs only while that dialog is open. Cancel or Back stops it, so does 15 minutes without activity (with a warning), and so does Kodi exiting. Nothing runs the rest of the time.
-- It answers only devices on a private network, needs the PIN on every request (five wrong tries lock it until you restart it), and can touch only: read and replace `channels.json`, read and change the settings this page lists, read the library, list the logo folder and add new pictures to it, and its own backup folders. No path or file name from a request is used.
+- It answers only devices on a private network, needs the PIN on every request (five wrong tries lock it until you restart it), and can touch only: read and replace `channels.json`, read and change the settings this page lists, read the library, read the planned schedule (read only), list the logo folder and add new pictures to it, and its own backup folders. No path or file name from a request is used.
 - The page then loads the lineup, settings and library by itself and adds **Save to the box**, **Load from the box** and **Restore…**. Standalone Import / Export still work.
 - Every save first copies `channels.json` and `settings.xml` into `addon_data/script.cablebox42.editor/backups/<date_time>/` (the newest 20 are kept; if the backup can't be written, nothing is saved). If `channels.json` changed on the box since you loaded it, the save is refused; you can download your edits, reload, or save anyway.
 - Settings are sent as changed values only and applied with Kodi's own `setSetting`, never by replacing `settings.xml` under a running Kodi.

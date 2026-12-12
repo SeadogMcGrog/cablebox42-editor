@@ -9,6 +9,7 @@ What it will do, and nothing else:
   GET  /api/settings, POST /api/settings  values of the settings the page knows; changed values only
   GET  /api/backups, POST /api/restore    the backup folders this add-on made, and putting one back
   GET  /api/logos, GET /api/logo/<name>   the images in CableBox 42's logo folder (names only from a listing of it)
+  GET  /api/schedule                      what CableBox 42 has planned (read only): the channels' schedule files
   POST /api/logos                         add an image there: a new file, named by the server, never over an existing one
 Every /api call except ping needs the session PIN. Only private-network clients are answered.
 No path or file name from a request is ever used to touch the disk.
@@ -324,6 +325,40 @@ class Editor(object):
             return {"backup": None, "values": cur, "unchanged": True}
         return self.change_settings(changes)
 
+    # ---- the planned schedule (CableBox 42's own files, read only)
+    def schedule(self, hours_back=2, hours_ahead=48):
+        """What the box has planned, per channel from the channels.json ids: only files named <id>.json
+        in the schedule folder are read, nothing from the request names a file."""
+        d = self.hooks.get("schedule_dir", lambda: "")() or ""
+        if not d or not os.path.isdir(d):
+            return {"enabled": False, "why": "CableBox 42 has not planned a schedule yet (start it once, or play TV)."}
+        try:
+            with open(self._path(CHANNELS), "r", encoding="utf-8") as f:
+                ids = [str(c.get("id")) for c in json.load(f).get("channels", []) if re.fullmatch(r"[A-Za-z0-9]{1,16}", str(c.get("id", "")))]
+        except (OSError, ValueError):
+            return {"enabled": False, "why": "channels.json could not be read."}
+        now = time.time()
+        lo, hi = now - hours_back * 3600, now + hours_ahead * 3600
+        out = {}
+        for cid in ids:
+            path = os.path.join(d, cid + ".json")
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    j = json.load(f)
+            except (OSError, ValueError):
+                continue
+            rows = []
+            for b in j.get("blocks", []):
+                try:
+                    if b["e"] > lo and b["s"] < hi:
+                        rows.append({"s": b["s"], "e": b["e"], "t": str(b.get("t", ""))[:120], "k": str(b.get("k", ""))[:12],
+                                     "sub": str(b.get("sub", ""))[:120], "lb": str(b.get("lb", ""))[:20]})
+                except (KeyError, TypeError):
+                    continue
+            out[cid] = {"until": j.get("until"), "blocks": rows[:600]}
+        off = -(time.altzone if time.localtime().tm_isdst > 0 else time.timezone)
+        return {"enabled": True, "now": now, "utc_offset": off, "channels": out}
+
     # ---- logos (CableBox 42's logo folder; its own setting says where)
     def logo_dir(self):
         d = self.hooks.get("logo_dir", lambda: "")() or ""
@@ -434,6 +469,8 @@ class Editor(object):
             return self._json({"values": self.settings_values()})
         if method == "POST" and path == "/api/settings":
             return self._json(self.change_settings(self._body(body).get("changes")))
+        if method == "GET" and path == "/api/schedule":
+            return self._json(self.schedule())
         if method == "GET" and path == "/api/logos":
             return self._json(self.list_logos())
         if method == "GET" and path.startswith("/api/logo/"):

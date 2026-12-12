@@ -61,6 +61,11 @@ def logo_dir():
     return own
 
 
+def schedule_dir():
+    """CableBox 42's planned schedules (read only)."""
+    return xbmcvfs.translatePath("special://profile/addon_data/%s/schedules/" % DATA_ID)
+
+
 def run():
     monitor = xbmc.Monitor()
     dlg = xbmcgui.Dialog()
@@ -73,7 +78,7 @@ def run():
     data_dir = xbmcvfs.translatePath("special://profile/addon_data/%s/" % DATA_ID)
     own = xbmcvfs.translatePath("special://profile/addon_data/%s/backups/" % xbmcaddon.Addon().getAddonInfo("id"))
     pin = "%04d" % random.SystemRandom().randrange(10000)
-    ed = server.Editor(data_dir, own, html, pin, {"library": library, "get_settings": get_settings, "set_setting": set_setting, "logo_dir": logo_dir, "logo_note": lambda: LOGO_NOTE["text"]},
+    ed = server.Editor(data_dir, own, html, pin, {"library": library, "get_settings": get_settings, "set_setting": set_setting, "logo_dir": logo_dir, "schedule_dir": schedule_dir, "logo_note": lambda: LOGO_NOTE["text"]},
                        idle_seconds=IDLE_SECONDS)
     try:
         port = ed.start()

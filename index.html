@@ -28,6 +28,15 @@ button:hover{background:linear-gradient(180deg,#6b89ff,#3a58cc 50%,#2a49b0)}
 button:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:5px 9px 3px 11px}
 button.tab{background:#0a1c7a;border-radius:6px 6px 0 0;text-transform:uppercase;letter-spacing:1px;font-size:12px}
 button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.7)}
+#guide .grow{display:flex;align-items:stretch;border-bottom:1px solid #0b1f78}
+#guide .glab{position:sticky;left:0;z-index:3;width:150px;min-width:150px;padding:4px 6px;background:var(--cell);font-weight:bold;cursor:pointer;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#guide .glab b{background:var(--acc);color:#000;padding:0 5px}
+#guide .gtrack{position:relative;height:38px;flex:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--hr) - 1px),#0b1f78 calc(var(--hr) - 1px),#0b1f78 var(--hr))}
+#guide .gc{position:absolute;top:2px;bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 5px;font-size:12px;border:1px solid #000a;box-sizing:border-box;background:#1d3fb8;color:#fff}
+#guide .gc.block{background:#127a8a}#guide .gc.slot{background:var(--acc);color:#000;font-weight:bold}#guide .gc.off{background:repeating-linear-gradient(45deg,#111,#111 6px,#222 6px,#222 12px);color:#999}
+#guide .gc.guide,#guide .gc.weather{background:#5a2a8a}#guide .gc small{display:block;opacity:.8;font-size:10px;overflow:hidden;text-overflow:ellipsis}
+#guide .ghead{position:sticky;top:0;z-index:4}#guide .gtick{position:absolute;top:0;font-size:10px;color:var(--cy);border-left:1px solid #0b1f78;padding-left:2px;height:100%}
+#guide .gnow{position:absolute;top:0;bottom:0;width:2px;background:#ff5c5c;z-index:2}
 details.menu{position:relative}
 details.menu>summary{list-style:none;cursor:pointer;padding:4px 10px;font-weight:bold;background:linear-gradient(180deg,#5473e8,#2b48b8 50%,#203b9c);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);text-shadow:1px 1px 0 #000a;border-radius:2px}
 details.menu>summary::-webkit-details-marker{display:none}
@@ -38,7 +47,7 @@ details.menu[open]>summary{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 button.tab.on{background:var(--acc);color:#000;text-shadow:none;border-color:#fff8c0 #8a7400 #8a7400 #fff8c0}
 button.danger:hover{background:linear-gradient(180deg,#ff7a7a,#c22 60%)}
 textarea{width:100%;font-family:var(--mono);font-size:12px}
-main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 54px)}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 54px)}
 #side{overflow:auto;max-height:calc(100vh - 54px);position:sticky;top:54px;background:#030d52;border-right:3px solid var(--lo);box-shadow:inset -2px 0 0 var(--hi)}
 #side .ch{padding:6px 8px;display:flex;gap:8px;align-items:center;cursor:pointer;border-bottom:1px solid #0b1f78;background:linear-gradient(90deg,var(--cell),var(--cell2));font-weight:bold}
 #side .ch:nth-child(even){background:linear-gradient(90deg,#0f2a8e,#0b2072)}
@@ -75,7 +84,7 @@ dialog::backdrop{background:#000b}
 <body>
 <header>
   <h1>CableBox 42 channel editor</h1>
-  <button id="t-ch" class="tab">Channels</button><button id="t-st" class="tab">Settings</button>
+  <button id="t-ch" class="tab">Channels</button><button id="t-gd" class="tab">Guide</button><button id="t-st" class="tab">Settings</button>
   <details id="imp-menu" class="menu"><summary>Import files</summary>
     <div class="menu-list">
       <button id="b-imp">Channels (channels.json)…</button>
@@ -178,6 +187,41 @@ function newSlot(cfg){return {id:newId(6,allIds(cfg.channels)),label:'',days:'al
 function newDaypart(){return {label:'',start:'06:00',end:'12:00',days:'all',sources:[]};}
 function newOffair(){return {start:'00:00',end:'05:00',days:'all'};}
 function newSource(type){var s={type:type};if(type==='studio'||type==='tag'||type==='keyword')s.what='both';if(type==='folder')s.mode='shows';return s;}
+
+
+// ---- guide views (no DOM). Rules: what the channel's own rules say for one weekday (pinned slots, time blocks, off-air hours).
+function toMin(hm){var m=/^(\d{1,2}):(\d{2})/.exec(String(hm||''));return m?Number(m[1])*60+Number(m[2]):null;}
+function srcText(list){var out=[];arr(list).forEach(function(x){var v=arr(x&&x.value);out.push(v.length?v.join(', '):(x&&x.type)||'')});return out.filter(Boolean).join(' + ');}
+function ruleDay(ch,day){
+  var items=[];
+  function put(a,b,kind,text,extra){if(a==null||b==null)return;if(b<=a)b=1440;items.push({s:a,e:Math.min(1440,b),kind:kind,text:text,extra:extra||''});}
+  function span(days,start,end,kind,text,extra){
+    var a=toMin(start),b=toMin(end),prev=(day+6)%7,dl=dayList(days);
+    if(a==null||b==null)return;
+    if(dl.indexOf(day)>=0){if(a<b)put(a,b,kind,text,extra);else if(a>b)put(a,1440,kind,text,extra);else put(0,1440,kind,text,extra);}
+    if(a>b&&dl.indexOf(prev)>=0&&b>0)put(0,b,kind,text,extra);
+  }
+  (ch.dayparts||[]).forEach(function(d){span(d.days,d.start,d.end,'block',d.label||srcText(d.sources)||'time block',srcText(d.sources))});
+  (ch.offair||[]).forEach(function(o){span(o.days,o.start,o.end,'off','off air','')});
+  (ch.slots||[]).forEach(function(sl){var a=toMin(sl.start);if(a==null)return;var len=Number(sl.minutes)||30,e=a+len,dl=dayList(sl.days),prev=(day+6)%7,t=sl.label||srcText(sl.sources)||'pinned';
+    if(dl.indexOf(day)>=0)put(a,Math.min(e,1440),'slot',t,srcText(sl.sources));
+    if(e>1440&&dl.indexOf(prev)>=0)put(0,e-1440,'slot',t,srcText(sl.sources));});
+  items.sort(function(x,y){return x.s-y.s||x.e-y.e});
+  return items;
+}
+function ruleGrid(cfg,day){return (cfg&&cfg.channels||[]).slice().sort(function(a,b){return a.number-b.number}).map(function(c){return {id:c.id,number:c.number,name:c.name,type:c.type,items:ruleDay(c,day)}});}
+// Box: the schedule files' blocks, clipped to [from, from+hours) and given as minutes from `from` (box clock = UTC + offset).
+function boxGrid(sched,cfg,from,hours){
+  var to=from+hours*3600,res=[];
+  (cfg&&cfg.channels||[]).slice().sort(function(a,b){return a.number-b.number}).forEach(function(c){
+    var cs=sched&&sched.channels&&sched.channels[c.id],items=[];
+    (cs&&cs.blocks||[]).forEach(function(b){if(b.e<=from||b.s>=to)return;
+      items.push({s:Math.max(0,(b.s-from)/60),e:Math.min(hours*60,(b.e-from)/60),kind:b.k||'show',text:b.t||'',sub:b.sub||'',lb:b.lb||'',startTs:b.s,endTs:b.e});});
+    res.push({id:c.id,number:c.number,name:c.name,type:c.type,planned:!!cs,until:cs&&cs.until,items:items});});
+  return res;
+}
+function clockText(ts,offset){var m=Math.floor(((ts+offset)%86400+86400)%86400/60),h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+ap;}
+function hourLabels(from,hours,offset){var out=[];var t=Math.ceil(from/1800)*1800;for(;t<from+hours*3600;t+=1800)out.push({min:(t-from)/60,text:clockText(t,offset)});return out;}
 
 // ---------------- the viewer's library (private; never exported) ----------------
 function lc(s){return String(s==null?'':s).toLowerCase();}
@@ -393,7 +437,7 @@ function toggleDay(days,n,on){var a=Array.isArray(days)?days.slice():[0,1,2,3,4,
 return {TYPES:TYPES,TYPE_LABEL:TYPE_LABEL,DEFAULTS:DEFAULTS,SOURCES:SOURCES,WATCHED_TYPES:WATCHED_TYPES,newId:newId,allIds:allIds,clone:clone,
   parseConfig:parseConfig,exportConfig:exportConfig,nextNumber:nextNumber,newChannel:newChannel,duplicateChannel:duplicateChannel,newSlot:newSlot,newDaypart:newDaypart,newOffair:newOffair,newSource:newSource,
   xmlParse:xmlParse,parseLibraryXml:parseLibraryXml,parseLibraryJson:parseLibraryJson,parseLibrary:parseLibrary,buildIndex:buildIndex,matchSource:matchSource,checkSource:checkSource,checkChannel:checkChannel,checkAll:checkAll,
-  slotOverlaps:slotOverlaps,modelFromValues:modelFromValues,settingsChanges:settingsChanges,specIds:specIds,explainReply:explainReply,parseSettings:parseSettings,exportSettings:exportSettings,getSetting:getSetting,setSetting:setSetting,OFFAIR_STYLES:OFFAIR_STYLES,SIGNOFF_MODES:SIGNOFF_MODES,daysKind:daysKind,toggleDay:toggleDay,arr:arr,movieName:movieName};
+  slotOverlaps:slotOverlaps,ruleDay:ruleDay,ruleGrid:ruleGrid,boxGrid:boxGrid,clockText:clockText,hourLabels:hourLabels,toMin:toMin,srcText:srcText,modelFromValues:modelFromValues,settingsChanges:settingsChanges,specIds:specIds,explainReply:explainReply,parseSettings:parseSettings,exportSettings:exportSettings,getSetting:getSetting,setSetting:setSetting,OFFAIR_STYLES:OFFAIR_STYLES,SIGNOFF_MODES:SIGNOFF_MODES,daysKind:daysKind,toggleDay:toggleDay,arr:arr,movieName:movieName};
 })();
 if(typeof module!=='undefined')module.exports=CB;
 </script>
@@ -478,7 +522,8 @@ $('b-exp').onclick=function(){
 // ---- side list
 function worst(p){var l='';p.forEach(function(x){if(x.level==='e')l='e';else if(x.level==='w'&&l!=='e')l='w'});return l;}
 function paintSide(){
-  var s=$('side');s.innerHTML='';
+  var s=$('side');s.innerHTML='';s.style.display=mode==='guide'?'none':'';
+  if(mode==='guide')return;
   if(mode==='settings'){SPEC.cats.forEach(function(c,i){s.appendChild(h('div',{class:'ch'+(i===gsel?' sel':''),onclick:function(){gsel=i;render()}},h('span',null,c.l)))});return;}
   if(!cfg)return;
   var probs=CB.checkAll(cfg,ix);
@@ -563,6 +608,7 @@ function section(title,body,add){return h('fieldset',null,h('legend',null,title)
 // ---- settings editor
 $('t-ch').onclick=function(){mode='channels';render()};
 $('t-st').onclick=function(){mode='settings';render()};
+$('t-gd').onclick=function(){mode='guide';render()};
 $('b-ims').onclick=function(){
   var ta=h('textarea',{rows:8,placeholder:'…or paste the contents of settings.xml here'});
   dlg('Import settings.xml',h('div',null,h('p',{class:'hint'},'It lives next to channels.json: userdata/addon_data/script.cablebox42/settings.xml. Settings this page has no row for are kept as they are.'),
@@ -716,11 +762,70 @@ if(/^https?:$/.test(location.protocol)&&!/(^|\.)github\.io$/i.test(location.host
   }).catch(function(){});
 }
 
+
+// ---- the Guide tab: the week plan from the rules, and (server mode) what the box has really planned
+var gview='rules', gday=(new Date().getDay()+6)%7, gpage=0, gsched=null;
+var DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function gridView(rows,hours,pxMin,ticks,nowMin,onPick){
+  var hr=60*pxMin,width=hours*60*pxMin,wrap=h('div',{id:'guide',style:'overflow-x:auto;max-width:100%'});
+  var head=h('div',{class:'grow ghead'},h('div',{class:'glab',style:'cursor:default'},'Channel'),h('div',{class:'gtrack',style:'width:'+width+'px;height:20px;background:var(--cell);--hr:'+(hr*(ticks.step||1))+'px'},
+    ticks.list.map(function(t){return h('div',{class:'gtick',style:'left:'+(t.min*pxMin)+'px'},t.text)})));
+  wrap.appendChild(head);
+  rows.forEach(function(row){
+    var tr=h('div',{class:'gtrack',style:'width:'+width+'px;--hr:'+hr+'px'},row.items.map(function(it){
+      var left=it.s*pxMin,w=Math.max(2,(it.e-it.s)*pxMin-1);
+      var tip=(it.text||'')+(it.sub?' - '+it.sub:'')+(it.lb?' ('+it.lb+')':'')+(it.extra?'\n'+it.extra:'');
+      return h('div',{class:'gc '+(it.kind||''),style:'left:'+left+'px;width:'+w+'px',title:tip},it.text,it.sub?h('small',null,it.sub+(it.lb?' '+it.lb:'')):(it.extra&&it.kind==='block'?h('small',null,it.extra):null));}));
+    if(nowMin!=null&&nowMin>=0)tr.appendChild(h('div',{class:'gnow',style:'left:'+(nowMin*pxMin)+'px'}));
+    if(row.planned===false)tr.appendChild(h('div',{class:'hint',style:'position:absolute;left:8px;top:10px'},'nothing planned yet'));
+    wrap.appendChild(h('div',{class:'grow'},h('div',{class:'glab',title:'Edit this channel',onclick:function(){onPick(row.id)}},h('b',null,String(row.number)),row.name),tr));});
+  return wrap;
+}
+function pickChannel(id){var i=cfg.channels.findIndex(function(c){return c.id===id});if(i>=0){sel=i;mode='channels';render();}}
+function loadSchedule(){
+  return withPin(function(){return boxReq('GET','schedule')}).then(function(res){if(res.status===200){gsched=res.body;}else report(res);}).catch(function(){});
+}
+function renderGuide(ed){
+  if(!cfg){ed.appendChild(h('div',{id:'blank'},h('h2',null,'Guide'),h('p',null,'Import a channels.json first (or open this page from the box).')));return;}
+  var bar=h('div',{class:'row'},
+    h('button',{class:'tab'+(gview==='rules'?' on':''),onclick:function(){gview='rules';render()}},'Week plan (from the rules)'),
+    h('button',{class:'tab'+(gview==='box'?' on':''),disabled:!(box.on&&!box.gone),title:box.on?'':'Open this page from the box to see its real schedule',onclick:function(){gview='box';gpage=0;render()}},'On the box (what is really planned)'));
+  ed.appendChild(h('h2',null,'Guide'));ed.appendChild(bar);
+  if(gview==='box'&&!(box.on&&!box.gone))gview='rules';
+  if(gview==='rules'){
+    ed.appendChild(h('div',{class:'row'},DAYN.map(function(d,i){return h('button',{class:'tab'+(i===gday?' on':''),onclick:function(){gday=i;render()}},d.slice(0,3))})));
+    ed.appendChild(h('p',{class:'hint'},'What each channel\u2019s own rules say for '+DAYN[gday]+': pinned shows (yellow), time blocks (teal) and off-air hours (hatched). The rest of the day is filled automatically by the box, so it is blank here. Click a channel to edit it.'));
+    var ticks=[];for(var m=0;m<1440;m+=60){var hh=m/60,ap=hh>=12?'pm':'am';ticks.push({min:m,text:(hh%12||12)+ap})}
+    ed.appendChild(gridView(CB.ruleGrid(cfg,gday),24,1.1,{list:ticks,step:1},null,pickChannel));
+    return;
+  }
+  // on the box
+  var body=h('div');ed.appendChild(body);
+  function paint(){
+    body.innerHTML='';
+    if(!gsched){body.appendChild(h('p',null,'Loading the box\u2019s schedule\u2026'));return;}
+    if(!gsched.enabled){body.appendChild(h('p',null,gsched.why||'No schedule yet.'));return;}
+    var base=Math.floor(gsched.now/1800)*1800-1800,from=base+gpage*6*3600,hours=6;
+    body.appendChild(h('div',{class:'row'},
+      h('button',{disabled:gpage<=-0,onclick:function(){gpage--;paint()}},'\u25c0 earlier'),
+      h('button',{onclick:function(){gpage=0;paint()}},'Now'),
+      h('button',{disabled:gpage>=6,onclick:function(){gpage++;paint()}},'later \u25b6'),
+      h('button',{onclick:function(){gsched=null;paint();loadSchedule().then(paint)}},'Refresh'),
+      h('span',{class:'hint'},'Box time. Showing '+CB.clockText(from,gsched.utc_offset)+' to '+CB.clockText(from+hours*3600,gsched.utc_offset)+'. Hover a programme for its details.')));
+    var rows=CB.boxGrid(gsched,cfg,from,hours),nowMin=(gsched.now-from)/60;
+    body.appendChild(gridView(rows,hours,3.2,{list:CB.hourLabels(from,hours,gsched.utc_offset),step:0.5},nowMin,pickChannel));
+    body.appendChild(h('p',{class:'hint'},'This is CableBox 42\u2019s own plan, read from the box (read only). If you changed a channel and saved, the box re-plans on its own (with the TV off), then press Refresh. Channels with nothing planned have not been scheduled yet.'));
+  }
+  paint();if(!gsched)loadSchedule().then(paint);
+}
+
 // ---- the channel editor
 function render(){
   var ed=$('ed');ed.innerHTML='';updaters=[];paintSide();
+  $('t-gd').className='tab'+(mode==='guide'?' on':'');
   $('t-ch').className='tab'+(mode==='channels'?' on':'');$('t-st').className='tab'+(mode==='settings'?' on':'');
   if(mode==='settings'){renderSettings(ed);refresh();return;}
+  if(mode==='guide'){renderGuide(ed);refresh();return;}
   if(!cfg){ed.appendChild(h('div',{id:'blank'},h('h2',null,'CableBox 42 channel editor'),
     h('p',null,'Edit channels.json in your browser. Nothing is sent anywhere (when the box serves this page, only to that box), nothing is loaded from other sites, and nothing is saved until you download it or press Save to the box.'),
     h('p',null,'1. Import channels.json.  2. Import your library (so the page knows which shows you really have).  3. Edit.  4. Export and copy the file into the add-on’s data folder with Kodi closed.'),
