@@ -797,6 +797,7 @@ function roundUp(m,q){return Math.max(q,Math.ceil(m/q)*q);}
 function loadSchedule(){
   return withPin(function(){return boxReq('GET','schedule')}).then(function(res){if(res.status===200){gsched=res.body;}else report(res);}).catch(function(){});
 }
+function fitPx(ed,hours,lo,hi){return Math.min(hi,Math.max(lo,(ed.clientWidth-36-150-20)/(hours*60)));}
 function renderGuide(ed){
   if(!cfg){ed.appendChild(h('div',{id:'blank'},h('h2',null,'Guide'),h('p',null,'Import a channels.json first (or open this page from the box).')));return;}
   var bar=h('div',{class:'row'},
@@ -808,7 +809,7 @@ function renderGuide(ed){
     ed.appendChild(h('div',{class:'row'},DAYN.map(function(d,i){return h('button',{class:'tab'+(i===gday?' on':''),onclick:function(){gday=i;render()}},d.slice(0,3))})));
     ed.appendChild(h('p',{class:'hint'},'What each channel\u2019s own rules say for '+DAYN[gday]+': pinned shows (yellow), time blocks (teal) and off-air hours (hatched). The rest of the day is filled automatically by the box, so it is blank here. Click a channel to edit it.'));
     var ticks=[];for(var m=0;m<1440;m+=60){var hh=m/60,ap=hh>=12?'pm':'am';ticks.push({min:m,text:(hh%12||12)+ap})}
-    ed.appendChild(gridView(CB.ruleGrid(cfg,gday),24,1.1,{list:ticks,step:1},null,function(id){pickChannel(id)},
+    ed.appendChild(gridView(CB.ruleGrid(cfg,gday),24,fitPx(ed,24,1.1,3),{list:ticks,step:1},null,function(id){pickChannel(id)},
       function(row,it){pickChannel(row.id,it.ref)},
       function(row,min){var st=Math.floor(min/15)*15;dlg('Pin a show on '+row.name+'?',h('p',null,DAYN[gday]+' at '+('0'+Math.floor(st/60)).slice(-2)+':'+('0'+st%60).slice(-2)+'. A pinned show airs at that time on that day; you then choose what plays.'),
         [{label:'Pin a show here',go:function(){pinHere(row.id,gday,st,30)}}]);}));
@@ -828,7 +829,7 @@ function renderGuide(ed){
       h('button',{onclick:function(){gsched=null;paint();loadSchedule().then(paint)}},'Refresh'),
       h('span',{class:'hint'},'Box time. Showing '+CB.clockText(from,gsched.utc_offset)+' to '+CB.clockText(from+hours*3600,gsched.utc_offset)+'. Hover a programme for its details.')));
     var rows=CB.boxGrid(gsched,cfg,from,hours),nowMin=(gsched.now-from)/60;
-    body.appendChild(gridView(rows,hours,3.2,{list:CB.hourLabels(from,hours,gsched.utc_offset),step:0.5},nowMin,function(id){pickChannel(id)},
+    body.appendChild(gridView(rows,hours,fitPx(ed,hours,3.2,8),{list:CB.hourLabels(from,hours,gsched.utc_offset),step:0.5},nowMin,function(id){pickChannel(id)},
       function(row,it){var off=gsched.utc_offset,loc=it.startTs+off,day=(Math.floor(loc/86400)+3)%7,st=Math.floor(((loc%86400)+86400)%86400/60),len=roundUp((it.endTs-it.startTs)/60,15);
         dlg(it.text||'Programme',h('div',null,h('p',null,row.name+' \u00b7 '+DAYN[day]+' '+CB.clockText(it.startTs,off)+' to '+CB.clockText(it.endTs,off)+(it.sub?' \u00b7 '+it.sub:'')+(it.lb?' ('+it.lb+')':'')),
           h('p',{class:'hint'},'This is the box\u2019s own plan. To change it, edit the channel (or pin this show at this time every '+DAYN[day]+'); the box re-plans after you save.')),
@@ -844,7 +845,7 @@ function renderGuide(ed){
 function render(){
   var ed=$('ed');ed.innerHTML='';updaters=[];paintSide();
   $('t-gd').className='tab'+(mode==='guide'?' on':'');
-  ed.style.gridColumn=mode==='guide'?'1 / -1':'';
+  ed.style.gridColumn=mode==='guide'?'1 / -1':'';ed.style.maxWidth=mode==='guide'?'none':'';
   $('t-ch').className='tab'+(mode==='channels'?' on':'');$('t-st').className='tab'+(mode==='settings'?' on':'');
   if(mode==='settings'){renderSettings(ed);refresh();return;}
   if(mode==='guide'){renderGuide(ed);refresh();return;}
