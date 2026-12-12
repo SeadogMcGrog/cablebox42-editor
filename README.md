@@ -1,6 +1,8 @@
-# CableBox 42 channel editor
+# CableBox 42 Editor
 
-**CableBox 42 Editor** lets you edit your CableBox 42 channels, settings and logos from a phone or computer instead of the TV remote. Experimental.
+**[CableBox 42](https://github.com/SeadogMcGrog/script.cablebox42)** turns the movies and TV shows already in your Kodi library into a live retro cable lineup: shows air on a real clock with commercial breaks, bumpers and station IDs, with a program guide channel, a weather channel, static between channels and a sign-off card when a station goes off the air. It is in the official Kodi add-on repository (Kodi 21 Omega); see the [overview video](https://youtu.be/728ycRE_oTc) and the [support thread](https://forum.kodi.tv/showthread.php?tid=389521).
+
+This is its companion editor. It lets you edit your CableBox 42 channels, settings and logos from a phone or computer instead of the TV remote. It needs CableBox 42 1.2.2 or later, and it is experimental.
 
 **On your box (recommended):** install the add-on from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases), open it in Kodi, and go to the address it shows. Enter the PIN and edit. Saving goes straight to the box, with a backup first. Details are under *Server mode* below.
 
