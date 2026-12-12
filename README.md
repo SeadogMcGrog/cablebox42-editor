@@ -71,3 +71,6 @@ Checked in the rig (Kodi 21.3, add-on 1.2.2, 12 Dec 2026):
 - **Logos (rig):** the picker listed the folder's pictures with working previews and ignored a text file; an upload through the page landed as `Keystone Live.png` with the bytes sent; the same name again was refused and nothing changed; saving the lineup with the new `logo` path caused no replan. The server tests cover bad names (`../`), SVG and non-images, size, and no overwrite.
 
 Licence: MPL-2.0 (see `LICENSE`). Repository: https://github.com/SeadogMcGrog/cablebox42-editor. Experimental: expect rough edges.
+
+## Thanks
+Thanks to Simon Hova, whose [CableBox 42 Web Channel Manager](https://github.com/SimonHova/CableBox-42-Web-Channel-Manager) inspired this editor. It is a separate project; the two are independent.
