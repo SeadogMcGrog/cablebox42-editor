@@ -844,6 +844,7 @@ function renderGuide(ed){
 function render(){
   var ed=$('ed');ed.innerHTML='';updaters=[];paintSide();
   $('t-gd').className='tab'+(mode==='guide'?' on':'');
+  ed.style.gridColumn=mode==='guide'?'1 / -1':'';
   $('t-ch').className='tab'+(mode==='channels'?' on':'');$('t-st').className='tab'+(mode==='settings'?' on':'');
   if(mode==='settings'){renderSettings(ed);refresh();return;}
   if(mode==='guide'){renderGuide(ed);refresh();return;}
