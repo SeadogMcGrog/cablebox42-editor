@@ -126,6 +126,36 @@ eq(CB.explainReply(401, { tries_left: 3 }).triesLeft, 3, 'reply pin'); eq(CB.exp
 eq(CB.explainReply(422, { error: 'no', errors: ['a', 'b'] }).errors, ['a', 'b'], 'reply invalid lists errors');
 eq(CB.explainReply(500, {}).errors.length, 1, 'reply error has a message');
 
+// 5d. CableBox 42 1.2.3 adds the banner choice Off: a 1.2.2 box is not offered it, an unknown box version is listed with a note
+const banner = spec.cats.flatMap(c => c.rows).find(r => r.id === 'banner_secs');
+eq(banner.o, ['Off', '3', '6', '10'], 'banner choices in the spec');
+eq(banner.since, { Off: '1.2.3' }, 'Off is marked as needing 1.2.3');
+eq(CB.choicesFor(banner, '6', '1.2.2').map(c => c.value), ['3', '6', '10'], 'a 1.2.2 box is not offered Off');
+eq(CB.choicesFor(banner, '6', '1.2.3').map(c => c.value), ['Off', '3', '6', '10'], 'a 1.2.3 box is offered Off');
+eq(CB.choicesFor(banner, '6', '1.3.0').map(c => c.value), ['Off', '3', '6', '10'], 'later boxes too');
+eq(CB.choicesFor(banner, '6', '').find(c => c.value === 'Off').label, 'Off (needs CableBox 42 1.2.3)', 'standalone page: Off with a note');
+eq(CB.choicesFor(banner, '6', null).find(c => c.value === 'Off').label, 'Off (needs CableBox 42 1.2.3)', 'unknown version: same note');
+eq(CB.choicesFor(banner, 'Off', '1.2.2')[0], { value: 'Off', label: 'Off (not on this box: kept as it is)' }, 'Off on a 1.2.2 box is shown as it is');
+eq(CB.choicesFor(banner, 'Weird', '1.2.3')[0], { value: 'Weird', label: 'Weird (not a known value: kept as it is)' }, 'unknown value shown as it is');
+eq(CB.knownValue(banner, 'Weird'), false, 'unknown value is not a known value');
+eq(CB.knownValue(banner, 'Off'), true, 'Off is a known value (it may be kept)');
+eq(CB.versionAtLeast('1.2.2', '1.2.3'), false, '1.2.2 < 1.2.3');
+eq(CB.versionAtLeast('1.2.3~build3', '1.2.3'), true, 'a 1.2.3 test build counts as 1.2.3');
+eq(CB.versionAtLeast('1.10.0', '1.9.9'), true, 'numbers, not text');
+eq(CB.versionAtLeast('', '1.2.3'), false, 'unknown box version is not at least anything');
+
+// 5e. an unknown value survives: parse -> export, and an untouched one is never sent back
+const unk = '<settings version="2">\n    <setting id="banner_secs">Weird</setting>\n    <setting id="logo_bug" default="true">true</setting>\n</settings>\n';
+const mu = CB.parseSettings(unk);
+eq(CB.getSetting(CB.parseSettings(CB.exportSettings(mu)), 'banner_secs'), 'Weird', 'unknown value survives export');
+const origU = { banner_secs: 'Weird', logo_bug: 'true' };
+eq(CB.settingsChanges(CB.modelFromValues(origU), origU, CB.specIds(spec)), null, 'an untouched unknown value is not sent');
+
+// 5f. a settings.xml from CableBox 42 1.2.3 with banner Off: kept as it is
+const off = sx.replace(/(<setting id="banner_secs"[^>]*>)[^<]*<\/setting>|<setting id="banner_secs"[^>]*\/>/, '<setting id="banner_secs">Off</setting>');
+eq(/banner_secs">Off</.test(off), true, 'test file has banner Off');
+eq(norm(CB.exportSettings(CB.parseSettings(off))), norm(off), 'a 1.2.3 settings.xml with Off round-trips unchanged');
+
 // 6. page makes no network requests: no URLs to load, strict CSP
 ok(!/(src|href)=["']https?:/i.test(html) && !/@import|XMLHttpRequest|WebSocket|sendBeacon|localStorage/.test(html), 'no other network or storage code');
 const fetches = html.match(/fetch\([^)]{0,30}/g) || [];
