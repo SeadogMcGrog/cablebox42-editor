@@ -8,4 +8,4 @@ Serves the CableBox 42 channel editor page from your Kodi box so you can edit yo
 - Backups: `userdata/addon_data/script.cablebox42.editor/backups/`. Logos uploaded when CableBox 42 has no Logo folder go in CableBox 42's own `addon_data/script.cablebox42/logos/` folder (the only thing the editor adds there), so removing the editor never loses them.
 - Remove it like any add-on; it leaves only its backup folder (and any uploaded logos, which belong to CableBox 42).
 
-Needs CableBox 42 installed and enabled. See the main README for details.
+Needs CableBox 42 installed and enabled (1.2.2 or later; the channel banner *Off* needs 1.2.3). See the main README for details.

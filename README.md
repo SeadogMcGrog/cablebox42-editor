@@ -2,7 +2,7 @@
 
 **[CableBox 42](https://github.com/SeadogMcGrog/script.cablebox42)** turns the movies and TV shows already in your Kodi library into a live retro cable lineup: shows air on a real clock with commercial breaks, bumpers and station IDs, with a program guide channel, a weather channel, static between channels and a sign-off card when a station goes off the air. It is in the official Kodi add-on repository (Kodi 21 Omega); see the [overview video](https://youtu.be/728ycRE_oTc) and the [support thread](https://forum.kodi.tv/showthread.php?tid=389521).
 
-This is its companion editor. It lets you edit your CableBox 42 channels, settings and logos from a phone or computer instead of the TV remote. It needs CableBox 42 1.2.2 or later, and it is experimental.
+This is its companion editor. It lets you edit your CableBox 42 channels, settings and logos from a phone or computer instead of the TV remote. It needs CableBox 42 1.2.2 or later (the channel banner *Off* needs 1.2.3), and it is experimental.
 
 **On your box (recommended):** install the add-on from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases), open it in Kodi, and go to the address it shows. Enter the PIN and edit. Saving goes straight to the box, with a backup first. Details are under *Server mode* below.
 
@@ -17,7 +17,7 @@ A separate tool for CableBox 42: not part of the `script.cablebox42` add-on and 
 - **On the box (what is really planned):** only when the page is served by the add-on. It reads the schedule CableBox 42 has planned (read only: the add-on only opens `<channel id>.json` files in CableBox 42's `schedules` folder, for the ids in your `channels.json`) and shows the next hours on a half-hour clock in the box's time, with a red "now" line. Click a programme for its details: open its channel, or pin that show at that time every week (this adds a pinned show to the channel, which you then save like any other edit). *Refresh* re-reads the plan. After you save a change the box re-plans on its own (with the TV off), then press Refresh.
 
 ## Install and open the add-on
-1. Download `script.cablebox42.editor-0.1.1.zip` from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases) (don't unzip it).
+1. Download `script.cablebox42.editor-0.1.3.zip` from [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases) (don't unzip it).
 2. In Kodi: **Add-ons** → the open-box icon (top left) → **Install from zip file** → pick the zip. Kodi may ask you to allow unknown sources the first time.
 3. To start it: **Add-ons → Program add-ons → CableBox 42 Editor**. (Look under *Program add-ons*, not *Video add-ons*.) A dialog shows an address like `http://192.168.1.20:8042` and a four-digit PIN.
 4. On a phone or computer on the same network, open that address in a browser and enter the PIN. You enter it once per visit.
@@ -35,7 +35,7 @@ To remove it: **Add-ons → My add-ons → Program add-ons → CableBox 42 Edito
 It edits the loaded file in place: fields and source types the page doesn't know survive Import then Export unchanged, and the *Advanced* box on each channel shows every field as raw JSON. Existing ids are never changed. New channels get an 8-hex id, new pinned slots a 6-hex id, a duplicate gets new ones. A missing field is shown as the add-on's default for the channel type.
 
 ## Settings tab
-**Import settings.xml…** (the add-on's `settings.xml`, next to `channels.json`) opens the Settings tab: the add-on's visible settings in its own groups (guide and weather music folders, logo folder, breaks, on-screen options, holidays, start-up, advanced), labelled from the add-on's own strings. Everything else in the file (hidden settings, tool rows) is kept as it is, and a value equal to the default is marked `default="true"` the way Kodi writes it. Export and copy it with Kodi closed, like `channels.json`. The list is generated from the add-on: `python tools/gen_settings_spec.py PATH/TO/script.cablebox42` (made for 1.2.2). Dependent settings (for example the corner of the logo bug) are listed but not greyed out.
+**Import settings.xml…** (the add-on's `settings.xml`, next to `channels.json`) opens the Settings tab: the add-on's visible settings in its own groups (guide and weather music folders, logo folder, breaks, on-screen options, holidays, start-up, advanced), labelled from the add-on's own strings. Everything else in the file (hidden settings, tool rows) is kept as it is, and a value equal to the default is marked `default="true"` the way Kodi writes it. Export and copy it with Kodi closed, like `channels.json`. The list is generated from the add-on: `python tools/gen_settings_spec.py PATH/TO/script.cablebox42` (made for 1.2.3). *Off* for the channel banner is a 1.2.3 choice: on a 1.2.2 box the server refuses it and the page doesn't offer it; the standalone page can't know the box's version, so it lists *Off* with the note "needs CableBox 42 1.2.3". A value the page doesn't recognise is shown as it is and kept unchanged. Dependent settings (for example the corner of the logo bug) are listed but not greyed out.
 
 ## Server mode (the companion add-on)
 `addon/script.cablebox42.editor/` is a small Kodi add-on (id `script.cablebox42.editor`, not in the Kodi repository: install the zip from the [Releases](https://github.com/SeadogMcGrog/cablebox42-editor/releases) page, or make it with `python tools/build_addon.py`). **It opens a port while it runs.** Open it from Add-ons: a dialog shows the address (`http://<box>:8042`) and a four-digit PIN, and the server runs only while that dialog is open. Cancel or Back stops it, so does 15 minutes without activity (with a warning), and so does Kodi exiting. Nothing runs the rest of the time.
@@ -72,6 +72,10 @@ Checked in the rig (Kodi 21.3, add-on 1.2.2, 12 Dec 2026):
 - **Logos (rig):** the picker listed the folder's pictures with working previews and ignored a text file; an upload through the page landed as `Keystone Live.png` with the bytes sent; the same name again was refused and nothing changed; saving the lineup with the new `logo` path caused no replan. The server tests cover bad names (`../`), SVG and non-images, size, and no overwrite.
 
 Licence: MPL-2.0 (see `LICENSE`). Repository: https://github.com/SeadogMcGrog/cablebox42-editor. Experimental: expect rough edges.
+
+## Changelog
+- **0.1.3** (local, not released): the channel banner *Off* (CableBox 42 1.2.3); a 1.2.2 box is not offered it and refuses it, the box's CableBox 42 version is read from Kodi; settings values the page doesn't know are shown and kept unchanged; the settings list is made for 1.2.3.
+- **0.1.2:** guide tab (week plan from the rules, the box's planned schedule), *Refresh*, click to open or pin a show.
 
 ## Thanks
 Thanks to Simon Hova, whose [CableBox 42 Web Channel Manager](https://github.com/SimonHova/CableBox-42-Web-Channel-Manager) inspired this editor. It is a separate project; the two are independent.
