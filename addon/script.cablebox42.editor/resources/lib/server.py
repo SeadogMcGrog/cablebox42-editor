@@ -139,8 +139,14 @@ def spec_from_page(html):
     return out
 
 
-def check_setting(row, value):
-    """None if fine, else why not."""
+def parse_version(text):
+    """(major, minor, patch) from '1.2.3' or '1.2.3~build3'; None when there is no such version."""
+    m = re.match(r"\s*(\d+)\.(\d+)\.(\d+)", str(text or ""))
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def check_setting(row, value, box_version=""):
+    """None if fine, else why not. box_version: the installed CableBox 42 version ('' if unknown)."""
     if not isinstance(value, str):
         return "value must be text"
     t = row["t"]
@@ -149,7 +155,14 @@ def check_setting(row, value):
     if t == "enum":
         return None if value.isdigit() and int(value) < len(row["o"]) else "not one of the choices"
     if t == "labelenum":
-        return None if value in row["o"] else "not one of the choices"
+        if value not in row["o"]:
+            return "not one of the choices"
+        need = (row.get("since") or {}).get(value)          # a choice only newer CableBox 42 versions know
+        if need and (parse_version(box_version) or (0, 0, 0)) < parse_version(need):
+            if parse_version(box_version) is None:
+                return "needs CableBox 42 %s or later (could not read the CableBox 42 version on this box)" % need
+            return "needs CableBox 42 %s or later (this box has %s)" % (need, box_version)
+        return None
     if t == "number":
         return None if re.fullmatch(r"-?\d{1,9}", value) else "must be a whole number"
     if len(value) > 1024 or CTRL_RE.search(value):
@@ -187,7 +200,8 @@ def library_from_rpc(shows_reply, movies_reply):
 # ------------------------------------------------------------------ the editor session
 class Editor(object):
     """data_dir: CableBox 42's addon_data folder. backup_dir: this add-on's own folder.
-    hooks: library() -> dict, get_settings(ids) -> {id: value}, set_setting(id, value)."""
+    hooks: library() -> dict, get_settings(ids) -> {id: value}, set_setting(id, value),
+    box_version() -> the installed CableBox 42 version as text."""
 
     def __init__(self, data_dir, backup_dir, html, pin, hooks, idle_seconds=900, name="CableBox 42 editor"):
         self.data_dir, self.backup_dir, self.html, self.pin = data_dir, backup_dir, html, str(pin)
@@ -280,6 +294,13 @@ class Editor(object):
         info = self.file_info()
         return {"hash": info["hash"], "mtime": info["mtime"], "backup": made}
 
+    def box_version(self):
+        """The installed CableBox 42 version, as text ('' when it cannot be read)."""
+        try:
+            return str(self.hooks["box_version"]() or "")
+        except Exception:                       # unknown: the choices that need a newer version are refused
+            return ""
+
     def settings_values(self):
         return self.hooks["get_settings"](sorted(self.spec))
 
@@ -292,7 +313,7 @@ class Editor(object):
             if row is None:
                 errs.append("%s is not a setting this editor may change." % k)
                 continue
-            why = check_setting(row, v)
+            why = check_setting(row, v, self.box_version())
             if why:
                 errs.append("%s: %s." % (row["l"], why))
         if errs:
@@ -451,7 +472,7 @@ class Editor(object):
             self.touch()
             return 200, "text/html; charset=utf-8", self.html.encode("utf-8")
         if method == "GET" and path == "/api/ping":
-            return self._json({"ok": True, "name": self.name, "pin": True})
+            return self._json({"ok": True, "name": self.name, "pin": True, "box_version": self.box_version()})
         if not path.startswith("/api/"):
             raise Refused(404, "Not found.")
         self.check_pin(headers.get("X-Editor-Pin"))

@@ -21,10 +21,12 @@ class T(unittest.TestCase):
         open(os.path.join(self.data, 'precious.txt'), 'w').write('keep')
         self.vals = {"guide_title": "Old", "logo_bug": "false"}
         self.sets = []
+        self.box = "1.2.3"                                   # the installed CableBox 42 version (the hook's answer)
         hooks = {"library": lambda: S.library_from_rpc({"tvshows": [{"title": "Seinfeld", "year": 1989, "genre": ["Comedy"], "studio": ["NBC"], "tag": []}]},
                                                        {"movies": [{"title": "Heat", "year": 1995, "genre": ["Crime"], "studio": [], "tag": [], "set": ""}]}),
                  "get_settings": lambda ids: {i: self.vals.get(i, "") for i in ids},
-                 "set_setting": lambda k, v: (self.sets.append((k, v)), self.vals.__setitem__(k, v))}
+                 "set_setting": lambda k, v: (self.sets.append((k, v)), self.vals.__setitem__(k, v)),
+                 "box_version": lambda: self.box}
         self.logos = os.path.join(self.tmp, 'logos'); os.makedirs(self.logos)
         open(os.path.join(self.logos, 'Existing.png'), 'wb').write(PNG)
         open(os.path.join(self.logos, 'notes.txt'), 'w').write('not an image')
@@ -164,6 +166,50 @@ class T(unittest.TestCase):
             st, res = self.call('POST', '/api/settings', {"changes": ch})
             self.assertEqual(st, 422, ch)
         self.assertEqual(self.sets, [])
+
+    # ---- CableBox 42 version: the banner Off choice needs 1.2.3
+    def test_off_accepted_on_1_2_3_refused_on_1_2_2(self):
+        self.box = '1.2.2'
+        st, res = self.call('POST', '/api/settings', {"changes": {"banner_secs": "Off"}})
+        self.assertEqual(st, 422, res)
+        self.assertEqual(len(res['errors']), 1)
+        self.assertTrue(res['errors'][0].endswith(': needs CableBox 42 1.2.3 or later (this box has 1.2.2).'), res['errors'][0])
+        self.assertEqual(self.sets, [], 'nothing written')
+        self.box = '1.2.3~build3'
+        st, res = self.call('POST', '/api/settings', {"changes": {"banner_secs": "Off"}})
+        self.assertEqual(st, 200, res)
+        self.assertEqual(self.vals['banner_secs'], 'Off')
+
+    def test_version_unknown_refuses_off_but_not_other_choices(self):
+        self.box = ''
+        self.assertEqual(self.call('POST', '/api/settings', {"changes": {"banner_secs": "Off"}})[0], 422)
+        self.assertEqual(self.call('POST', '/api/settings', {"changes": {"banner_secs": "7"}})[0], 422, 'not a choice at all')
+        self.assertEqual(self.call('POST', '/api/settings', {"changes": {"guide_title": "New"}})[0], 200)
+
+    def test_older_choices_fine_on_1_2_2(self):
+        self.box = '1.2.2'
+        st, res = self.call('POST', '/api/settings', {"changes": {"banner_secs": "10"}})
+        self.assertEqual(st, 200, res)
+        self.assertEqual(self.vals['banner_secs'], '10')
+
+    def test_ping_says_which_version_the_box_has(self):
+        self.box = '1.2.2'
+        self.assertEqual(self.call('GET', '/api/ping', pin=None)[1]['box_version'], '1.2.2')
+
+    def test_unknown_value_is_kept_unchanged(self):
+        self.vals['banner_secs'] = 'Weird'
+        st, cur = self.call('GET', '/api/settings')
+        self.assertEqual(cur['values']['banner_secs'], 'Weird', 'shown as it is')
+        st, res = self.call('POST', '/api/settings', {"changes": {"guide_title": "New"}})
+        self.assertEqual(st, 200, res)
+        self.assertEqual(self.sets, [('guide_title', 'New')], 'the unknown value is not written back')
+        self.assertEqual(self.vals['banner_secs'], 'Weird')
+
+    def test_parse_version(self):
+        self.assertEqual(S.parse_version('1.2.3~build3'), (1, 2, 3))
+        self.assertEqual(S.parse_version('1.10.0'), (1, 10, 0))
+        self.assertIsNone(S.parse_version(''))
+        self.assertIsNone(S.parse_version(None))
 
     # ---- restore
     def test_restore_channels_and_settings(self):

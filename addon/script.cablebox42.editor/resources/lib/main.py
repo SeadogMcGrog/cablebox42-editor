@@ -33,6 +33,11 @@ def get_settings(ids):
     return {i: a.getSetting(i) for i in ids}
 
 
+def box_version():
+    """The installed CableBox 42 version (read only): some settings choices need a newer one."""
+    return xbmcaddon.Addon(DATA_ID).getAddonInfo("version")
+
+
 def set_setting(key, value):
     # A fresh Addon object for every write (CableBox 42's rule: an old object writes back every value it held)
     xbmcaddon.Addon(DATA_ID).setSetting(key, value)
@@ -78,7 +83,7 @@ def run():
     data_dir = xbmcvfs.translatePath("special://profile/addon_data/%s/" % DATA_ID)
     own = xbmcvfs.translatePath("special://profile/addon_data/%s/backups/" % xbmcaddon.Addon().getAddonInfo("id"))
     pin = "%04d" % random.SystemRandom().randrange(10000)
-    ed = server.Editor(data_dir, own, html, pin, {"library": library, "get_settings": get_settings, "set_setting": set_setting, "logo_dir": logo_dir, "schedule_dir": schedule_dir, "logo_note": lambda: LOGO_NOTE["text"]},
+    ed = server.Editor(data_dir, own, html, pin, {"library": library, "get_settings": get_settings, "set_setting": set_setting, "box_version": box_version, "logo_dir": logo_dir, "schedule_dir": schedule_dir, "logo_note": lambda: LOGO_NOTE["text"]},
                        idle_seconds=IDLE_SECONDS)
     try:
         port = ed.start()
