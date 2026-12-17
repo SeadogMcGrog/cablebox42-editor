@@ -156,6 +156,21 @@ const off = sx.replace(/(<setting id="banner_secs"[^>]*>)[^<]*<\/setting>|<setti
 eq(/banner_secs">Off</.test(off), true, 'test file has banner Off');
 eq(norm(CB.exportSettings(CB.parseSettings(off))), norm(off), 'a 1.2.3 settings.xml with Off round-trips unchanged');
 
+// 5g. the rig's own settings.xml from CableBox 42 1.2.3 build 3: imports and exports unchanged, every value a known one,
+// and setting banner Off changes that line only
+const sx3 = await Deno.readTextFile(new URL('tests/rig-settings-1.2.3.xml', root));
+const sm3 = CB.parseSettings(sx3);
+ok(norm(CB.exportSettings(sm3)) === norm(sx3), 'rig 1.2.3 settings round trip is byte-for-byte (apart from line ends)');
+ok(sm3.items.some(i => i.id === 'tool_never_air') && sm3.items.some(i => i.id === 'tool_menu'), 'the new tool rows in the file are kept');
+const unknown3 = spec.cats.flatMap(c => c.rows).filter(r => r.id && !CB.knownValue(r, CB.getSetting(sm3, r.id, r.d))).map(r => r.id);
+eq(unknown3, [], 'every value in the rig 1.2.3 file is one the page knows');
+CB.setSetting(sm3, 'banner_secs', 'Off', banner.d);
+const lines3 = s => norm(s).split('\n');
+const a3 = lines3(sx3), b3 = lines3(CB.exportSettings(sm3));
+eq(a3.length, b3.length, 'banner Off adds or drops no line');
+eq(a3.filter((l, i) => l !== b3[i]).length, 1, 'banner Off changes one line');
+ok(b3.includes('    <setting id="banner_secs">Off</setting>'), 'banner Off written as Kodi does (no default mark)');
+
 // 6. page makes no network requests: no URLs to load, strict CSP
 ok(!/(src|href)=["']https?:/i.test(html) && !/@import|XMLHttpRequest|WebSocket|sendBeacon|localStorage/.test(html), 'no other network or storage code');
 const fetches = html.match(/fetch\([^)]{0,30}/g) || [];

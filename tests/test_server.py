@@ -205,6 +205,13 @@ class T(unittest.TestCase):
         self.assertEqual(self.sets, [('guide_title', 'New')], 'the unknown value is not written back')
         self.assertEqual(self.vals['banner_secs'], 'Weird')
 
+    def test_rig_1_2_3_settings_all_accepted_on_1_2_3(self):
+        vals = S.parse_settings_values(open(os.path.join(ROOT, 'tests', 'rig-settings-1.2.3.xml'), encoding='utf-8').read())
+        for k, row in self.ed.spec.items():
+            if k in vals:
+                self.assertIsNone(S.check_setting(row, vals[k], '1.2.3'), k)
+        self.assertIsNone(S.check_setting(self.ed.spec['banner_secs'], 'Off', '1.2.3'))
+
     def test_parse_version(self):
         self.assertEqual(S.parse_version('1.2.3~build3'), (1, 2, 3))
         self.assertEqual(S.parse_version('1.10.0'), (1, 10, 0))
