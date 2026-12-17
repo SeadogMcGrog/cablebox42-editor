@@ -670,7 +670,7 @@ function renderSettings(ed){
     if(!box){box=h('fieldset');ed.appendChild(box);}
     var cur=CB.getSetting(sm,row.id,row.d),hint=h('span',{class:'hint'}),note=function(){var v=CB.getSetting(sm,row.id,row.d);hint.textContent=(CB.knownValue(row,v)?'':'not a value this page knows: kept as it is · ')+(v===row.d?'default':'changed from default '+(row.d===''?'(empty)':row.d))+(row.dep?' · only matters while the setting above it is on':'')},set=function(v){CB.setSetting(sm,row.id,v,row.d);sdirty=true;note();refresh();},inp;
     if(row.t==='bool'&&CB.knownValue(row,cur))inp=h('input',{type:'checkbox',checked:cur==='true',onchange:function(e){set(e.target.checked?'true':'false')}});
-    else if(row.t==='enum'||row.t==='labelenum')inp=h('select',{onchange:function(e){set(e.target.value)}},CB.choicesFor(row,cur,box.version).map(function(c){return h('option',{value:c.value,selected:c.value===cur},c.label)}));
+    else if(row.t==='enum'||row.t==='labelenum')inp=h('select',{onchange:function(e){set(e.target.value)}},CB.choicesFor(row,cur,boxVer).map(function(c){return h('option',{value:c.value,selected:c.value===cur},c.label)}));
     else if(row.t==='number'&&CB.knownValue(row,cur))inp=h('input',{type:'number',value:cur,style:'width:90px',oninput:function(e){set(e.target.value)}});
     else inp=h('input',{value:cur,style:row.t==='folder'?'width:420px':'width:320px',placeholder:row.t==='folder'?'(none) path on the box':'',oninput:function(e){set(e.target.value)}});
     var FOLDER_HELP={stations_folder:'One main folder with a subfolder per channel (its logo.png, station IDs, clips). Optional.',
@@ -682,7 +682,8 @@ function renderSettings(ed){
 }
 
 // ---- server mode: only when this page was served by the box (http/https). From a file nothing is requested.
-var box={on:false,pin:'',gone:false,token:'',orig:null,version:''};
+var box={on:false,pin:'',gone:false,token:'',orig:null};
+var boxVer=null;                       // the box's CableBox 42 version once the box answers ('' if unknown); null on the standalone page
 function boxReq(method,path,body,opt){
   opt=opt||{};var hd={'X-Editor-Pin':box.pin};if(!opt.raw)hd['Content-Type']='application/json';if(opt.label)hd['X-Logo-Label']=encodeURIComponent(opt.label);
   return fetch('./api/'+path,{method:method,headers:hd,body:opt.raw||(body?JSON.stringify(body):undefined),cache:'no-store'})
@@ -784,7 +785,7 @@ $('b-save').onclick=function(){boxSave(false)};
 $('b-rest').onclick=restoreDlg;
 if(/^https?:$/.test(location.protocol)&&!/(^|\.)github\.io$/i.test(location.hostname)){   // GitHub Pages is never a box: ask nothing there
   fetch('./api/ping',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-    if(!j||!j.ok)return;box.on=true;box.version=j.box_version||'';['b-load','b-save','b-rest'].forEach(function(i){$(i).disabled=false;$(i).title=''});
+    if(!j||!j.ok)return;box.on=true;boxVer=j.box_version||'';['b-load','b-save','b-rest'].forEach(function(i){$(i).disabled=false;$(i).title=''});
     $('boxst').textContent='Connected to '+(j.name||'the box');
     boxLoadAll();
     setInterval(function(){if(box.gone)return;fetch('./api/ping',{cache:'no-store'}).catch(boxGone)},20000);
