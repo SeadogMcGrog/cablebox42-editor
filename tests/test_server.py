@@ -326,6 +326,41 @@ class T(unittest.TestCase):
         self.assertEqual(self.call('GET', '/api/schedule', pin=None)[0], 401)
         self.assertEqual(self.call('POST', '/api/schedule', {})[0], 404)
 
+    def test_schedule_with_intros_gives_the_movie_at_the_slot(self):
+        # CableBox 42 1.2.3: the intro is a clip entry ("in": 1) at the slot's start; the block is the movie's
+        sd = os.path.join(self.tmp, 'sched'); os.makedirs(sd)
+        cid = CH['channels'][1]['id']; now = time.time(); s = now - 10
+        json.dump({'until': now + 9000, 'blocks': [{'s': s, 'e': s + 7200, 't': 'Heat (1995)', 'k': 'show'}],
+                   'entries': [{'s': s, 'e': s + 30, 'k': 'clip', 'p': '/intros/Feature Presentation.mp4', 't': 'Heat (1995)', 'in': 1},
+                               {'s': s + 30, 'e': s + 7000, 'k': 'show', 'p': '/movies/Heat.mkv', 't': 'Heat (1995)'}]},
+                  open(os.path.join(sd, cid + '.json'), 'w'))
+        self.ed.hooks['schedule_dir'] = lambda: sd
+        res = self.call('GET', '/api/schedule')[1]
+        b = res['channels'][cid]['blocks']
+        self.assertEqual([(x['s'], x['t']) for x in b], [(s, 'Heat (1995)')])
+        self.assertNotIn('Feature Presentation', json.dumps(res), 'the intro is never shown')
+
+    def test_save_never_touches_a_specials_intro_folder(self):
+        # a special's own intro folder is in calendar.json, which the editor never reads or writes
+        cal = os.path.join(self.data, 'calendar.json')
+        cal_text = json.dumps({"specials": [{"id": "xmas", "blocks": [{"channel": "bbbbbbbb", "intro_path": "/storage/Christmas intros/"}]}]})
+        open(cal, 'w').write(cal_text)
+        before = os.stat(cal).st_mtime_ns
+        st, cur = self.call('GET', '/api/file/channels.json')
+        new = json.loads(cur['text']); new['channels'][1]['intro_path'] = '/storage/Intros/'
+        st, res = self.call('PUT', '/api/file/channels.json', {"text": json.dumps(new), "base": cur['hash']})
+        self.assertEqual(st, 200, res)
+        self.assertEqual(json.loads(self.channels_text())['channels'][1]['intro_path'], '/storage/Intros/')
+        st, cur = self.call('GET', '/api/file/channels.json')
+        new = json.loads(cur['text']); del new['channels'][1]['intro_path']
+        self.assertEqual(self.call('PUT', '/api/file/channels.json', {"text": json.dumps(new), "base": cur['hash']})[0], 200)
+        self.assertNotIn('intro_path', json.loads(self.channels_text())['channels'][1])
+        st, r = self.call('POST', '/api/restore', {"name": res['backup'], "what": "channels"}); self.assertEqual(st, 200, r)
+        self.assertEqual(open(cal).read(), cal_text, 'calendar.json unchanged by saves and a restore')
+        self.assertEqual(os.stat(cal).st_mtime_ns, before)
+        self.assertFalse(any('calendar' in f for d in os.listdir(self.bk) for f in os.listdir(os.path.join(self.bk, d))), 'not in backups')
+        self.assertEqual(self.call('GET', '/api/file/calendar.json')[0], 404, 'not a file the server serves')
+
     def test_schedule_off_when_no_folder(self):
         self.ed.hooks['schedule_dir'] = lambda: os.path.join(self.tmp, 'nope')
         self.assertFalse(self.call('GET', '/api/schedule')[1]['enabled'])

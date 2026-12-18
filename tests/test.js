@@ -206,6 +206,28 @@ ok(/img-src data: blob:/.test(html) && /default-src 'none'; connect-src 'self'/.
   eq(CB.clockText(12 * 3600, 0), '12:00pm', 'noon');
   eq(CB.clockText(0, 0), '12:00am', 'midnight');
   eq(CB.hourLabels(1800, 1, 0).map(x => x.min), [0, 30], 'half-hour ticks');
+  // a movie with an intro (CableBox 42 1.2.3): the block is the movie's from the slot's start; the intro is only an
+  // entry inside it, which the box never sends to the page
+  const si = { enabled: true, now: 1000, utc_offset: 0, channels: { a1: { until: 99999, blocks: [
+    { s: 1800, e: 9000, t: 'Second Wind (1991)', k: 'show' }] } } };
+  const ig = CB.boxGrid(si, G, 1800, 2);
+  eq(ig[1].items.map(i => [i.s, i.text, i.startTs]), [[0, 'Second Wind (1991)', 1800]], 'intro slot: the movie at the slot time');
+}
+
+// 9. a channel's intro folder: set, kept on export and duplicate, blank removes the key; a special's is not here
+{
+  const c = CB.parseConfig(JSON.stringify({ version: 2, channels: [{ id: 'aaaaaaaa', number: 6, name: 'Films', type: 'movies', sources: [] }] }));
+  const ch = c.channels[0];
+  CB.setIntroPath(ch, '/storage/videos/Intros/');
+  eq(JSON.parse(CB.exportConfig(c)).channels[0].intro_path, '/storage/videos/Intros/', 'intro folder saved as typed');
+  eq(CB.duplicateChannel(c, ch).intro_path, '/storage/videos/Intros/', 'a duplicate keeps the intro folder');
+  eq(CB.checkChannel(c, ch, null).filter(p => /intro/i.test(p.text)), [], 'no warning about the folder');
+  CB.setIntroPath(ch, '   ');
+  ok(!('intro_path' in ch), 'blank removes intro_path');
+  CB.setIntroPath(ch, 'x'); CB.setIntroPath(ch, '');
+  ok(!('intro_path' in JSON.parse(CB.exportConfig(c)).channels[0]), 'emptied: not in the file');
+  const kept = { version: 2, channels: [{ id: 'aaaaaaaa', number: 6, name: 'Films', type: 'movies', sources: [], intro_path: 'smb://nas/intros/' }] };
+  eq(JSON.parse(CB.exportConfig(CB.parseConfig(JSON.stringify(kept)))), kept, 'an intro folder from the box round-trips untouched');
 }
 
 console.log(n + ' checks, ' + fails + ' failed'); Deno.exit(fails ? 1 : 0);

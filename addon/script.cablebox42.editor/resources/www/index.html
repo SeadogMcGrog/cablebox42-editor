@@ -464,7 +464,10 @@ function choicesFor(row,cur,boxVersion){
   var why=row.t==='labelenum'&&row.o.indexOf(cur)>=0?' (not on this box: kept as it is)':' (not a known value: kept as it is)';
   return [{value:cur,label:cur+why}].concat(list);
 }
-return {knownValue:knownValue,versionAtLeast:versionAtLeast,choicesFor:choicesFor,TYPES:TYPES,TYPE_LABEL:TYPE_LABEL,DEFAULTS:DEFAULTS,SOURCES:SOURCES,WATCHED_TYPES:WATCHED_TYPES,newId:newId,allIds:allIds,clone:clone,
+// A movie channel's intro folder (CableBox 42: Breaks & clips > Intros before movies): blank = no intros, the key
+// removed as the channel manager does. A special's own folder lives in calendar.json, never touched here.
+function setIntroPath(ch,v){if(String(v==null?'':v).trim())ch.intro_path=String(v);else delete ch.intro_path;}
+return {setIntroPath:setIntroPath,knownValue:knownValue,versionAtLeast:versionAtLeast,choicesFor:choicesFor,TYPES:TYPES,TYPE_LABEL:TYPE_LABEL,DEFAULTS:DEFAULTS,SOURCES:SOURCES,WATCHED_TYPES:WATCHED_TYPES,newId:newId,allIds:allIds,clone:clone,
   parseConfig:parseConfig,exportConfig:exportConfig,nextNumber:nextNumber,newChannel:newChannel,duplicateChannel:duplicateChannel,newSlot:newSlot,newDaypart:newDaypart,newOffair:newOffair,newSource:newSource,
   xmlParse:xmlParse,parseLibraryXml:parseLibraryXml,parseLibraryJson:parseLibraryJson,parseLibrary:parseLibrary,buildIndex:buildIndex,matchSource:matchSource,checkSource:checkSource,checkChannel:checkChannel,checkAll:checkAll,
   slotOverlaps:slotOverlaps,ruleDay:ruleDay,ruleGrid:ruleGrid,boxGrid:boxGrid,clockText:clockText,hourLabels:hourLabels,toMin:toMin,srcText:srcText,modelFromValues:modelFromValues,settingsChanges:settingsChanges,specIds:specIds,explainReply:explainReply,parseSettings:parseSettings,exportSettings:exportSettings,getSetting:getSetting,setSetting:setSetting,OFFAIR_STYLES:OFFAIR_STYLES,SIGNOFF_MODES:SIGNOFF_MODES,daysKind:daysKind,toggleDay:toggleDay,arr:arr,movieName:movieName};
@@ -904,10 +907,14 @@ function render(){
   // settings (a missing field means the add-on's default for the type, so show that)
   var dft=CB.DEFAULTS[ch.type]||CB.DEFAULTS.network;
   var slotSel=h('select',{onchange:function(e){ch.slot=Number(e.target.value);touch()}},[[0,'back to back (no clock)'],[15,'quarter hours'],[30,'half hours'],[60,'hours']].map(function(o){return h('option',{value:o[0],selected:(ch.slot==null?dft.slot:ch.slot)===o[0]},o[1])}));
-  ed.appendChild(section('Playing',h('div',{class:'row'},check(ch,'commercials','Commercials',dft.commercials),check(ch,'midroll','Mid-show breaks',dft.midroll),check(ch,'bumps','Bumps',dft.bumps),
+  // a movie's intro folder (CableBox 42 1.2.3, Breaks & clips > Intros before movies): empty = none, the key removed
+  var introRow=['guide','weather','music'].indexOf(ch.type)>=0?null:h('div',{class:'row'},h('label',null,'Intros before movies'),
+    h('input',{id:'f-intro',style:'width:340px',value:ch.intro_path||'',placeholder:'(none)',oninput:function(e){CB.setIntroPath(ch,e.target.value);touch()}}),
+    h('span',{class:'hint'},'A folder of short intro clips on the box: one plays right before every movie on this channel. Keep it on the same drive as your movies. Empty = no intros.'));
+  ed.appendChild(section('Playing',h('div',null,h('div',{class:'row'},check(ch,'commercials','Commercials',dft.commercials),check(ch,'midroll','Mid-show breaks',dft.midroll),check(ch,'bumps','Bumps',dft.bumps),
     h('label',null,'Order'),h('select',{onchange:function(e){ch.lineup=e.target.value;touch()}},['strip','shuffle'].concat(['strip','shuffle'].indexOf(ch.lineup)<0&&ch.lineup?[ch.lineup]:[]).map(function(o){return h('option',{value:o,selected:(ch.lineup||dft.lineup)===o},o)})),
     h('label',null,'Programs start on'),slotSel,
-    h('label',null,'Not these genres'),csv(ch,'not_genres','Animation, Kids'))));
+    h('label',null,'Not these genres'),csv(ch,'not_genres','Animation, Kids')),introRow)));
   // sources
   if(ch.type!=='guide'&&ch.type!=='weather')ed.appendChild(section('What this channel plays (sources)',sourcesEditor(ch.sources=ch.sources||[])));
   // dayparts
