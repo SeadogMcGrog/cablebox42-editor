@@ -74,7 +74,7 @@ Checked in the rig (Kodi 21.3, add-on 1.2.2, 12 Dec 2026):
 Licence: MPL-2.0 (see `LICENSE`). Repository: https://github.com/SeadogMcGrog/cablebox42-editor. Experimental: expect rough edges.
 
 ## Changelog
-- **0.1.3** (local, not released): the channel banner *Off* (CableBox 42 1.2.3); a 1.2.2 box is not offered it and refuses it, the box's CableBox 42 version is read from Kodi; settings values the page doesn't know are shown and kept unchanged; the settings list is made for 1.2.3.
+- **0.1.3**: *Intros before movies*, a row in each channel's Playing section for its intro folder (CableBox 42 1.2.3; not shown for guide, weather and music channels); the channel banner *Off* (CableBox 42 1.2.3); a 1.2.2 box is not offered it and refuses it, the box's CableBox 42 version is read from Kodi; settings values the page doesn't know are shown and kept unchanged; the settings list is made for 1.2.3.
 - **0.1.2:** guide tab (week plan from the rules, the box's planned schedule), *Refresh*, click to open or pin a show.
 
 ## Thanks
